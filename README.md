@@ -19,11 +19,24 @@ HTML 기초를 정리한 뒤, **CSS부터 차근차근** 다시 공부하고 있
 
 ```
 FrontEnd_Study/
+├── part2-css/                    # 교재 Part 2: CSS
+│   └── ch04-css-basics/          # 4장 웹 스타일링을 위한 CSS 기초 배우기
+│       ├── 04-01-css-syntax.html # 4.1 CSS 문법 살펴보기
+│       ├── 04-02-css-apply.html  # 4.2 CSS 적용하기
+│       ├── 04-03-review.html     # 4.3 1분 퀴즈·마무리·셀프 체크
+│       └── css/                  # 4장에서 쓰는 외부 스타일 시트
 ├── css/
-│   └── style.css   # 스타일시트
-├── index.html      # 실습용 메인 페이지
+│   └── style.css                 # 메인 페이지 스타일시트
+├── index.html                    # 메인 페이지
 └── README.md
 ```
+
+### 이름 규칙
+
+- 폴더: `part번호-주제/ch장번호-주제/` (예: `part2-css/ch04-css-basics/`)
+- 파일: `장-절-주제.html` — 번호는 두 자리 (예: `04-01-css-syntax.html`)
+- 영어 소문자와 하이픈(`-`)만 사용, 한글 제목은 파일 안의 `<title>`과 `<h1>`에 작성
+- 하위 절(4.1.1, 4.1.2 …)은 파일 안의 `<section>`으로 나눠 정리
 
 ## 📚 학습 기록
 
