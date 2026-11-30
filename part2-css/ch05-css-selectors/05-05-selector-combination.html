@@ -11,6 +11,49 @@
     -->
     <style>
         /* 이 파일에서 연습할 CSS를 여기에 작성 */
+        /*
+            [한 파일에서 예제끼리 섞이지 않게 하는 방법]
+            5.2, 5.4와 같이 예제마다 <div class="ex ex-이름">으로 감싸고, 선택자 앞에 .ex-이름 을 붙여 범위를 좁혔다.
+            예제마다 색을 다르게 하고, 예제 위의 <h3>에 선택자와 색을 적어 두었다.
+            각 요소의 글자에는 [태그 속성] 과 "선택됨 / 선택 안 됨 + 이유"를 적어 두었다.
+        */
+
+        /* 예제 영역 구분용 테두리와 여백 (border, padding, margin 속성은 6장에서 배운다) */
+        .ex{
+            border:1px dashed #999;
+            padding:8px;
+            margin-bottom:16px;
+        }
+        /* 예제 4, 5에서 마우스를 올릴 div 영역 표시용 */
+        .hover-area{
+            border:1px solid #66f;
+            padding:8px;
+        }
+
+        /* 예제 1 : 태그 + 클래스 (빨강) */
+        .ex-tag-class div.box{
+            color:red;
+        }
+
+        /* 예제 2 : 태그 + 아이디 (파랑) */
+        .ex-tag-id section#main1{
+            color:blue;
+        }
+
+        /* 예제 3 : 아이디 + 클래스 (초록) */
+        .ex-id-class #main2.box{
+            color:green;
+        }
+
+        /* 예제 4 : 가상 클래스 + 하위 선택자 (빨강) */
+        .ex-hover-desc div:hover button{
+            color:red;
+        }
+
+        /* 예제 5 : 가상 클래스 + 자식 선택자 (파랑) */
+        .ex-hover-child div:hover > button{
+            color:blue;
+        }
     </style>
 </head>
 <body>
@@ -21,15 +64,115 @@
         <h2>다양한 선택자 조합하기</h2>
         <!--
             [책 내용 정리]
+            지금까지 배운 것처럼 선택자의 목적은 스타일을 지정할 대상 요소를 선택하는 것이고, 선택자를 지정하는 방법도 상당히 많다.
+            아직 배우는 단계라서 다양한 선택자를 종류별로 나눠서 다루었지만, 원래는 서로 조합해서 사용할 수 있다.
+
+            다음과 같은 선택자 조합은 실무에서도 흔하게 사용되며 문법적으로도 허용된다.
+
+            div.box{}       /* class 속성값이 box인 div 태그 */
+            section#main{}  /* id 속성값이 main인 section 태그 */
+
+            [주의] 선택자를 띄어 쓰지 않고 붙여 쓰면 "둘 다 만족하는 요소" 하나를 뜻한다.
+            div.box (붙여 씀) → class가 box인 div
+            div .box (띄어 씀) → div 안에 있는 class가 box인 요소 (5.2 하위 선택자)
         -->
 
-        <!-- [예제 코드] -->
+        <!-- [예제 코드] 예제 1 : 태그 + 클래스 -->
+        <h3>예제 1 : div.box (빨강)</h3>
+        <div class="ex ex-tag-class">
+            <div class="box">[div class="box"] 선택됨 - div이면서 class가 box</div>
+            <p class="box">[p class="box"] 선택 안 됨 - class는 box지만 div가 아님</p>
+            <div>[div] 선택 안 됨 - div지만 class가 box가 아님</div>
+        </div>
+
+        <!-- [예제 코드] 예제 2 : 태그 + 아이디 -->
+        <h3>예제 2 : section#main1 (파랑)</h3>
+        <!--
+            [내가 정리한 점]
+            id는 한 페이지에 하나만 쓸 수 있어서(5.1.3), 이 파일에서는 예제 2는 main1, 예제 3은 main2로 이름을 나눴다.
+            id가 원래 하나뿐이라 section#main은 #main과 같은 요소를 고르지만,
+            "이 id는 section 태그에 있다"는 것을 코드만 보고도 알 수 있어 읽기 쉬워진다.
+        -->
+        <div class="ex ex-tag-id">
+            <section id="main1">[section id="main1"] 선택됨 - section이면서 id가 main1</section>
+            <section>[section] 선택 안 됨 - section이지만 id가 없음</section>
+        </div>
 
         <!--
             [책 내용 정리]
+            일반적이진 않지만, 다음과 같은 형태도 가능하다.
 
+            #main.box{}  /* id 속성값이 main이고, class 속성값이 box인 요소 */
         -->
 
+        <!-- [예제 코드] 예제 3 : 아이디 + 클래스 -->
+        <h3>예제 3 : #main2.box (초록)</h3>
+        <div class="ex ex-id-class">
+            <div id="main2" class="box">[id="main2" class="box"] 선택됨 - id와 class 둘 다 일치</div>
+            <div class="box">[class="box"] 선택 안 됨 - class만 있고 id가 없음</div>
+            <div id="only-id">[id="only-id"] 선택 안 됨 - id가 main2가 아니고 class도 없음</div>
+        </div>
+
+        <!--
+            [책 내용 정리]
+            또는 가상 클래스와 하위 선택자, 자식 선택자를 조합한 형태도 가능하다.
+
+            div:hover button{}    /* div 태그에 마우스를 올린(hover) 상태일 때, 해당 div 태그 하위에 있는 button 태그 선택 */
+            div:hover > button{}  /* div 태그에 마우스를 올린(hover) 상태일 때, 해당 div 태그와 자식 관계에 있는 button 태그 선택 */
+        -->
+
+        <!-- [예제 코드] 예제 4 : 가상 클래스 + 하위 선택자 -->
+        <h3>예제 4 : div:hover button (파란 테두리 영역에 마우스를 올리면 버튼 2개 모두 빨강)</h3>
+        <div class="ex ex-hover-desc">
+            <div class="hover-area">
+                이 영역에 마우스를 올려 보세요
+                <button>div의 자식 button</button>
+                <p><button>div의 손자 button (p 안)</button></p>
+            </div>
+        </div>
+
+        <!-- [예제 코드] 예제 5 : 가상 클래스 + 자식 선택자 -->
+        <h3>예제 5 : div:hover &gt; button (파란 테두리 영역에 마우스를 올리면 자식 버튼만 파랑)</h3>
+        <div class="ex ex-hover-child">
+            <div class="hover-area">
+                이 영역에 마우스를 올려 보세요
+                <button>div의 자식 button</button>
+                <p><button>div의 손자 button (p 안) - 바뀌지 않음</button></p>
+            </div>
+        </div>
+
+        <!--
+            [관찰한 점 : 하위 선택자 vs 자식 선택자 (가상 클래스와 함께)]
+            예제 4는 손자 button까지 빨강, 예제 5는 자식 button만 파랑이다.
+            → 가상 클래스(:hover)를 붙여도 하위(공백)와 자식(>)의 차이는 5.2와 똑같이 적용된다.
+        -->
+
+        <!--
+            [책 내용 정리]
+            이처럼 선택자를 조합하는 방법은 무척 다양하다.
+            앞으로 CSS를 사용하는데 익숙해지면 자연스럽게 여러 선택자를 조합해 사용할 수 있을 것이다.
+            일단은 선택자를 다양하게 조합해 사용할 수 있다는 점만 알아두고 넘어가자.
+        -->
+    </section>
+
+    <!-- ========== 5.5 핵심 정리 ========== -->
+    <section>
+        <h2>📌 5.5 핵심 정리</h2>
+        <!--
+            [핵심 키워드]
+            - 선택자 조합 : 5장에서 배운 선택자들을 서로 붙이거나 이어서 함께 쓰는 방법
+            - 태그 + 클래스 div.box : class가 box인 div
+            - 태그 + 아이디 section#main : id가 main인 section
+            - 아이디 + 클래스 #main.box : id가 main이면서 class가 box인 요소
+            - 가상 클래스 + 조합 선택자 div:hover button / div:hover > button : 마우스를 올린 div 안(하위/자식)의 button
+
+            [이것만 기억하기]
+            1. 띄어 쓰지 않고 붙여 쓰면 "모든 조건을 동시에 만족하는 요소 하나"를 뜻한다. (div.box)
+            2. 띄어 쓰면 하위 선택자가 되어 "안에 있는 요소"를 뜻한다. (div .box) → 공백 하나로 의미가 완전히 달라진다!
+            3. 가상 클래스(:hover)는 어느 선택자에도 붙일 수 있고, 하위(공백)·자식(>) 같은 조합 선택자와 함께 쓸 수 있다.
+            4. id는 한 페이지에 하나뿐이라 section#main은 #main과 같은 요소를 고르지만, 어떤 태그인지 알 수 있어 읽기 쉽다.
+            5. 지금은 "조합할 수 있다"는 점만 알고, CSS에 익숙해지면서 자연스럽게 활용하면 된다.
+        -->
     </section>
 </body>
 </html>
