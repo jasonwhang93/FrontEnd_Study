@@ -11,6 +11,80 @@
     -->
     <style>
         /* 이 파일에서 연습할 CSS를 여기에 작성 */
+        /*
+            [이 파일의 예제 구분 방법]
+            5.2, 5.4, 5.5와 같이 예제마다 <div class="ex ex-이름">으로 감싸고 선택자 앞에 .ex-이름 을 붙여 범위를 좁혔다.
+            각 줄의 글자에 "어떤 선택자로 선택되는지"와 기대하는 색을 적어 두었다.
+        */
+
+        /* 예제 영역 구분용 (border, padding, margin 속성은 6장에서 배운다) */
+        .ex{
+            border:1px dashed #999;
+            padding:8px;
+            margin-bottom:16px;
+        }
+        .ex code{
+            background-color:#f2f2f2;
+        }
+
+        /* ===== 1분 퀴즈 (5.2 뒤) : 조합 선택자의 구분 기호 ===== */
+        .ex-q1 .g1, .ex-q1 .g2{        /* 1) 그룹 , */
+            color:red;
+        }
+        .ex-q1 .child-box > span{      /* 2) 자식 > */
+            color:blue;
+        }
+        .ex-q1 .desc-box span{         /* 3) 하위 (공백) */
+            color:green;
+        }
+        .ex-q1 .slash-box / span{      /* 3) 하위를 / 로 잘못 쓴 경우 → 문법 오류라 규칙 전체가 무시된다 */
+            color:green;
+        }
+        .ex-q1 .adj-base + p{          /* 4) 인접 형제 + */
+            color:orange;
+        }
+        .ex-q1 .gen-base ~ p{          /* 5) 일반 형제 ~ */
+            color:purple;
+        }
+
+        /* ===== 1분 퀴즈 (5.4 뒤) : 가상 클래스 vs 가상 요소 ===== */
+        .ex-q2 p:first-child{          /* 가상 클래스 : 부모의 첫 번째 자식인 p "요소 전체" */
+            color:blue;
+        }
+        .ex-q2 p::first-letter{        /* 가상 요소 : 모든 p의 "첫 글자" 부분만 */
+            color:red;
+            font-size:24px;            /* 글자 크기 (6장에서 배운다) */
+        }
+
+        /* ===== 5장 마무리 : 한눈에 보는 예제 ===== */
+        /* 2. 기본 선택자 */
+        .ex-sum-basic p{ color:blue; }                 /* 태그 */
+        .ex-sum-basic #sum-title{ color:green; }       /* 아이디 */
+        .ex-sum-basic .sum-box{ color:orange; }        /* 클래스 */
+        .ex-sum-basic a[target]{ color:purple; }       /* 기본 속성 */
+        .ex-sum-basic a[href$=".pdf"]{ color:brown; }  /* 문자열 속성 ($= 끝) */
+        /* 3. 조합 선택자 */
+        .ex-sum-comb .c-group1, .ex-sum-comb .c-group2{ color:red; }  /* 그룹 , */
+        .ex-sum-comb .c-parent > span{ color:blue; }                   /* 자식 > */
+        .ex-sum-comb .c-parent2 span{ color:green; }                   /* 하위 공백 */
+        .ex-sum-comb .c-base + p{ color:orange; }                      /* 인접 형제 + */
+        .ex-sum-comb .c-base2 ~ p{ color:purple; }                     /* 일반 형제 ~ */
+        /* 4. 가상 요소 선택자 */
+        .ex-sum-pe .pe::before{ content:'[앞] '; color:red; }
+        .ex-sum-pe .pe::after{ content:' [뒤]'; color:blue; }
+        /* 5. 가상 클래스 선택자 */
+        .ex-sum-pc a:link{ color:orange; }
+        .ex-sum-pc a:visited{ color:green; }
+        .ex-sum-pc .hover-p:hover{ color:red; }
+        .ex-sum-pc button:active{ color:blue; }
+        .ex-sum-pc input[type="text"]:focus{ color:red; }
+        .ex-sum-pc input:checked + label{ color:blue; }
+        .ex-sum-pc input:disabled{ background-color:#ccc; }
+        .ex-sum-pc .st li:first-child{ color:red; }
+        .ex-sum-pc .st li:last-child{ color:blue; }
+        .ex-sum-pc .st li:nth-child(2){ color:green; }
+        .ex-sum-pc .st2 p:first-of-type{ color:orange; }
+        .ex-sum-pc .st2 p:last-of-type{ color:purple; }
     </style>
 </head>
 <body>
@@ -21,11 +95,45 @@
         <h2>1분 퀴즈 (5.2 뒤)</h2>
         <!--
             [책 내용 정리]
-            문제 :
+            문제 : 다음 중 선택자와 구분 기호가 잘못 연결된 것을 고르세요.
+            1) 그룹 선택자 - ,
+            2) 자식 선택자 - >
+            3) 하위 선택자 - /
+            4) 인접 형제 선택자 - +
+            5) 일반 형제 선택자 - ~
 
         -->
 
         <!-- [내 답과 이유] -->
+        <!--
+            답은 3번입니다. 이유는 하위 선택자는 아무 기호도 없는 공백으로 처리해야 합니다.
+        -->
+
+        <!-- [예제 코드] 구분 기호 5가지를 직접 확인 -->
+        <h3>예제 : 조합 선택자 구분 기호 확인</h3>
+        <div class="ex ex-q1">
+            <p class="g1">1) 그룹 , : .g1, .g2 → 빨강</p>
+            <p class="g2">1) 그룹 , : .g1, .g2 → 빨강</p>
+
+            <div class="child-box">
+                <span>2) 자식 &gt; : .child-box &gt; span → 파랑</span>
+            </div>
+
+            <div class="desc-box">
+                <p><span>3) 하위 (공백) : .desc-box span → 초록 (손자여도 선택)</span></p>
+            </div>
+            <div class="slash-box">
+                <p><span>3) 하위를 / 로 쓰면 : .slash-box / span → 문법 오류라 적용 안 됨 (검정) ← 정답 3번</span></p>
+            </div>
+
+            <p class="adj-base">4) 인접 형제 + 의 기준 p (검정)</p>
+            <p>4) 인접 형제 + : 바로 다음 p → 주황</p>
+            <p>4) 바로 다음이 아닌 p (검정)</p>
+
+            <h4 class="gen-base">5) 일반 형제 ~ 의 기준 h4 (검정)</h4>
+            <p>5) 일반 형제 ~ : 뒤에 오는 p → 보라</p>
+            <p>5) 일반 형제 ~ : 뒤에 오는 p → 보라</p>
+        </div>
 
     </section>
 
@@ -34,11 +142,36 @@
         <h2>1분 퀴즈 (5.4 뒤)</h2>
         <!--
             [책 내용 정리]
-            문제 :
+            문제 : 다음 중 가상 클래스 선택자가 아닌 것을 고르세요.
+            1) :last-of-type
+            2) :first-letter
+            3) :nth-child(n)
+            4) :nth-last-of-type(n)
+            5) :first-of-type
 
         -->
 
         <!-- [내 답과 이유] -->
+        <!--
+            답은 2번입니다.
+            이유 : first-letter는 요소의 첫 글자를 선택하는 가상 요소 선택자(::first-letter)이기 때문입니다.
+            가상 클래스는 요소의 "상태"나 "위치"로 요소를 고르지만, first-letter는 요소 안의 "일부분(첫 글자)"을 고른다.
+            (5.3 가상 요소 : 실제로는 없는 부분을 있는 것처럼 선택 / 참고로 같은 위치의 가상 클래스라면 :first-child)
+        -->
+
+        <!-- [예제 코드] 가상 클래스(:first-child)와 가상 요소(::first-letter) 비교 -->
+        <h3>예제 : p:first-child (파랑, 요소 전체) vs p::first-letter (빨간 큰 첫 글자, 모든 p)</h3>
+        <div class="ex ex-q2">
+            <p>첫 번째 p : 부모의 첫 번째 자식이라 :first-child로 문장 전체가 파랑 + 첫 글자는 ::first-letter로 빨강</p>
+            <p>두 번째 p : :first-child는 아니라서 검정, 하지만 첫 글자는 ::first-letter로 빨강</p>
+            <p>세 번째 p : 마찬가지로 첫 글자만 빨강</p>
+        </div>
+        <!--
+            [관찰한 점]
+            :first-child(가상 클래스)는 조건에 맞는 "요소 하나"를 통째로 선택한다.
+            ::first-letter(가상 요소)는 모든 p 안의 "첫 글자라는 일부분"을 선택한다.
+            → 그래서 first-letter는 가상 클래스가 아니라 가상 요소다. (정답 2번)
+        -->
 
     </section>
 
@@ -47,8 +180,124 @@
         <h2>5장 마무리</h2>
         <!--
             [책 내용 정리]
+            1. 선택자
+            선택자는 CSS 속성을 적용할 대상을 선택하는 문법으로, 다양한 종류의 선택자를 지원한다.
 
+            2. 기본 선택자
+            1) 전체 선택자 : 모든 태그를 선택자로 지정한다.
+            2) 태그 선택자 : 태그명으로 선택자를 지정한다.
+            3) 아이디 선택자 : id 속성값으로 선택자를 지정한다.
+            4) 클래스 선택자 : class 속성값으로 선택자를 지정한다.
+            5) 기본 속성 선택자 : HTML 태그에서 사용할 수 있는 속성과 값으로 선택자를 지정한다.
+            6) 문자열 속성 선택자 : 태그의 속성값이 특정한 문자열과 일치하는 요소를 선택자로 지정한다.
+
+            3. 조합 선택자
+            조합 선택자는 기본 선택자와 조합해서 사용했을 때 선택자의 의미를 더 풍부하게 하는 역할을 한다.
+            1) 그룹 선택자 : 여러 선택자를 , 기호로 구분해 선택자를 그룹으로 묶어 지정한다.
+            2) 자식 선택자 : 선택자 범위를 자식 관계로 제한하고, > 기호를 구분자로 사용한다.
+            3) 하위 선택자 : 선택자 범위를 자식 및 자손 관계로 제한하고, 공백을 구분자로 사용한다.
+            4) 인접 형제 선택자 : 특정 태그와 가장 인접한 형제 관계 태그를 선택자로 지정하고, + 기호를 구분자로 사용한다.
+            5) 일반 형제 선택자 : 특정 태그와 형제 관계에 있는 모든 태그를 선택자로 지정하고, ~ 기호를 구분자로 사용한다.
+                (보충 : 특정 태그 "뒤에 오는" 형제 중 대상 태그를 모두 선택한다. 앞에 나온 형제는 선택하지 않는다. → 5.2.5)
+
+            4. 가상 요소 선택자
+            실제로 존재하는 요소는 아니지만, 존재한다고 가정하고 선택하는 방법이다.
+            가상 요소 선택자 앞에는 ::기호(콜론 2개)를 붙인다.
+            1) ::before : 요소의 맨 앞 선택
+            2) ::after : 요소의 맨 뒤 선택
+
+            5. 가상 클래스 선택자
+            가상 클래스 선택자는 요소의 상태를 이용해 선택자를 지정하는 방법이다.
+            가상 클래스 선택자 앞에는 : 기호를 붙인다.
+
+            1) 링크 가상 클래스 선택자
+            - :link : 링크를 한 번도 방문한 적 없는 상태
+            - :visited : 링크를 한 번 이상 방문한 적이 있는 상태
+            2) 동적 가상 클래스 선택자
+            - :hover : 마우스를 올린 상태
+            - :active : 마우스로 클릭한 상태
+                (보충 : 클릭하고 "있는 동안"만 적용되고, 마우스 버튼에서 손을 떼면 풀린다. → 5.4.2)
+            3) 입력 요소 가상 클래스 선택자
+            - :focus : 입력 요소에 커서가 활성화된 상태
+            - :checked : 체크박스 요소에 체크한 상태
+            - :disabled : 상호작용 요소가 비활성화된 상태
+            - :enabled : 상호작용 요소가 활성화된 상태
+            4) 구조적 가상 클래스 선택자
+            - :first-child, :last-child : 첫 번째 자식 태그와 마지막 자식 태그
+                (보충 : "부모의" 첫 번째·마지막 자식인 태그를 선택한다. E의 자식이 아니다. → 5.4.4 [내가 이해한 점])
+            - :nth-child(n), :nth-last-child(n) : n번째 자식 태그와 끝에서 n번째 자식 태그
+            - :nth-of-type(n), :nth-last-of-type(n) : n번째 특정 자식 태그와 끝에서 n번째 특정 자식 태그
+            - :first-of-type, :last-of-type : 부모의 첫 번째 특정 자식 태그와 마지막 특정 자식 태그
         -->
+
+        <!-- [예제 코드] 5장 마무리 내용을 화면에서 한눈에 보기 -->
+        <h3>1. 선택자</h3>
+        <p>선택자는 CSS 속성을 적용할 대상을 선택하는 문법으로, 다양한 종류의 선택자를 지원한다.</p>
+
+        <h3>2. 기본 선택자</h3>
+        <div class="ex ex-sum-basic">
+            <p>1) 전체 선택자 <code>*</code> : 모든 태그를 선택한다. (이 파일 전체에 영향을 주어서 예제는 생략)</p>
+            <p>2) 태그 선택자 <code>p</code> : 태그명으로 선택한다. → 이 상자 안의 p는 모두 파랑</p>
+            <h4 id="sum-title">3) 아이디 선택자 <code>#sum-title</code> : id 속성값으로 선택한다. → 초록</h4>
+            <h4 class="sum-box">4) 클래스 선택자 <code>.sum-box</code> : class 속성값으로 선택한다. → 주황</h4>
+            <a href="#" target="_blank">5) 기본 속성 선택자 <code>a[target]</code> : 속성과 값으로 선택한다. → 보라</a><br>
+            <a href="file.pdf">6) 문자열 속성 선택자 <code>a[href$=".pdf"]</code> : 속성값의 문자열로 선택한다. (.pdf로 끝남) → 갈색</a>
+        </div>
+
+        <h3>3. 조합 선택자</h3>
+        <p>기본 선택자와 조합해서 사용했을 때 선택자의 의미를 더 풍부하게 한다.</p>
+        <div class="ex ex-sum-comb">
+            <h4 class="c-group1">1) 그룹 선택자 <code>A, B</code> : , 로 여러 선택자를 묶는다. → 빨강</h4>
+            <h4 class="c-group2">1) 그룹 선택자 <code>A, B</code> : 같은 규칙이 함께 적용된다. → 빨강</h4>
+            <div class="c-parent">
+                <span>2) 자식 선택자 <code>A &gt; B</code> : 자식 관계만 선택한다. → 파랑</span>
+            </div>
+            <div class="c-parent2">
+                <h4><span>3) 하위 선택자 <code>A B</code> : 자식과 자손까지 선택한다. (공백) → 초록</span></h4>
+            </div>
+            <h4 class="c-base">4) 인접 형제 선택자 <code>A + B</code> 의 기준 (검정)</h4>
+            <p>4) 인접 형제 선택자 : 바로 다음 형제 하나만 선택한다. (+) → 주황</p>
+            <h4 class="c-base2">5) 일반 형제 선택자 <code>A ~ B</code> 의 기준 (검정)</h4>
+            <p>5) 일반 형제 선택자 : 뒤에 오는 형제를 모두 선택한다. (~) → 보라</p>
+            <p>5) 일반 형제 선택자 : 뒤에 오는 형제를 모두 선택한다. (~) → 보라</p>
+        </div>
+
+        <h3>4. 가상 요소 선택자 (<code>::</code>)</h3>
+        <p>실제로 존재하는 요소는 아니지만, 존재한다고 가정하고 선택하는 방법이다.</p>
+        <div class="ex ex-sum-pe">
+            <h4 class="pe">::before는 요소의 맨 앞, ::after는 요소의 맨 뒤를 선택한다.</h4>
+        </div>
+
+        <h3>5. 가상 클래스 선택자 (<code>:</code>)</h3>
+        <p>요소의 상태를 이용해 선택자를 지정하는 방법이다.</p>
+        <div class="ex ex-sum-pc">
+            <h4>1) 링크 : <code>:link</code> 방문 전(주황) / <code>:visited</code> 방문 후(초록)</h4>
+            <a href="https://www.naver.com">네이버</a>
+
+            <h4>2) 동적 : <code>:hover</code> 마우스를 올린 상태 / <code>:active</code> 클릭하고 있는 동안</h4>
+            <h5 class="hover-p">이 글자에 마우스를 올리면 빨강 (:hover)</h5>
+            <button>누르고 있는 동안 파랑 (:active)</button>
+
+            <h4>3) 입력 요소 : <code>:focus</code> / <code>:checked</code> / <code>:disabled</code> / <code>:enabled</code></h4>
+            <input type="text" placeholder="클릭하고 입력하면 빨강 (:focus)">
+            <input type="checkbox" id="sum-check"><label for="sum-check">체크하면 파랑 (:checked + label)</label>
+            <input type="text" placeholder="비활성 (:disabled) 회색" disabled>
+
+            <h4>4) 구조적 : <code>-child</code>는 모든 자식 순서, <code>-of-type</code>은 같은 태그끼리 순서</h4>
+            <ul class="st">
+                <li>:first-child → 빨강</li>
+                <li>:nth-child(2) → 초록</li>
+                <li>(3번째 자식, 검정)</li>
+                <li>:last-child → 파랑</li>
+            </ul>
+            <div class="st2">
+                <span>[span] p가 아닌 태그</span>
+                <p>:first-of-type → 주황 (p 중 첫 번째)</p>
+                <p>(p 중 두 번째, 검정)</p>
+                <p>:last-of-type → 보라 (p 중 마지막)</p>
+                <span>[span] p가 아닌 태그</span>
+            </div>
+        </div>
 
     </section>
 
@@ -57,10 +306,49 @@
         <h2>5장 셀프 체크</h2>
         <!--
             [책 내용 정리]
-            문제 :
-
+            문제 : 지금까지 배운 선택자를 활용해 다음 문장에 나온 조건에 맞게 선택자를 작성해보세요.
         -->
 
+        <!--
+            [책 내용 정리]
+            문제 : p 태그를 모두 선택한다.
+        -->
+
+        <!-- [예제 코드] -->
+
+        <!--
+            [책 내용 정리]
+            문제 : id 속성값이 title인 태그를 선택한다.
+        -->
+            
+        <!-- [예제 코드] -->
+
+        <!--
+            [책 내용 정리]
+            문제 : class 속성값이 box이면서 id 속성값이 title인 태그를 선택한다.
+        -->
+            
+        <!-- [예제 코드] -->
+
+        <!--
+            [책 내용 정리]
+            문제 : section 태그의 하위에 있는 모든 div 태그를 선택한다.
+        -->
+            
+        <!-- [예제 코드] -->
+
+        <!--
+            [책 내용 정리]
+            문제 : label 태그와 인접한 형제 관계인 input 태그를 선택한다.
+        -->
+            
+        <!-- [예제 코드] -->
+
+        <!--
+            [책 내용 정리]
+            문제 : 링크 대상 경로가 https://www.naver.com인 a 태그의 하위에 있는 span 태그를 모두 선택한다.
+        -->
+            
         <!-- [예제 코드] -->
 
     </section>
