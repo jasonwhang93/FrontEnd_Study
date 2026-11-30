@@ -30,6 +30,7 @@ FrontEnd_Study/
 │       ├── 05-02-combinator-selectors.html     # 5.2 조합 선택자
 │       ├── 05-03-pseudo-element-selectors.html # 5.3 가상 요소 선택자
 │       ├── 05-04-pseudo-class-selectors.html   # 5.4 가상 클래스 선택자
+│       ├── 05-05-selector-combination.html     # 5.5 다양한 선택자 조합하기
 │       └── 05-06-review.html                   # 5장 1분 퀴즈·마무리·셀프 체크
 ├── css/
 │   └── style.css                 # 메인 페이지 스타일시트
