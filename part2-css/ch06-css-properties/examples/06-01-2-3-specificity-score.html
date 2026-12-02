@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.1.2 #3 클래스(10점)와 태그(1점) 비교</title>
+    <!--
+        6.1.2 #3 클래스(10점)와 태그(1점) 비교
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
+        06-01-css-features.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+    -->
+    <style>
+        .title{color:blue;} /* 0, 0, 1, 0 → 10점 */
+        h1{color:red;}      /* 0, 0, 0, 1 → 1점 */
+    </style>
+</head>
+<body>
+    <!-- 이 페이지가 어느 절의 예제인지 알려 주는 안내 (예제 CSS 규칙에 해당하지 않는 header 태그 사용) -->
+    <header>
+        📘 6.1 CSS의 특징 살펴보기 &gt; 6.1.2 적용 우선순위와 개별성 &gt; 예제 #3<br>
+        (06-01-css-features.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <hr>
+    <h1 class="title">✔ .title(10점) 과 h1(1점) 중 점수가 높은 .title 의 blue 적용 (h1 규칙이 뒤에 있어도 점수가 우선)</h1>
+</body>
+</html>

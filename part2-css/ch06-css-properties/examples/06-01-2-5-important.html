@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.1.2 #5 !important</title>
+    <!--
+        6.1.2 #5 !important
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
+        06-01-css-features.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+    -->
+    <style>
+        p{
+            color:blue !important; /* !important → 10000점 */
+        }
+        #main #sub .title{         /* 0, 2, 1, 0 → 210점 */
+            color:red;
+        }
+    </style>
+</head>
+<body>
+    <!-- 이 페이지가 어느 절의 예제인지 알려 주는 안내 (예제 CSS 규칙에 해당하지 않는 header 태그 사용) -->
+    <header>
+        📘 6.1 CSS의 특징 살펴보기 &gt; 6.1.2 적용 우선순위와 개별성 &gt; 예제 #5<br>
+        (06-01-css-features.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <hr>
+    <div id="main">
+        <div id="sub">
+            <!-- 인라인 style="color:green" → 1, 0, 0, 0 (1000점) -->
+            <p class="title" style="color:green">✔ blue ← 인라인 green(1000점), #main #sub .title 의 red(210점)보다 !important(10000점)가 압도해서 blue 적용</p>
+        </div>
+    </div>
+</body>
+</html>
