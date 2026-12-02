@@ -52,7 +52,8 @@
         -->
 
         <!-- [예제 코드] -->
-        <p>문장, 코드</p>
+        <h3>결과 : p::before (앞에 &lt;before&gt;) / p::after (뒤에 &lt;after&gt;)</h3>
+        <p> ← p::before가 content로 앞에 붙인 글자 / 실제 HTML 문장 / p::after가 content로 뒤에 붙인 글자 → </p>
 
         <!--
             [책 내용 정리]
@@ -71,7 +72,8 @@
         -->
 
         <!-- [예제 코드] Note 응용 : 첫 번째 예제가 바뀌지 않도록 class="note"인 문단에 따로 실습 -->
-        <p class="note">content로 추가한 텍스트도 꾸밀 수 있다</p>
+        <h3>결과 : .note::before (빨간 [Note]) + p::after (&lt;after&gt;)</h3>
+        <p class="note"> ← .note::before가 p::before보다 우선해서 빨간 [Note]가 붙음 / 뒤에는 p::after가 그대로 적용 → </p>
 
         <!--
             [관찰한 점 1 : 가상 요소의 우선순위]

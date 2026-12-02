@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5장 셀프 체크 결과 확인</title>
+    <!--
+        5장 셀프 체크 결과 확인
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (5장 CSS 선택자 다루기)
+        공부한 날: 2026-12-02
+        05-06-review.html의 셀프 체크 정답 선택자를 그대로 <style>에 넣고, 결과를 눈으로 확인하는 페이지
+    -->
+    <style>
+        /*
+            정답 선택자는 그대로 두고, 결과를 구분하려고 문제마다 색만 다르게 했다. (정답은 모두 color:red)
+            입력창(input)은 글자색만으로는 잘 안 보여서 배경색(background-color)을 함께 넣었다.
+        */
+
+        /* 1. p 태그를 모두 선택 (파랑) */
+        p{
+            color:blue;
+        }
+
+        /* 2. id 속성값이 title인 태그 선택 (초록 글자) */
+        #title{
+            color:green;
+        }
+
+        /* 3. class 속성값이 box이면서 id 속성값이 title인 태그 선택 (노랑 배경) */
+        .box#title{
+            background-color:#ffe08a;
+        }
+
+        /* 4. section 태그의 하위에 있는 모든 div 선택 (주황) */
+        section div{
+            color:orange;
+        }
+
+        /* 5. label 태그와 인접한 형제 관계인 input 선택 (하늘색 배경) */
+        label+input{
+            background-color:#bde0ff;
+        }
+
+        /* 6. href가 https://www.naver.com인 a 태그 하위의 span 모두 선택 (빨강) */
+        a[href="https://www.naver.com"] span{
+            color:red;
+        }
+    </style>
+</head>
+<body>
+    <h1>5장 셀프 체크 결과 확인</h1>
+    <!-- 1번 정답 p{ }가 페이지 전체의 p를 바꾸므로, 1번 예제 말고는 p 태그를 쓰지 않았다. -->
+
+    <h2>1. p 태그를 모두 선택 : p (파랑)</h2>
+    <p>[p] 선택됨 → 파랑</p>
+    <p>[p] 선택됨 → 파랑</p>
+    <h4>[h4] p가 아니라서 선택 안 됨 → 검정</h4>
+
+    <h2>2·3. #title (초록 글자) / .box#title (노랑 배경)</h2>
+    <!--
+        id는 한 페이지에 하나만 쓸 수 있어서 2번과 3번을 하나의 요소로 함께 확인한다.
+        id가 title이므로 2번 규칙(초록 글자), class도 box이므로 3번 규칙(노랑 배경)이 함께 적용된다.
+    -->
+    <h4 id="title" class="box">[id="title" class="box"] 2번 선택 → 초록 글자 + 3번 선택 → 노랑 배경</h4>
+    <h4 class="box">[class="box"] id가 없어서 2번·3번 모두 선택 안 됨 → 검정, 배경 없음</h4>
+
+    <h2>4. section 태그의 하위에 있는 모든 div : section div (주황)</h2>
+    <!-- 4번 정답 section div{ }가 페이지 전체에 적용되므로, 4번 예제 말고는 section 태그를 쓰지 않았다. -->
+    <section>
+        <div>[section의 자식 div] 선택됨 → 주황</div>
+        <article>
+            <div>[section의 손자 div] 선택됨 → 주황 (section&gt;div였다면 선택 안 됨)</div>
+        </article>
+    </section>
+    <div>[section 밖의 div] 선택 안 됨 → 검정</div>
+
+    <h2>5. label 태그와 인접한 형제인 input : label+input (하늘색 배경)</h2>
+    <label>[label] 아이디</label>
+    <input type="text" placeholder="label 바로 다음 input → 하늘색"><br>
+    <input type="text" placeholder="label 다음이 아닌 input → 흰색">
+
+    <h2>6. naver 링크 하위의 span : a[href="https://www.naver.com"] span (빨강)</h2>
+    <a href="https://www.naver.com">네이버 링크 글자 <span>[naver 링크 안의 span] 선택됨 → 빨강</span></a><br>
+    <a href="https://www.google.com">구글 링크 글자 <span>[google 링크 안의 span] 선택 안 됨</span></a><br>
+    <span>[링크 밖의 span] 선택 안 됨</span>
+</body>
+</html>
