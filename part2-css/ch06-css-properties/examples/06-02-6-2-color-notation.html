@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.2.6 #2 여러 표기법으로 같은 빨간색 지정</title>
+    <!--
+        6.2.6 #2 여러 표기법으로 같은 빨간색 지정
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
+        06-02-text-properties.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+    -->
+    <style>
+        .keyword{
+            color:red;                /* 키워드 표기법 */
+        }
+        .hex{
+            color:#ff0000;            /* HEX 표기법 */
+        }
+        .rgb{
+            color:rgb(255,0,0);       /* RGB 표기법 */
+        }
+        .rgba{
+            color:rgba(255,0,0,.5);   /* RGBA : 알파 .5 → 반투명 */
+        }
+        .transparent{
+            color:rgba(1,0,0,0);      /* 처음 정리한 값 : 알파 0 → 완전 투명 */
+        }
+    </style>
+</head>
+<body>
+    <!-- 이 페이지가 어느 절의 예제인지 알려 주는 안내 (예제 CSS 규칙에 해당하지 않는 header 태그 사용) -->
+    <header>
+        📘 6.2 텍스트 속성으로 텍스트 꾸미기 &gt; 6.2.6 color 속성 &gt; 예제 #2<br>
+        (06-02-text-properties.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <hr>
+    <p class="keyword">✔ .keyword{color:red} → 빨강</p>
+    <p class="hex">✔ .hex{color:#ff0000} → 빨강 (ff = 255)</p>
+    <p class="rgb">✔ .rgb{color:rgb(255,0,0)} → 빨강</p>
+    <p class="rgba">✔ .rgba{color:rgba(255,0,0,.5)} → 알파 .5라서 반투명한 빨강</p>
+    <p>✘ 다음 줄은 .transparent{color:rgba(1,0,0,0)} → 알파가 0이라 글자가 완전히 투명해서 안 보인다 (아래 빈 줄을 드래그해 보면 글자가 있음)</p>
+    <p class="transparent">여기에 글자가 있지만 보이지 않습니다.</p>
+</body>
+</html>

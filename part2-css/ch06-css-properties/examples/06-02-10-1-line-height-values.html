@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.2.10 #1 line-height 속성값 비교</title>
+    <!--
+        6.2.10 #1 line-height 속성값 비교
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
+        06-02-text-properties.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+    -->
+    <style>
+        .lh-normal{
+            line-height:normal; /* 웹 브라우저 기본값, 보통 1.2 */
+        }
+        .lh-1{
+            line-height:1;      /* font-size(16px)의 1배 = 16px */
+        }
+        .lh-15{
+            line-height:1.5;    /* font-size(16px)의 1.5배 = 24px */
+        }
+        .lh-200{
+            line-height:200%;   /* font-size(16px)의 2배 = 32px */
+        }
+        .lh-16px{
+            line-height:16px;   /* 입력한 크기 그대로 16px */
+        }
+    </style>
+</head>
+<body>
+    <!-- 이 페이지가 어느 절의 예제인지 알려 주는 안내 (예제 CSS 규칙에 해당하지 않는 header 태그 사용) -->
+    <header>
+        📘 6.2 텍스트 속성으로 텍스트 꾸미기 &gt; 6.2.10 line-height 속성 &gt; 예제 #1<br>
+        (06-02-text-properties.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <hr>
+    <div>✔ .lh-normal{line-height:normal} → 브라우저 기본 행간</div>
+    <p class="lh-normal">첫 번째 줄 텍스트입니다.<br>두 번째 줄 텍스트입니다.<br>세 번째 줄 텍스트입니다.</p>
+    <div>✔ .lh-1{line-height:1} → 16px, 줄 사이가 빽빽함</div>
+    <p class="lh-1">첫 번째 줄 텍스트입니다.<br>두 번째 줄 텍스트입니다.<br>세 번째 줄 텍스트입니다.</p>
+    <div>✔ .lh-15{line-height:1.5} → 24px</div>
+    <p class="lh-15">첫 번째 줄 텍스트입니다.<br>두 번째 줄 텍스트입니다.<br>세 번째 줄 텍스트입니다.</p>
+    <div>✔ .lh-200{line-height:200%} → 32px, 줄 사이가 가장 넓음</div>
+    <p class="lh-200">첫 번째 줄 텍스트입니다.<br>두 번째 줄 텍스트입니다.<br>세 번째 줄 텍스트입니다.</p>
+    <div>✔ .lh-16px{line-height:16px} → .lh-1과 같은 16px</div>
+    <p class="lh-16px">첫 번째 줄 텍스트입니다.<br>두 번째 줄 텍스트입니다.<br>세 번째 줄 텍스트입니다.</p>
+</body>
+</html>
