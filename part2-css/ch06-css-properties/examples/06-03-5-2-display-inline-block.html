@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.3.5 #2 인라인을 인라인 블록으로 바꾸기</title>
+    <!--
+        6.3.5 #2 인라인을 인라인 블록으로 바꾸기
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
+        06-03-box-model.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+    -->
+    <style>
+        span{
+            width:100px;
+            border:1px solid black;
+        }
+        a{
+            display:inline-block;
+            width:100px;
+            border:1px solid black;
+        }
+    </style>
+</head>
+<body>
+    <!-- 이 페이지가 어느 절의 예제인지 알려 주는 안내 (예제 CSS 규칙에 해당하지 않는 header 태그 사용) -->
+    <header>
+        📘 6.3 박스 모델을 구성하는 속성 다루기 &gt; 6.3.5 박스 모델의 성격과 display 속성 &gt; 예제 #2<br>
+        (06-03-box-model.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <hr>
+    <p>✘ span{width:100px} → span은 인라인 성격이라 width가 적용되지 않아 글자 크기만큼만 테두리가 생긴다</p>
+    <span>span</span> <span>span</span>
+    <p>✔ a{display:inline-block; width:100px} → 한 줄에 나란히 놓이면서 width 100px도 적용된다</p>
+    <a href="#">a 태그</a> <a href="#">a 태그</a>
+</body>
+</html>

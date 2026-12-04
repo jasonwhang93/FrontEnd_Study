@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.3.2 #2 border 한 번에 지정하기</title>
+    <!--
+        6.3.2 #2 border 한 번에 지정하기
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
+        06-03-box-model.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+    -->
+    <style>
+        h1{
+            border:1px solid #f00;
+        }
+        h2{
+            border-bottom:2px dotted black;
+        }
+    </style>
+</head>
+<body>
+    <!-- 이 페이지가 어느 절의 예제인지 알려 주는 안내 (예제 CSS 규칙에 해당하지 않는 header 태그 사용) -->
+    <header>
+        📘 6.3 박스 모델을 구성하는 속성 다루기 &gt; 6.3.2 border 영역 &gt; 예제 #2<br>
+        (06-03-box-model.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <hr>
+    <div>✔ h1{border:1px solid #f00} → 네 방향 모두 1px 빨간 실선<br>✔ h2{border-bottom:2px dotted black} → 아래쪽만 2px 검은 점선</div>
+    <h1>h1</h1>
+    <h2>h2</h2>
+</body>
+</html>

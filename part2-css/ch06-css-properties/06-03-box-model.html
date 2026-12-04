@@ -11,35 +11,13 @@
     -->
     <style>
         /* 이 파일에서 연습할 CSS를 여기에 작성 */
-        /*6.3.1 margin 영역 #1*/
-        p{
-            margin-bottom:20px;
-        }
-
-        /*6.3.1 margin 영역 #2*/
-        p{
-            margin:10px 20px; /* 위쪽과 아래쪽은 10px, 왼쪽과 오른쪽은 20px 외부 여백 적용 */
-        }
-
-        /*6.3.1 margin 영역 #3*/
-        p{
-            margin:10px 20px 30px; 
-        }
-
-        /*6.3.1 margin 영역 #4*/
-        p{
-            margin:10px 20px 30px 40px; 
-        }
-
-        /*6.3.1 margin 영역 #5*/
-        .first{
-            margin-bottom: 20px;
-        }
-        .second{
-            margin-top: 30px;
-        }
-
-
+        /*
+            [예제를 나눈 방법]
+            6.3의 예제는 p, div, h1, h2에 규칙을 여러 번 적용해서 한 파일에 모으면 서로 겹친다.
+            (예: p{margin:...} 규칙 4개가 모든 p에 겹쳐 마지막 규칙만 보임)
+            그래서 6.1·6.2처럼 예제마다 examples 폴더에 작은 HTML 파일을 따로 만들고,
+            이 파일에는 각 예제의 코드(주석)와 예제 페이지로 가는 링크를 남겼다.
+        */
     </style>
 </head>
 <body>
@@ -48,34 +26,34 @@
         <!--
             [책 내용 정리]
             HTML 문서에서 사용된 각각의 요소가 어떤 원리로 웹 브라우저에 배치되어 표시되는지 이해하려면 박스 모델(box model)을 알아야 한다.
-            박스 모델은 모든 HTML 요소가 사각형의 박스로 둘러 쌓여 있다는 개념이다.
+            박스 모델은 모든 HTML 요소가 사각형의 박스로 둘러싸여 있다는 개념이다.
             박스 형태의 요소들을 하나씩 원하는 곳에 배치해 원하는 모양으로 만들어 나가는 것이 결국 웹 페이지를 만드는 본질이다.
-            평범한 물건을 현미경으로 바라보면 평소에는 보지 못한 작은 것까지 보이는 것처럼 
+            평범한 물건을 현미경으로 바라보면 평소에는 보지 못한 작은 것까지 보이는 것처럼
             웹 브라우저에 표시되는 외적인 요소들을 자세히 들여다보면 박스 모델이 있다고 이해하면 된다.
 
             그림 6-17 박스 모델
-            margin(가장 큰 박스) > border > pading > content
+            margin(가장 큰 박스) > border > padding > content
 
             박스 모델은 크게 다음과 같은 4가지 요소로 구성된다.
 
-            표6-9 박스 모델의 구성 요소(구성 요소 | 설명)
+            표 6-9 박스 모델의 구성 요소(구성 요소 | 설명)
             1) margin | 요소의 외부 여백을 의미한다.
-            2) border | 요소의 테두리(경계선)을 의미한다.
+            2) border | 요소의 테두리(경계선)를 의미한다.
             3) padding | 요소의 내부 여백을 의미한다.
             4) content | 요소의 내용을 의미한다.
 
             그러면 지금까지 태그로 만든 요소들이 박스 모델로 구성됐는지 확인해 보자.
             예제 코드 하나를 실행해 웹 브라우저에 표시한 뒤에 크롬 브라우저의 개발자 도구(F12)를 열어보자.
-            그러면 개발자 도구가 그림처러 웹 브라우저의 오른쪽에 생긴다.
+            그러면 개발자 도구가 그림처럼 웹 브라우저의 오른쪽에 생긴다.
 
             개발자 도구를 원하는 위치에 열리게 할 수도 있다.
-            그림 6-19처럼 개발자 도구의 오른쪽 위에 보이는 점3개짜리 아이콘을 클릭하면 맨 위에 Dockside라는 메뉴가 보인다.
+            그림 6-19처럼 개발자 도구의 오른쪽 위에 보이는 점3개짜리 아이콘을 클릭하면 맨 위에 Dock side라는 메뉴가 보인다.
             메뉴의 각 아이콘을 클릭하면 왼쪽부터 순서대로 '창 모드', '왼쪽', '아래쪽', '오른쪽'으로 개발자 도구의 위치가 바뀐다.
 
-            그리고 개발자 도구 왼쪽 위를 보면 화살표 모양의 아이콘이 있다. 
+            그리고 개발자 도구 왼쪽 위를 보면 화살표 모양의 아이콘이 있다.
             이 아이콘을 클릭하면 웹 브라우저에 표시되는 요소를 선택할 수 있다.
 
-            요소 선택 도구를 선택한 상태로 자세히 보고 싶은 요소를 클릭하면 해당 요소가 선택되고 
+            요소 선택 도구를 선택한 상태로 자세히 보고 싶은 요소를 클릭하면 해당 요소가 선택되고
             개발자 도구 아래쪽에서 선택한 요소의 박스 모델을 보여준다.
 
             이처럼 개발자 도구를 사용해, HTML 태그로 작성된 요소들이 박스 모델을 가지고 있음을 확인할 수 있다.
@@ -93,20 +71,20 @@
 
             박스 모델은 사각형 모양이라서 각 방향에 해당하는 속성이 독립적으로 존재한다.
             margin 영역을 다룰 때 사용할 수 있는 속성으로는 margin-top, margin-right, margin-bottom, margin-left가 있고,
-            모든 방향을 통합해 margin 속성으로 사용할 수도 있다. 
+            모든 방향을 통합해 margin 속성으로 사용할 수도 있다.
             속성값에는 크기를 넣으면 된다.
 
             형식
             margin-top:<크기>;
             margin-right:<크기>;
             margin-bottom:<크기>;
-            margin-left<크기>;
+            margin-left:<크기>;
             margin:<margin-top><margin-right><margin-bottom><margin-left>;
             margin:<margin-top><margin-right><margin-bottom>;
-            margin:<margin-top & margin-right><margin-bottom & margin-left>;   
+            margin:<margin-top & margin-bottom><margin-right & margin-left>;
             margin:<margin-top & margin-right & margin-bottom & margin-left>;
 
-            각 방향에 해당하는 속성은 형식이 비교적 간단하지만, 
+            각 방향에 해당하는 속성은 형식이 비교적 간단하지만,
             네 방향을 한 번에 정할 수 있는 margin 속성은 속성값을 작성하는 방법에 따라 적용되는 방식이 달라진다.
             margin 속성값을 공백으로 구분해 4개를 적으면 순서대로 margin-top, margin-right, margin-bottom, margin-left의 값을 의미한다.
             그리고 3개를 적으면 순서대로 margin-top, margin-right, margin-bottom의 값이고,
@@ -114,12 +92,16 @@
             2개를 적으면 margin-top과 margin-bottom, margin-left와 margin-right가 그룹으로 묶여 같은 값으로 지정된다.
             마지막으로 값을 1개 적으면 모든 방향이 같은 값을 가지게 된다.
 
-            다음 예제는 p 태그로 작성된 두 요소의 간격을 20px만큼 벌리기 위해 margin-bottom 속성을 적용한다.    
+            다음 예제는 p 태그로 작성된 두 요소의 간격을 20px만큼 벌리기 위해 margin-bottom 속성을 적용한다.
         -->
 
-        <!-- 6.3.1 margin 영역 #1 [예제 코드] -->
-        <p>lorem1</p>
-        <p>lorem2</p>
+        <!-- [6.3.1 margin 영역 #1 예제 코드] -->
+        <!--
+            p{
+                margin-bottom:20px;
+            }
+        -->
+        <p><a href="examples/06-03-1-1-margin-bottom.html">▶ 예제 열기 : 6.3.1 #1 p에 margin-bottom 20px</a></p>
 
         <!--
             [책 내용 정리]
@@ -128,15 +110,19 @@
 
             그런데 실행결과를 보면 아래쪽 말고 위쪽에도 margin이 적용되었다.
             이러한 결과가 나타나는 이유는 기본 스타일 시트에 의해 p 태그에 이미 속성값(16px)이 적용됐기 때문이다.
-            다만, 기본 스타일 시트에 정의된 스타일 속성보다 사용자가 정의한 스타일 속성이 우선순위가 더 높아서 아래쪽으 20px로 변경된 것뿐이다.
+            다만, 기본 스타일 시트에 정의된 스타일 속성보다 사용자가 정의한 스타일 속성이 우선순위가 더 높아서 아래쪽은 20px로 변경된 것뿐이다.
 
             예제를 하나 더 살펴보자.
             다음 예제는 margin 속성으로 위쪽과 아래쪽, 왼쪽과 오른쪽 값을 지정한다.
         -->
 
-        <!-- 6.3.1 margin 영역 #2 [예제 코드] -->
-        <p>lorem1</p>
-        <p>lorem2</p>
+        <!-- [6.3.1 margin 영역 #2 예제 코드] -->
+        <!--
+            p{
+                margin:10px 20px; /* 위쪽과 아래쪽은 10px, 왼쪽과 오른쪽은 20px */
+            }
+        -->
+        <p><a href="examples/06-03-1-2-margin-2-values.html">▶ 예제 열기 : 6.3.1 #2 margin 값 2개 (위·아래 / 왼쪽·오른쪽)</a></p>
 
         <!--
             [책 내용 정리]
@@ -144,13 +130,21 @@
             속성값이 3개, 4개로 바꿔 가면서 어떻게 적용되는지 직접 확인해 보자.
         -->
 
-        <!-- 6.3.1 margin 영역 #3 [예제 코드] -->
-        <p>lorem1</p>
-        <p>lorem2</p>
+        <!-- [6.3.1 margin 영역 #3 예제 코드] -->
+        <!--
+            p{
+                margin:10px 20px 30px; /* 위 10px, 왼쪽·오른쪽 20px, 아래 30px */
+            }
+        -->
+        <p><a href="examples/06-03-1-3-margin-3-values.html">▶ 예제 열기 : 6.3.1 #3 margin 값 3개 (위 / 왼쪽·오른쪽 / 아래)</a></p>
 
-        <!-- 6.3.1 margin 영역 #4 [예제 코드] -->
-        <p>lorem1</p>
-        <p>lorem2</p>
+        <!-- [6.3.1 margin 영역 #4 예제 코드] -->
+        <!--
+            p{
+                margin:10px 20px 30px 40px; /* 위 10px, 오른쪽 20px, 아래 30px, 왼쪽 40px (시계 방향) */
+            }
+        -->
+        <p><a href="examples/06-03-1-4-margin-4-values.html">▶ 예제 열기 : 6.3.1 #4 margin 값 4개 (위·오른쪽·아래·왼쪽)</a></p>
 
 
         <!--
@@ -160,7 +154,7 @@
             margin 겹침 현상은 인접한 margin 값이 둘 중 더 큰 값으로 통일되는 것을 말한다.
             어떤 두 요소가 있는데 첫 번째 요소에는 margin 값이 아래쪽에 20px이 적용됐고,
             두 번째 요소에는 margin 값이 위쪽으로 30px이 적용됐다고 가정해보자.
-            
+
             두 요소 사이의 간격은 20px과 30px를 합한 50px이 될 것 같지만,
             실제로는 30px이 적용된다.
             이러한 현상이 바로 margin 겹침 현상이다.
@@ -169,9 +163,16 @@
             margin 겹침 현상을 예제로 확인해보자.
         -->
 
-        <!-- 6.3.1 margin 영역 #5 [예제 코드] -->
-        <p class="first">lorem1</p>
-        <p class="second">lorem2</p>
+        <!-- [6.3.1 margin 영역 #5 예제 코드] -->
+        <!--
+            .first{
+                margin-bottom:20px;
+            }
+            .second{
+                margin-top:30px;
+            }
+        -->
+        <p><a href="examples/06-03-1-5-margin-collapse.html">▶ 예제 열기 : 6.3.1 #5 margin 겹침 현상</a></p>
 
         <!--
             [책 내용 정리]
@@ -184,15 +185,139 @@
         <h2>6.3.2 border 영역</h2>
         <!--
             [책 내용 정리]
-        -->
+            두 번째 영역은 border이다.
+            border 영역은 margin보다 안쪽에 있으며, 요소의 테두리(경계선)를 담당한다.
 
-        <!-- [예제 코드] -->
+            border 영역도 margin 영역과 똑같이 위쪽, 아래쪽, 오른쪽, 왼쪽 방향에 해당하는 속성이 있다.
+            border-top, border-right, border-bottom, border-left 속성인데,
+            역시 모든 방향을 한 번에 똑같은 값으로 적용하고 싶다면 border 속성을 사용하면 된다.
+            다만, border 속성은 margin 속성과 달리 여러 속성값이 복합적으로 사용된다.
+
+            형식 : border:<border-width><border-style><color>;
+
+            border 속성과 border-<방향> 속성 모두 똑같이 border-width, border-style, color 속성값을 사용한다.
+            그러면 각 속성값이 어떤 속성값인지 알아보자.
+            단, color 속성은 텍스트 속성에서 다룬 color 속성과 동일하므로 6.2.6 color 속성을 참고하면 된다.
+        -->
 
         <!--
             [책 내용 정리]
+            1. border-width 속성
+            border-width 속성은 테두리 굵기를 지정한다.
+            속성값으로는 단위를 포함한 크기를 사용한다.
 
+            형식 : border-width:<크기>;
+
+            다음과 같이 작성하면 테두리 굵기를 2px로 지정한다.
         -->
 
+        <!-- [예제 코드] -->
+        <!--
+            border-width:2px;
+        -->
+
+        <!--
+            [책 내용 정리]
+            2. border-style 속성
+            border-style 속성은 테두리 모양을 지정한다.
+
+            형식 : border-style:<속성값>;
+
+            사용할 수 있는 속성값은 다음과 같다.
+
+            표 6-10 border-style 속성값(속성값 | 설명)
+            1) none | 테두리를 그리지 않는다.
+            2) hidden | 테두리를 화면에서 감춘다.
+            3) solid | 테두리를 실선으로 그린다.
+            4) double | 테두리를 이중 실선으로 그린다.
+            5) dotted | 테두리를 점선으로 그린다.
+            6) dashed  | 테두리를 dotted보다 긴 점선으로 그린다.
+            7) groove | 테두리가 파인 것처럼 그린다.
+            8) ridge | 테두리가 튀어나온 것처럼 그린다.
+            9) inset | 테두리를 요소가 파인 것처럼 그린다.
+            10) outset | 테두리를 요소가 튀어나온 것처럼 그린다.
+
+            각 속성값을 적용한 결과는 다음과 같다.
+            그림 6-27 border-style 속성값에 따른 웹 브라우저 표시(크롬일 때)
+            (아래 "6.3.2 #1" 예제 페이지에서 10가지 모양을 직접 확인)
+
+            TIP : border-style 속성은 웹 브라우저마다 보이는 모습이 조금씩 차이가 있다.
+            그래서 사용자 경험을 중요시하는 웹 페이지를 제작한다면 웹 브라우저별로 표시되는 모습을 미리 확인하는 것이 좋다.
+
+            border 속성은 앞에서 알아본 세 가지 속성의 속성값으로 사용하므로 다음과 같이 지정할 수 있다.
+        -->
+
+        <!-- [6.3.2 border 영역 #1 예제 코드] -->
+        <!--
+            p{
+                border-width:1px;
+            }
+            .none{
+                border-style:none;
+            }
+            .hidden{
+                border-style:hidden;
+            }
+            .solid{
+                border-style:solid;
+            }
+            .double{
+                border-style:double;
+            }
+            .dotted{
+                border-style:dotted;
+            }
+            .dashed{
+                border-style:dashed;
+            }
+            .groove{
+                border-style:groove;
+            }
+            .ridge{
+                border-style:ridge;
+            }
+            .inset{
+                border-style:inset;
+            }
+            .outset{
+                border-style:outset;
+            }
+        -->
+        <p><a href="examples/06-03-2-1-border-style.html">▶ 예제 열기 : 6.3.2 #1 border-width와 border-style 값 10가지</a></p>
+
+        <!-- [6.3.2 border 영역 #2 예제 코드] -->
+        <!--
+            h1{
+                border:1px solid #f00;
+            }
+            h2{
+                border-bottom:2px dotted black;
+            }
+        -->
+        <p><a href="examples/06-03-2-2-border.html">▶ 예제 열기 : 6.3.2 #2 border 한 번에 지정하기</a></p>
+
+        <!--
+            [책 내용 정리]
+            수 코딩의 조언
+            border 속성은 앞에서 설명한 것처럼 값이 border-width, border-style, color 속성으로 구성되는데,
+            속성값에 사용한 속성들도 각 속성만의 방향성을 가진다.
+
+            그림 6-29 border-style 속성의 방향성
+            border-style
+            border-top-style
+            border-left-style
+            border-right-style
+            border-block-style
+            border-bottom-style
+            border-inline-style
+            border-block-end-style
+            border-inline-end-style
+            border-block-start-style
+            border-inline-start-style
+
+            그러나 실무에서 정확하게 한 방향을 콕 집어서 사용하는 경우는 거의 없으니
+            다양한 방향으로 속성을 지정할 수 있다는 정도만 알고 있으면 된다.
+        -->
     </section>
 
     <!-- ========== 6.3.3 padding 영역 ========== -->
@@ -200,15 +325,47 @@
         <h2>6.3.3 padding 영역</h2>
         <!--
             [책 내용 정리]
+            padding 영역은 margin, border 영역보다 안쪽에 있으며 요소의 내부 여백을 담당한다.
+
+            그림 6-30 padding 영역
+
+            padding 영역에서 사용할 수 있는 속성은 margin 영역에서 사용하는 속성과 형식이 매우 비슷하다.
+
+            형식 :
+            padding-top:<크기>;
+            padding-right:<크기>;
+            padding-bottom:<크기>;
+            padding-left:<크기>;
+            padding:[padding-top][padding-right][padding-bottom][padding-left];
+            padding:[padding-top][padding-right][padding-bottom];
+            padding:[padding-top & padding-bottom][padding-right & padding-left];
+            padding:[padding-top & padding-right & padding-bottom & padding-left];
+
+            속성의 사용 방법이나 속성값의 적용 원리는 margin 영역과 똑같으니 6.3.1 margin 영역을 참고하면 된다.
+            여기서는 예제 하나만 살펴보고 넘어갑니다.
+
+            다음 코드는 p 태그에 border 속성과 padding 속성을 적용합니다.
+
         -->
 
-        <!-- [예제 코드] -->
+        <!-- [6.3.3 padding 영역 #1 예제 코드] -->
+        <!--
+            p{
+                border:1px solid black;
+                padding:10px;
+            }
+        -->
+        <p><a href="examples/06-03-3-1-padding.html">▶ 예제 열기 : 6.3.3 #1 border와 padding</a></p>
 
         <!--
             [책 내용 정리]
 
-        -->
+            그림 6-31 실행결과
 
+            코드를 실행해 개발자 도구로 p 태그를 선택한다.
+            그 상태로 박스 모델을 보면 주황색이 margin, 초록색이 padding, 파란색이 content 영역이다.
+            여기서 초록색의 padding 영역은 박스 모델에서 margin, border 영역보다 안쪽에 있으므로 테두리 안쪽에 여백이 지정됨을 확인할 수 있다.
+        -->
     </section>
 
     <!-- ========== 6.3.4 content 영역 ========== -->
@@ -216,14 +373,152 @@
         <h2>6.3.4 content 영역</h2>
         <!--
             [책 내용 정리]
+            2.1.3 문법에서 배운 HTML의 기본 문법이 기억나죠?
+            이때 시작 태그와 종료 태그 사이에 작성하는 것이 콘텐츠였다.
+            박스 모델에서도 content 영역은 시작 태그와 종료 태그 사이에 사용된 콘텐츠가 속하는 영역이다.
+            그래서 다른 박스 모델의 구성 요소와는 다르게 content 영역은 content 영역 자체를 다루는 속성은 없다.
+            다만 6.2 텍스트 속성으로 텍스트 꾸미기에 나온 텍스트 관련 스타일 속성이면 모두 content 영역을 제어하는 속성이라 할 수 있다.
+            여기에 추가로 content 영역을 제어하는 속성처럼 content 영역에 영향을 주는 width 속성과 height 속성이 있다.
         -->
 
-        <!-- [예제 코드] -->
+        <!--
+            [책 내용 정리]
+            1. width와 height 속성
+            width 속성은 content 영역의 너비를, height 속성은 content 영역의 높이를 지정하는데 사용한다.
+            속성값으로는 단위를 포함한 크기를 넣는다.
+
+            형식 :
+            width:<크기>;
+            height:<크기>;
+
+            width와 height 속성을 사용해 div 태그의 너비와 높이를 다음과 같이 지정할 수 있다.
+            너비와 높이가 더 잘 보이도록 border 속성으로 테두리도 지정한다.
+        -->
+
+        <!-- [6.3.4 content 영역 #1 예제 코드] -->
+        <!--
+            div{
+                width:100px;
+                height:100px;
+                border:1px solid black;
+            }
+        -->
+        <p><a href="examples/06-03-4-1-width-height.html">▶ 예제 열기 : 6.3.4 #1 width와 height</a></p>
 
         <!--
             [책 내용 정리]
 
+            TIP : width 속성으로 HTML 요소의 너비를 줄였을 때,
+            다음 코드처럼 margin 속성을 적용하면 수평방향으로 중앙에 HTML 요소가 위치하게 된다.
         -->
+
+        <!-- [6.3.4 content 영역 #2 예제 코드] -->
+        <!--
+            div{
+                width:100px;
+                height:100px;
+                border:1px solid black;
+                margin-left:auto;
+                margin-right:auto; /* 또는 margin:0 auto; */
+            }
+        -->
+        <p><a href="examples/06-03-4-2-margin-auto.html">▶ 예제 열기 : 6.3.4 #2 margin auto로 가로 가운데 정렬</a></p>
+
+        <!--
+            [책 내용 정리]
+
+            코드를 실행하면 그림과 같이 div 태그의 너비와 높이가 100px만큼 지정되어 표시된다.
+        -->
+
+        <!--
+            [책 내용 정리]
+            2. box-sizing 속성
+            width와 height 속성은 content 영역에 직접 영향을 주는 속성이라서 때로는 의도치 않게 작동한다고 느껴질 때가 있다.
+            다음 코드가 그런 상황이다.
+        -->
+
+        <!-- [6.3.4 content 영역 #3 예제 코드] -->
+        <!--
+            div{
+                width:100px;
+                height:100px;
+                padding:10px;
+                border:1px solid black;
+                margin:10px;
+            }
+        -->
+        <p><a href="examples/06-03-4-3-box-sizing.html">▶ 예제 열기 : 6.3.4 #3 width가 100px인데 122px로 보이는 상황</a></p>
+
+        <!--
+            [책 내용 정리]
+            div 요소의 width와 height 속성을 각각 100px로 지정했으므로
+            화면에 표시되는 div 태그의 너비와 높이는 각각 100px이라고 생각하게 된다.
+            그런데 코드를 실행해 개발자 도구로 요소의 너비와 높이를 확인해 보면 조금 다른 결과가 나타난다.
+
+            그림 6-33 요소의 너비와 높이 오차 예시
+
+            width와 height 속성에 100px을 적용했는데도 웹 브라우저에 표시된 요소의 너비와 높이는 122px이다.
+            왜 100px이 아니라 122px이 나올까?
+            그 이유는 웹 브라우저가 요소를 화면에 렌더링 할 때
+            border, padding, content 영역의 너비와 높이를 종합적으로 계산하기 때문이다.
+            즉, 화면에 보이는 요소의 너비와 높이는 외부 여백인 margin 영역을 제외하고
+            border, padding, content 영역을 전부 포함한 크기가 된다.
+            그래서 화면에 표시되는 요소의 너비는 border 영역과 padding 영역까지 포함해
+            width 속성의 100px, padding 속성의 왼쪽 10px, 오른쪽 10px,
+            border 속성의 왼쪽 1px, 오른쪽 1px을 모두 더한 122px(100px + 10px + 10px + 1px + 1px)로 계산된다.
+            높이도 너비와 같은 방식으로 계산된다.
+
+            그림 6-34 width 속성을 적용한 요소의 너비 계산
+
+            그러면 어떤 요소를 화면에 표시할 때 처음 의도한 것처럼 100px로 표시하려면 어떻게 해야 할까?
+            가장 간단한 방법은 width 속성값을 border, padding 영역 크기를 제외한 78px로 설정하는 것이다.
+            그러면 요소의 너비와 높이는 100px(1px + 10px + 78px + 10px + 1px)이 된다.
+
+            그림 6-35 요소의 너비와 높이 조정 예시
+
+            하지만 이 방법은 항상 content 영역의 너비와 높이를 계산해야 하고,
+            padding이나 border의 값이 달라지면 다시 계산해야 한다는 불편함이 있다.
+            그래서 content 영역을 제어할 때 이런 불편한 계산 방식을 개선한 box-sizing 속성을 사용한다.
+
+            형식 : box-sizing:<속성값>;
+
+            속성값으로는 content-box와 border-box가 있다.
+
+            표 6-11 box-sizing 속성값(속성값 | 설명)
+            1) content-box | width, height 속성의 적용 범위를 content 영역으로 제한한다.
+            2) border-box | width, height 속성의 적용 범위를 border 영역으로 제한한다.
+
+            box-sizing 속성은 width, height 속성의 적용 기준을 지정한다.
+            이 속성은 기본으로 content-box 값이 적용된 상태여서 width, height 속성으로 지정되는 영역을 content 영역으로 제한한다.
+            따라서 값을 border-box로 정의하면 width, height 속성의 지정 영역을 border 영역으로 바꿀 수 있다.
+
+            기존 코드에서 width, height 속성값을 수정하는 대신 box-sizing 속성을 추가하고 값으로 border-box를 지정해보자.
+        -->
+
+        <!-- [6.3.4 content 영역 #4 예제 코드] -->
+        <!--
+            div{
+                width:100px;
+                height:100px;
+                padding:10px;
+                border:1px solid black;
+                margin:10px;
+                box-sizing:border-box; /* width, height 속성의 적용 기준을 바꿈 */
+            }
+        -->
+        <p><a href="examples/06-03-4-4-box-sizing-border-box.html">▶ 예제 열기 : 6.3.4 #4 box-sizing:border-box로 해결</a></p>
+
+        <!--
+            [책 내용 정리]
+
+            그림 6-36 실행 결과
+
+            코드를 실행하면 요소의 너비와 높이는 122px이 아니라 정확히 width, height 속성에 지정한 크기만큼 표시되는 것을 볼 수 있다.
+            box-sizing 속성을 border-box 값으로 지정하면
+            width, height 속성에 지정한 크기에 요소를 맞추기 위해 내부 content 영역의 너비와 높이가 자동으로 조정된다.
+            box-sizing 속성값을 border-box로 지정하고 요소의 너비와 높이를 다루면 훨씬 편하게 제어할 수 있다.
+        -->
+
 
     </section>
 
@@ -232,15 +527,104 @@
         <h2>6.3.5 박스 모델의 성격과 display 속성</h2>
         <!--
             [책 내용 정리]
+            앞에서 살펴봤듯이 HTML의 모든 태그는 박스 모델을 가지고 있다.
+            그런데 이를 자세히 들여다보면 박스 모델도 블록, 인라인, 인라인 블록이라는 서로 다른 성격이 존재한다.
+
+            1. 블록 성격
+            블록 성격은 hn, p, div 태그를 사용했을 때 요소의 너비가 콘텐츠 유무와 상관없이 항상 가로 한 줄을 다 차지하는 것을 말한다.
+            그래서 hn, p, div 태그를 여러 번 사용하면 무조건 줄 바꿈된다.
+
+            2. 인라인 성격
+            인라인 성격은 a, span, strong 태그를 사용했을 때 요소의 너비를 콘텐츠 크기만큼만 차지하는 성격을 말한다.
+            그래서 a, span, strong 태그를 여러 번 사용할 때 웹 브라우저의 수평 공간이 남아 있으면 한 줄로 배치된다.
+
+            3. 인라인 블록 성격
+            인라인 블록 성격은 인라인 성격처럼 요소의 너비가 콘텐츠 크기만큼만 차지하지만,
+            그외의 성격은 블록 성격을 가지는 복합적인 성격을 말한다.
+            그래서 img 태그를 사용할 때 웹 브라우저의 수평 공간이 남아 있으면 한 줄로 배치된다.
+
+            4. 블록 vs 인라인 vs 인라인 블록
+            박스 모델의 3가지 성격은 박스 모델의 구성 요소와 관련한 속성을 적용할 때 조금씩 차이가 있다.
+            블록 성격이나 인라인 블록 성격은 width, height, margin, padding 속성이 전부 적용되지만,
+            인라인 성격은 width, height 속성은 적용되지 않고 padding과 margin 속성은 각각 왼쪽과 오른쪽 방향만 적용된다.
+            실제로 인라인 성격인 span 태그에 width 속성이나 height 속성을 지정하면 너비와 높이가 설정되지 않는다.
+            padding 속성과 margin 속성도 위쪽과 아래쪽은 적용되지 않는다.
+
+            5. display 속성
+            HTML 태그가 기본적으로 가지고 있는 박스 모델의 성격은 display 속성을 사용하면 변경할 수 있다.
+            속성값으로는 block, inline, inline-block을 사용한다.
+            예를 들어, 블록 성격인 태그를 인라인 성격으로 바꾸고 싶다면 display 속성값을 inline으로 지정하면 된다.
         -->
 
-        <!-- [예제 코드] -->
+        <!-- [6.3.5 박스 모델의 성격과 display 속성 #1 예제 코드] -->
+        <!--
+            h1, h2{
+                display:inline;
+            }
+        -->
+        <p><a href="examples/06-03-5-1-display-inline.html">▶ 예제 열기 : 6.3.5 #1 블록 성격을 인라인으로 바꾸기</a></p>
 
         <!--
             [책 내용 정리]
+            반대로 인라인 성격인 태그를 블록 성격이나 인라인 블록 성격으로 바꾸고 싶다면
+            display 속성값을 block 또는 inline-block으로 지정하면 된다.
 
         -->
 
+        <!-- [예제 코드] -->
+        <!--
+            a{
+                display:inline-block;
+            }
+            img{
+                display:block;
+            }
+        -->
+        <!-- [6.3.5 박스 모델의 성격과 display 속성 #2 예제 코드] -->
+        <!--
+            span{
+                width:100px;
+                border:1px solid black;
+            }
+            a{
+                display:inline-block;
+                width:100px;
+                border:1px solid black;
+            }
+        -->
+        <p><a href="examples/06-03-5-2-display-inline-block.html">▶ 예제 열기 : 6.3.5 #2 인라인을 인라인 블록으로 바꾸기</a></p>
+    </section>
+    <!-- ========== 6.3 핵심 정리 ========== -->
+    <section>
+        <h2>📌 6.3 핵심 정리</h2>
+        <!--
+            [핵심 키워드]
+            - 박스 모델 : 모든 HTML 요소는 사각형 박스, 바깥부터 margin > border > padding > content
+            - margin : 요소 바깥 여백 (margin-top·right·bottom·left, 통합 margin)
+            - margin 겹침(margin collapse) : 형제 요소의 위아래 margin이 만나면 더 큰 값 하나만 적용
+            - border : 테두리, border:<굵기> <모양> <색상>; (border-width / border-style / color)
+            - padding : 테두리 안쪽 여백 (사용법은 margin과 같음)
+            - width / height : content 영역의 너비·높이
+            - box-sizing : width·height의 기준 → content-box(기본값) / border-box
+            - 블록 / 인라인 / 인라인 블록 : 박스 모델의 3가지 성격
+            - display : 박스 성격 바꾸기 (block, inline, inline-block)
+
+            [이것만 기억하기]
+            1. margin·padding 값 개수 규칙 (시계 방향 : 위 → 오른쪽 → 아래 → 왼쪽)
+               - 4개 : 위 오른쪽 아래 왼쪽       예) margin:10px 20px 30px 40px;
+               - 3개 : 위 / 좌우 / 아래           예) margin:10px 20px 30px;
+               - 2개 : 위아래 / 좌우              예) margin:10px 20px;
+               - 1개 : 네 방향 모두
+            2. 위아래 margin은 겹친다 : 20px + 30px → 50px이 아니라 30px
+            3. 화면에 보이는 크기 = content + padding + border (margin 제외)
+               예) width:100px; padding:10px; border:1px; → 122px
+            4. box-sizing:border-box; 를 쓰면 width에 padding·border가 포함되어 지정한 크기 그대로 보인다
+            5. 가로 가운데 정렬 : width를 정하고 margin:0 auto;
+            6. 블록(div, p, hn) : 한 줄 전체 차지, width·height·margin·padding 모두 적용
+               인라인(a, span, strong) : 콘텐츠 크기만큼, width·height 적용 안 됨, 위아래 margin·padding 적용 안 됨
+               인라인 블록(img) : 한 줄에 나란히 + width·height 적용
+            7. 개발자 도구(F12) 요소 선택 도구로 박스 모델 확인 : 주황 margin, 초록 padding, 파랑 content
+        -->
     </section>
 </body>
 </html>
