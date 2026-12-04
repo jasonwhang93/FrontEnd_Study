@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.4.7 #1 background 단축 속성</title>
+    <!--
+        6.4.7 #1 background 단축 속성
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
+        06-04-background.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+        이미지: ../images/coffee.jpg (Claude가 그린 160 × 120 연습용 그림, 책 이미지와 크기가 같음)
+    -->
+    <style>
+        div{
+            width:160px;
+            height:120px;
+            background:red url('../images/coffee.jpg') no-repeat center/100% 100% fixed;
+            /* 개별 속성으로 쓰면
+            background-color:red;
+            background-image:url('../images/coffee.jpg');
+            background-repeat:no-repeat;
+            background-position:center;
+            background-size:100% 100%;
+            background-attachment:fixed; */
+        }
+    </style>
+</head>
+<body>
+    <!-- 이 페이지가 어느 절의 예제인지 알려 주는 안내 (예제 CSS 규칙에 해당하지 않는 header 태그 사용) -->
+    <header>
+        📘 6.4 배경 속성으로 요소의 배경 설정하기 &gt; 6.4.7 background 속성으로 한 번에 지정하기 &gt; 예제 #1<br>
+        (06-04-background.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <hr>
+    <p>✔ background:red url() no-repeat center/100% 100% fixed → 개별 속성 6줄을 한 줄로 쓴 것<br>⚠ fixed라서 100% 100%가 상자가 아니라 브라우저 화면 크기 기준이 된다 → 이미지가 화면 크기로 커져서 상자에는 일부만 보인다 (6.4.6 fixed 참고)<br>(수코딩의 조언: 의미를 알아보기 어려워서 되도록 개별 속성으로 쓰자)</p>
+    <div></div>
+</body>
+</html>

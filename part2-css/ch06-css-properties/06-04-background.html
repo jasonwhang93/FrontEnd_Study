@@ -11,25 +11,55 @@
     -->
     <style>
         /* 이 파일에서 연습할 CSS를 여기에 작성 */
+        /*
+            [예제를 나눈 방법]
+            6.4의 예제는 대부분 div 하나에 배경을 지정하는 방식이라 한 파일에 모으면 서로 겹친다.
+            그래서 6.1~6.3처럼 예제마다 examples 폴더에 작은 HTML 파일을 따로 만들고,
+            이 파일에는 각 예제의 코드(주석)와 예제 페이지로 가는 링크를 남겼다.
+            이미지: images/coffee.jpg (Claude가 그린 160 × 120 연습용 그림, 책 이미지와 같은 크기)
+        */
     </style>
 </head>
 <body>
     <h1>6.4 배경 속성으로 요소의 배경 설정하기</h1>
+
+    <!--
+        [책 내용 정리]
+        모든 HTML 태그는 박스 모델을 가지고 있다.
+        박스 모델에서 padding과 content 영역은 요소의 배경을 나타내는 영역인데,
+        이러한 박스 모델의 배경에는 색상이나 이미지와 같은 스타일을 지정할 수 있다.
+    -->
 
     <!-- ========== 6.4.1 background-color 속성 ========== -->
     <section>
         <h2>6.4.1 background-color 속성</h2>
         <!--
             [책 내용 정리]
+            background-color 속성을 사용하면 요소의 배경에 색상을 넣을 수 있다.
+            속성값으로는 색상값을 사용하면 된다.
+
+            형식 : background-color:<색상값>;
+
+            만약 div 태그로 작성된 요소의 배경을 빨간색으로 지정하고 싶다면 다음처럼 작성하면 된다.
         -->
 
-        <!-- [예제 코드] -->
+        <!-- [6.4.1 background-color 속성 #1 예제 코드] -->
+        <!--
+            div{
+                width:100px;
+                height:100px;
+                background-color:red;
+            }
+        -->
+        <p><a href="examples/06-04-1-1-background-color.html">▶ 예제 열기 : 6.4.1 #1 div 배경을 빨간색으로</a></p>
 
         <!--
             [책 내용 정리]
 
-        -->
+            그림 6-37 실행결과
 
+            코드를 실행하면 그림과 같이 div 요소의 배경에 빨간색이 적용되어 표시된다.
+        -->
     </section>
 
     <!-- ========== 6.4.2 background-image 속성 ========== -->
@@ -37,15 +67,82 @@
         <h2>6.4.2 background-image 속성</h2>
         <!--
             [책 내용 정리]
+            요소의 배경에 background-image 속성을 사용하면 이미지를 넣을 수 있다.
+            속성값은 삽입할 이미지의 경로를 url() 함수로 지정하면 된다.
+
+            형식 : background-image:url('이미지 경로');
+
+            div 요소의 배경에 이미지를 넣어보자.
         -->
 
-        <!-- [예제 코드] -->
+        <!-- [6.4.2 background-image 속성 #1 예제 코드] -->
+        <!--
+            div{
+                width:160px;
+                height:120px;
+                background-image:url('images/coffee.jpg');
+            }
+        -->
+        <p><a href="examples/06-04-2-1-background-image.html">▶ 예제 열기 : 6.4.2 #1 이미지 크기와 같은 배경</a></p>
 
         <!--
             [책 내용 정리]
 
+            그림 6-38 실행결과
+
+            코드를 실행하면 div 요소에 이미지가 삽입된 상태로 표시된다.
+            그런데 background-image 속성을 사용할 때 두 가지 주의사항이 있다.
+
+            첫째, 요소의 배경 크기가 반드시 있어야 한다.
+            background-image 속성은 요소의 배경에 이미지를 삽입하는 원리이기 때문에
+            요소 배경의 너비와 높이를 지정하지 않으면 이미지가 보이지 않는다.
+            예제 코드에서 background-image 속성에 width와 height 속성을 같이 사용한 이유가 바로 이 때문이다.
+            이 주의사항은 background-color 속성도 해당한다.
+
+            둘째, 이미지의 크기가 요소의 배경 크기와 맞지 않으면 어색하게 보인다.
+            예를 들어, 앞의 코드에 사용한 이미지 크기는 가로 160px, 세로 120px이다.
+            그래서 코드에서 width와 height 속성을 이미지의 크기와 똑같이 지정했다.
+            그런데 요소의 배경 크기가 이미지보다 작거나 크면 어떻게 될까?
+            요소의 배경이 삽입하려는 이미지보다 작은 경우부터 살펴보자.
         -->
 
+        <!-- [6.4.2 background-image 속성 #2 예제 코드] -->
+        <!--
+            div{
+                width:80px;  /* 이미지 크기보다 1/2 작게 설정 */
+                height:60px; /* 이미지 크기보다 1/2 작게 설정 */
+                background-image:url('images/coffee.jpg');
+            }
+        -->
+        <p><a href="examples/06-04-2-2-background-image-small.html">▶ 예제 열기 : 6.4.2 #2 배경이 이미지보다 작을 때</a></p>
+
+        <!--
+            [책 내용 정리]
+
+            그림 6-39 실행결과
+
+            원본 이미지가 일부 잘린다.
+            앞의 실행결과와 비교하니 차이가 확연하다.
+            이와 반대로 요소의 배경이 삽입하려는 이미지보다 크면 어떻게 될까?
+        -->
+
+        <!-- [6.4.2 background-image 속성 #3 예제 코드] -->
+        <!--
+            div{
+                width:320px; /* 이미지 크기보다 2배 크게 설정 */
+                height:120px;
+                background-image:url('images/coffee.jpg');
+            }
+        -->
+        <p><a href="examples/06-04-2-3-background-image-big.html">▶ 예제 열기 : 6.4.2 #3 배경이 이미지보다 클 때</a></p>
+
+        <!--
+            [책 내용 정리]
+
+            그림 6-40 실행결과
+
+            실행결과를 보면 요소의 배경 너비에 맞추기 위해 이미지가 가로 방향으로 반복되어 채워진다.
+        -->
     </section>
 
     <!-- ========== 6.4.3 background-repeat 속성 ========== -->
@@ -53,15 +150,36 @@
         <h2>6.4.3 background-repeat 속성</h2>
         <!--
             [책 내용 정리]
+            앞에서 봤듯이 요소의 배경 크기가 삽입하려는 이미지보다 크면 이미지를 자동으로 반복해서 채운다.
+            이때 이미지 반복 설정을 바꾸려면 background-repeat 속성을 사용한다.
+
+            형식 : background-repeat:<속성값>;
+
+            속성값에 따라 바뀌는 설정은 다음과 같다.
+
+            표 6-12 background-repeat 속성값(속성값|설명)
+            1) no-repeat | 이미지를 반복하지 않는다.
+            2) repeat-x | 이미지를 가로 방향으로 반복한다.
+            3) repeat-y | 이미지를 세로 방향으로 반복한다.
+            4) repeat | 이미지를 가로와 세로 방향으로 반복한다.
+            5) round | 이미지를 반복하되 이미지가 요소에 딱 맞도록 크기를 자동 조절한다.
+            6) space | 이미지가 잘리지 않도록 반복한다.
+
+            만약 앞의 코드에서 이미지를 반복하고 싶지 않다면 no-repeat 값을 사용하면 된다.
+
         -->
 
-        <!-- [예제 코드] -->
-
+        <!-- [6.4.3 background-repeat 속성 #1 예제 코드] -->
         <!--
-            [책 내용 정리]
-
+            div{
+                width:320px; /* 이미지 크기보다 2배 크게 설정 */
+                height:120px;
+                background-image:url('images/coffee.jpg');
+                background-repeat:no-repeat;
+                border:1px solid black; /* 요소의 배경 크기가 잘 보이게 테두리 설정 */
+            }
         -->
-
+        <p><a href="examples/06-04-3-1-background-repeat.html">▶ 예제 열기 : 6.4.3 #1 반복하지 않기 (no-repeat)</a></p>
     </section>
 
     <!-- ========== 6.4.4 background-size 속성 ========== -->
@@ -69,15 +187,72 @@
         <h2>6.4.4 background-size 속성</h2>
         <!--
             [책 내용 정리]
+            요소의 배경 크기가 이미지보다 크면 background-repeat 속성으로 해결할 수 있지만,
+            요소의 배경 크기가 이미지보다 작을 때 이미지가 잘려 보이는 문제는 해결할 수 없다.
+            그 대신 이 문제는 background-size 속성으로 이미지 크기를 지정해서 처리할 수 있다.
+
+            형식 : background-size:auto|cover|contain|<너비 높이>;
+
+            속성값은 auto, cover, contain을 사용하거나 크기를 직접 지정해도 된다.
+
+            표 6-13 background-size 속성값(속성값|설명)
+            1) auto | 이미지 크기를 유지한다.
+            2) cover | 이미지의 가로 세로 비율을 유지하면서 크기를 확대하거나 축소해 요소의 배경에 꽉 채운다.
+            3) contain | 이미지의 가로 세로 비율을 유지하면서 이미지가 배경 요소 안에 들어가도록 크기를 확대하거나 축소한다.
+            4) <너비 높이> | 이미지 크기를 직접 지정한다.
+
+            cover와 contain은 비슷해 보이지만, 서로 다르게 작동하는 속성값이다.
+            다음 그림을 보면 속성값이 cover일 때 아래쪽 이미지가 일부 잘린다.
+            contain일 때도 비율을 유지하면서 이미지가 배경 요소에 꽉 차도록 확대하지만,
+            배경의 가로와 세로 중 한 부분이 가득 차면 그 상태에서 멈춘다.
+            그리고 못 채운 부분은 이미지를 반복해서 채운다.
+            다음 그림을 보면 세로는 가득 찼지만, 가로가 덜 차서 가로로 그림을 반복해서 채웠다.
+
+            그림 6-42 속성값 적용시
+            1) 요소 배경보다 작은 이미지
+            2) cover 적용 시
+            3) contain 적용 시
+
+            또는 다음처럼 너비와 높이를 직접 지정해도 된다. (아래 #1)
+            auto · cover · contain 차이는 #2 비교 예제에서 직접 확인
         -->
 
-        <!-- [예제 코드] -->
+        <!-- [6.4.4 background-size 속성 #1 예제 코드] -->
+        <!--
+            div{
+                width:80px;  /* 이미지 크기보다 1/2 작게 설정 */
+                height:60px; /* 이미지 크기보다 1/2 작게 설정 */
+                background-image:url('images/coffee.jpg');
+                background-size:80px 60px; /* 이미지의 너비와 높이를 80px, 60px로 지정 */
+            }
+        -->
+        <p><a href="examples/06-04-4-1-background-size.html">▶ 예제 열기 : 6.4.4 #1 이미지 크기를 직접 지정</a></p>
+
+        <!-- [6.4.4 background-size 속성 #2 예제 코드] -->
+        <!--
+            div{
+                width:320px;
+                height:200px;
+                border:1px solid black;
+                background-image:url('images/coffee.jpg');
+            }
+            .auto{
+                background-size:auto;
+            }
+            .cover{
+                background-size:cover;
+            }
+            .contain{
+                background-size:contain;
+            }
+        -->
+        <p><a href="examples/06-04-4-2-background-size-cover-contain.html">▶ 예제 열기 : 6.4.4 #2 auto · cover · contain 비교</a></p>
 
         <!--
             [책 내용 정리]
 
+            코드를 실행하면 이미지가 잘려 보이지 않고 배경에 딱 맞게 표시된다.
         -->
-
     </section>
 
     <!-- ========== 6.4.5 background-position 속성 ========== -->
@@ -85,15 +260,52 @@
         <h2>6.4.5 background-position 속성</h2>
         <!--
             [책 내용 정리]
+            background-position 속성으로 삽입하려는 이미지의 위치도 결정할 수 있다.
+
+            형식 : background-position:<x 위치> <y 위치>;
+
+            위치별로 사용할 수 있는 속성값은 다음 표와 같다.
+
+            표 6-14 background-position 속성값(위치|속성값|설명)
+            1) x | left, center, right | x축(가로) 방향의 위치를 지정한다.
+            2) y | top, center, bottom | y축(세로) 방향의 위치를 지정한다.
+            3) 공통 | px, rem, em, % | 위치를 직접 지정한다.
+
+            background-position 속성값은 1개만 사용해도 되고 2개를 사용해도 된다.
+            값을 1개만 사용하면 지정한 값은 x축 값이 되고, y축 값은 기본으로 center가 된다.
+            2개를 사용하면 각각 x축과 y축으로 지정된다.
+
+            앞에서 사용한 예제에 background-position 속성값을 추가해보자.
         -->
 
-        <!-- [예제 코드] -->
+        <!-- [6.4.5 background-position 속성 #1 예제 코드] -->
+        <!--
+            div{
+                width:320px;  /* 이미지 크기보다 2배 크게 설정 */
+                height:240px; /* 이미지 크기보다 2배 크게 설정 */
+                border:1px solid black; /* 요소의 배경 크기가 잘 보이게 테두리 설정 */
+                background-image:url('images/coffee.jpg');
+                background-repeat:no-repeat;
+                background-position:100%;
+            }
+        -->
+        <p><a href="examples/06-04-5-1-background-position.html">▶ 예제 열기 : 6.4.5 #1 x축 100% (오른쪽 끝 가운데)</a></p>
 
         <!--
             [책 내용 정리]
 
-        -->
+            그림 6-43 실행결과
 
+            요소의 배경 크기는 삽입하려는 이미지보다 2배 크다.
+            이 상태에서 이미지를 반복하지 않고 background-position 속성으로 x축 값만 100%로 지정했다.
+            이렇게 하면 자동으로 y축 값은 center가 된다.
+            참고로 100%는 비율에서 가장 큰 값이기 때문에 x축에 사용하면 가장 오른쪽, y축에 사용하면 가장 아래쪽을 의미한다.
+            따라서 실행결과처럼 이미지가 배경의 오른쪽 끝 가운데 위치하게 된다.
+
+            TIP : background-position 속성은 background-size 속성값을 cover로 지정해서 같이 사용하면 효과가 좋다.
+            background-size 속성의 cover 값은 이미지의 가로와 세로 비율을 유지하면서 요소 배경을 꽉 채울 때까지 이미지를 확대하는 방식인데,
+            이때 background-position 속성값을 center로 지정하면 이미지가 정중앙에 있는 것처럼 보이기 때문이다.
+        -->
     </section>
 
     <!-- ========== 6.4.6 background-attachment 속성 ========== -->
@@ -101,14 +313,95 @@
         <h2>6.4.6 background-attachment 속성</h2>
         <!--
             [책 내용 정리]
+            background-attachment 속성은 요소에 삽입된 이미지를 스크롤할 때, 이미지의 작동 방식을 결정한다.
+
+            형식 : background-attachment:<속성값>;
+
+            사용할 수 있는 속성값은 다음과 같다.
+
+            표 6-15 background-attachment 속성값(속성값|설명)
+            1) local | 삽입된 이미지가 요소와 웹 브라우저에서 모두 스크롤된다.
+            2) scroll | 삽입된 이미지가 요소에서는 고정되지만, 웹 브라우저에서는 스크롤된다.
+            3) fixed | 삽입된 이미지가 요소와 웹 브라우저에서 모두 고정된다.
+
+            background-attachment 속성값은 작동 방식이 조금 복잡해서 실습하면서 확인해보자.
+            예제 파일은 3개지만, background-attachment 속성값이 다른 것만 빼고는 나머지는 같다.
         -->
 
-        <!-- [예제 코드] -->
+        <!-- [6.4.6 background-attachment 속성 #1 예제 코드] -->
+        <!--
+            body{
+                height:1000px;
+            }
+            .parent{
+                width:320px;  /* 이미지보다 2배 크게 설정 */
+                height:240px; /* 이미지보다 2배 크게 설정 */
+                border:1px solid black; /* 요소의 넓이가 잘 보이게 테두리 설정 */
+                overflow:scroll;
+            }
+            .children{
+                height:2000px;
+                background-image:url('images/coffee.jpg');
+                background-attachment:scroll;
+            }
+        -->
+        <p><a href="examples/06-04-6-1-background-attachment-scroll.html">▶ 예제 열기 : 6.4.6 #1 scroll (기본값)</a></p>
 
         <!--
             [책 내용 정리]
+            이미지는 class 속성값이 children인 div 태그에 삽입한다.
+            그리고 웹 브라우저와 요소에서 삽입된 이미지가 스크롤되도록 body 태그 요소와 children 클래스를 가진 div 태그 요소의 높이를
+            이미지가 삽입된 parent 클래스를 가진 div 태그 요소보다 크게 정의한다.
+            이 코드를 실행하면 웹 브라우저와 요소가 각각 다음과 같이 표시된다.
 
+            그림 6-44 실행결과
+
+            이미지가 삽입된 요소에도 스크롤 바가 생겼고, 웹 브라우저에도 스크롤 바가 생겼다.
+            그러나 웹 브라우저에서만 이미지가 스크롤되고 요소 안에서는 스크롤해도 이미지가 고정되어 있다.
+
+            background-attachment 속성값을 local로 바꾸면 요소와 웹 브라우저 모두 스크롤할 경우 이미지도 같이 스크롤된다.
+            그리고 속성값을 fixed로 바꾸면 요소와 웹 브라우저에서 모두 이미지가 고정된다.
+            background-attachment 속성은 실행해 봐야 이해되므로 직접 확인해보자.
         -->
+
+
+        <!-- [6.4.6 background-attachment 속성 #2 예제 코드] -->
+        <!--
+            body{
+                height:1000px;
+            }
+            .parent{
+                width:320px;  /* 이미지보다 2배 크게 설정 */
+                height:240px; /* 이미지보다 2배 크게 설정 */
+                border:1px solid black; /* 요소의 넓이가 잘 보이게 테두리 설정 */
+                overflow:scroll;
+            }
+            .children{
+                height:2000px;
+                background-image:url('images/coffee.jpg');
+                background-attachment:local;
+            }
+        -->
+        <p><a href="examples/06-04-6-2-background-attachment-local.html">▶ 예제 열기 : 6.4.6 #2 local</a></p>
+
+        <!-- [6.4.6 background-attachment 속성 #3 예제 코드] -->
+        <!--
+            body{
+                height:1000px;
+            }
+            .parent{
+                width:320px;  /* 이미지보다 2배 크게 설정 */
+                height:240px; /* 이미지보다 2배 크게 설정 */
+                border:1px solid black; /* 요소의 넓이가 잘 보이게 테두리 설정 */
+                overflow:scroll;
+            }
+            .children{
+                height:2000px;
+                background-image:url('images/coffee.jpg');
+                background-attachment:fixed;
+            }
+        -->
+        <p><a href="examples/06-04-6-3-background-attachment-fixed.html">▶ 예제 열기 : 6.4.6 #3 fixed</a></p>
 
     </section>
 
@@ -117,15 +410,88 @@
         <h2>6.4.7 background 속성으로 한 번에 지정하기</h2>
         <!--
             [책 내용 정리]
+            앞에서 배운 배경 속성들은 background 속성으로 한 번에 지정할 수 있다.
+            속성값을 나열하는 순서는 정해져 있지 않지만,
+            background-size 속성만은 항상 background-position 속성값을 먼저 작성하고 나서 슬래시(/)로 구분한 후 사용해야 한다.
+
+            형식 : background:<color 속성값> <image 속성값> <repeat 속성값> <position 속성값/size 속성값> <attachment 속성값>
+
+            예를 들어, 다음과 같이 여러 속성을 사용하는 코드가 있다.
         -->
 
         <!-- [예제 코드] -->
+        <!--
+            div{
+                background-color:red;
+                background-image:url('images/coffee.jpg');
+                background-repeat:no-repeat;
+                background-position:center;
+                background-size:100% 100%;
+                background-attachment:fixed;
+            }
+        -->
 
         <!--
             [책 내용 정리]
-
+            앞의 코드는 다음처럼 단축 속성인 background 속성으로 한 번에 지정할 수 있다.
         -->
 
+        <!-- [6.4.7 background 속성으로 한 번에 지정하기 #1 예제 코드] -->
+        <!--
+            div{
+                width:160px;
+                height:120px;
+                background:red url('images/coffee.jpg') no-repeat center/100% 100% fixed;
+                /* 개별 속성으로 쓰면
+                background-color:red;
+                background-image:url('images/coffee.jpg');
+                background-repeat:no-repeat;
+                background-position:center;
+                background-size:100% 100%;
+                background-attachment:fixed; */
+            }
+        -->
+        <p><a href="examples/06-04-7-1-background-shorthand.html">▶ 예제 열기 : 6.4.7 #1 background 단축 속성</a></p>
+
+        <!--
+            [책 내용 정리]
+            수코딩의 조언
+            background 속성은 background-position 속성 뒤에 background-size 속성만 슬래시로 구분해 넣는 것 말고는
+            background-image 속성값을 먼저 나열하든 background-attachment 속성값을 먼저 나열하든 상관없다.
+            그래서 속성값의 의미를 한눈에 파악하기 어렵다.
+            그러므로 되도록 background 속성을 사용하지 않고 속성을 하나씩 작성해서 사용하자.
+        -->
+    </section>
+    <!-- ========== 6.4 핵심 정리 ========== -->
+    <section>
+        <h2>📌 6.4 핵심 정리</h2>
+        <!--
+            [핵심 키워드]
+            - background-color : 배경 색상 (6.1.5 색상 표기법 그대로)
+            - background-image : 배경 이미지, url('이미지 경로')
+            - background-repeat : 이미지 반복 방식 (no-repeat, repeat-x, repeat-y, repeat, round, space)
+            - background-size : 이미지 크기 (auto, cover, contain, 너비 높이)
+            - background-position : 이미지 위치 (x y, left·center·right / top·center·bottom, %, px)
+            - background-attachment : 스크롤할 때 이미지 동작 (scroll, local, fixed)
+            - background : 배경 속성을 한 번에 쓰는 단축 속성
+
+            [이것만 기억하기]
+            1. 배경은 padding + content 영역에 그려진다 → 요소에 width·height(크기)가 있어야 보인다
+            2. 상자가 이미지보다 크면 기본으로 반복되고, 작으면 잘린다
+               - 반복을 막으려면 background-repeat:no-repeat;
+            3. cover vs contain
+               - cover : 비율 유지 + 상자를 꽉 채움 → 이미지 일부가 잘릴 수 있음
+               - contain : 비율 유지 + 이미지 전체가 보임 → 빈 곳이 생기면 반복(또는 여백)
+            4. 실무에서 자주 쓰는 배경 이미지 조합
+               background-image:url('images/main.jpg');
+               background-repeat:no-repeat;
+               background-size:cover;
+               background-position:center;
+            5. background-position 값을 1개만 쓰면 x축, y축은 자동으로 center (100% = 오른쪽 끝)
+            6. scroll(기본) : 상자 안 스크롤에는 고정 / local : 상자 안·창 모두 함께 움직임 / fixed : 화면에 고정
+            7. 단축 속성에서 size는 position 뒤에 슬래시 : center/cover → 의미가 헷갈리니 되도록 개별 속성으로
+            8. 이미지 경로는 HTML 파일 위치 기준 (examples 폴더 안 파일은 ../images/)
+        -->
     </section>
 </body>
 </html>

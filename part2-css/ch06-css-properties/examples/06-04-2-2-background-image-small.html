@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.4.2 #2 배경이 이미지보다 작을 때</title>
+    <!--
+        6.4.2 #2 배경이 이미지보다 작을 때
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
+        06-04-background.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+        이미지: ../images/coffee.jpg (Claude가 그린 160 × 120 연습용 그림, 책 이미지와 크기가 같음)
+    -->
+    <style>
+        div{
+            width:80px;  /* 이미지 크기보다 1/2 작게 설정 */
+            height:60px; /* 이미지 크기보다 1/2 작게 설정 */
+            background-image:url('../images/coffee.jpg');
+        }
+    </style>
+</head>
+<body>
+    <!-- 이 페이지가 어느 절의 예제인지 알려 주는 안내 (예제 CSS 규칙에 해당하지 않는 header 태그 사용) -->
+    <header>
+        📘 6.4 배경 속성으로 요소의 배경 설정하기 &gt; 6.4.2 background-image 속성 &gt; 예제 #2<br>
+        (06-04-background.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <hr>
+    <p>✔ div{width:80px; height:60px} → 이미지 왼쪽 위 부분(빨간 모서리)만 보이고 나머지는 잘린다<br>(이 예제 페이지는 examples 폴더 안에 있어서 이미지 경로를 한 단계 위 ../images/coffee.jpg 로 적었다. 이미지 크기는 160 × 120px, 네 모서리에 빨강·파랑·초록·노랑 표시가 있어 잘림과 반복이 잘 보인다)</p>
+    <div></div>
+</body>
+</html>
