@@ -611,18 +611,18 @@
 
             [이것만 기억하기]
             1. margin·padding 값 개수 규칙 (시계 방향 : 위 → 오른쪽 → 아래 → 왼쪽)
-               - 4개 : 위 오른쪽 아래 왼쪽       예) margin:10px 20px 30px 40px;
-               - 3개 : 위 / 좌우 / 아래           예) margin:10px 20px 30px;
-               - 2개 : 위아래 / 좌우              예) margin:10px 20px;
-               - 1개 : 네 방향 모두
+                - 4개 : 위 오른쪽 아래 왼쪽       예) margin:10px 20px 30px 40px;
+                - 3개 : 위 / 좌우 / 아래           예) margin:10px 20px 30px;
+                - 2개 : 위아래 / 좌우              예) margin:10px 20px;
+                - 1개 : 네 방향 모두
             2. 위아래 margin은 겹친다 : 20px + 30px → 50px이 아니라 30px
             3. 화면에 보이는 크기 = content + padding + border (margin 제외)
-               예) width:100px; padding:10px; border:1px; → 122px
+                예) width:100px; padding:10px; border:1px; → 122px
             4. box-sizing:border-box; 를 쓰면 width에 padding·border가 포함되어 지정한 크기 그대로 보인다
             5. 가로 가운데 정렬 : width를 정하고 margin:0 auto;
             6. 블록(div, p, hn) : 한 줄 전체 차지, width·height·margin·padding 모두 적용
-               인라인(a, span, strong) : 콘텐츠 크기만큼, width·height 적용 안 됨, 위아래 margin·padding 적용 안 됨
-               인라인 블록(img) : 한 줄에 나란히 + width·height 적용
+                인라인(a, span, strong) : 콘텐츠 크기만큼, width·height 적용 안 됨, 위아래 margin·padding 적용 안 됨
+                인라인 블록(img) : 한 줄에 나란히 + width·height 적용
             7. 개발자 도구(F12) 요소 선택 도구로 박스 모델 확인 : 주황 margin, 초록 padding, 파랑 content
         -->
     </section>
