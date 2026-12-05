@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5장 CSS 선택자 다루기 요약 | FrontEnd_Study</title>
+<!--
+  5장 CSS 선택자 다루기 학습 요약 페이지
+  - 원본 학습 노트(각 절 파일)의 형식·표·핵심 정리를 한 페이지에 모은 복습용 페이지
+  - 아직 배우지 않은 CSS(Flexbox, Grid, 변수, 반응형)와 자바스크립트도 사용했다
+  - 설치 없이 이 파일 하나만 브라우저로 열면 된다
+-->
+<style>
+/* ==========================================================
+   CSS 학습 요약 페이지 공통 스타일
+   - 4장·5장·6장 요약 페이지가 같은 디자인을 쓰도록 build.py가 각 HTML 안에 넣는다.
+   ========================================================== */
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --surface-2: #faf8f4;
+  --ink: #1f2328;
+  --ink-2: #4a5059;
+  --ink-3: #7b828c;
+  --line: #e6e1d8;
+  --line-2: #efeae2;
+  --accent: #3b5bdb;
+  --accent-soft: #e8edff;
+  --accent-ink: #2c45ad;
+  --code-bg: #1e2230;
+  --code-ink: #e6e9f2;
+  --tok-sel: #ffb86b;
+  --tok-prop: #7ec8ff;
+  --tok-val: #b5e48c;
+  --tok-com: #7f8aa3;
+  --tok-punc: #c9cfdd;
+  --warn: #b45309;
+  --warn-soft: #fff4e5;
+  --ok: #15803d;
+  --ok-soft: #e9f7ee;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(31, 35, 40, .04), 0 8px 24px rgba(31, 35, 40, .06);
+  --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --mono: "JetBrains Mono", "D2Coding", Consolas, monospace;
+}
+
+/* 장마다 강조색만 바꾼다 */
+body.ch4 { --accent: #3b5bdb; --accent-soft: #e8edff; --accent-ink: #2c45ad; }
+body.ch5 { --accent: #0f8b7d; --accent-soft: #e0f4f1; --accent-ink: #0b6b60; }
+body.ch6 { --accent: #e0563b; --accent-soft: #fde9e4; --accent-ink: #b33d25; }
+
+:root[data-theme="dark"] {
+  --bg: #14161b;
+  --surface: #1b1e25;
+  --surface-2: #20242c;
+  --ink: #e8eaee;
+  --ink-2: #b6bcc6;
+  --ink-3: #8a919c;
+  --line: #2c313b;
+  --line-2: #262a33;
+  --code-bg: #0f1117;
+  --warn-soft: #2b2113;
+  --ok-soft: #13261a;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+}
+:root[data-theme="dark"] body.ch4 { --accent: #7c93ff; --accent-soft: #232a45; --accent-ink: #a9b8ff; }
+:root[data-theme="dark"] body.ch5 { --accent: #3cc2b1; --accent-soft: #173330; --accent-ink: #7fe0d3; }
+:root[data-theme="dark"] body.ch6 { --accent: #ff7a5e; --accent-soft: #3a211b; --accent-ink: #ffab98; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+}
+a { color: var(--accent-ink); }
+code, .mono { font-family: var(--mono); font-size: .9em; }
+:not(pre) > code {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  padding: .1em .4em;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+/* ---------- 전체 레이아웃 ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 40px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+.sidebar {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  padding-right: 4px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 700;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 14px;
+}
+.chapter-switch {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 20px;
+}
+.chapter-switch a {
+  text-align: center;
+  padding: 7px 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--surface);
+}
+.chapter-switch a[aria-current="page"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.toc-title {
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: var(--ink-3);
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+.toc { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 1px 0; }
+.toc a {
+  display: block;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: var(--ink-2);
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 1.4;
+  border-left: 2px solid transparent;
+}
+.toc a:hover { background: var(--surface); color: var(--ink); }
+.toc a.active {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 600;
+  border-left-color: var(--accent);
+}
+.toc .sub a { padding-left: 24px; font-size: 13px; }
+.sidebar-tools { display: flex; gap: 8px; margin-top: 20px; }
+.btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  border-radius: 10px;
+  padding: 7px 12px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+.btn.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* ---------- 머리말 ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 36px 36px 30px;
+  box-shadow: var(--shadow);
+  margin-bottom: 28px;
+}
+.hero::after {
+  content: attr(data-num);
+  position: absolute;
+  right: 24px;
+  top: -18px;
+  font-family: var(--mono);
+  font-size: 150px;
+  font-weight: 800;
+  color: var(--accent-soft);
+  line-height: 1;
+  pointer-events: none;
+}
+.crumbs { font-size: 13px; color: var(--ink-3); margin-bottom: 10px; position: relative; z-index: 1; }
+.hero h1 {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 10px;
+  font-size: clamp(26px, 3.4vw, 36px);
+  line-height: 1.3;
+  letter-spacing: -.02em;
+}
+.hero p { position: relative; z-index: 1; margin: 0; color: var(--ink-2); max-width: 62ch; }
+.chips { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+}
+.chip strong { color: var(--ink); }
+
+/* ---------- 한눈에 보기 카드 ---------- */
+.overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 36px;
+}
+.ov-card {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 16px 14px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.ov-card:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: var(--shadow); }
+.ov-card .n { font-family: var(--mono); font-size: 12px; color: var(--accent-ink); font-weight: 700; }
+.ov-card .t { display: block; font-weight: 700; margin: 2px 0 6px; }
+.ov-card .d { font-size: 13px; color: var(--ink-3); line-height: 1.5; }
+
+/* ---------- 절(section) ---------- */
+.sec { margin-bottom: 56px; }
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+.sec-head .num {
+  font-family: var(--mono);
+  font-weight: 800;
+  color: var(--accent);
+  font-size: 22px;
+}
+.sec-head h2 { margin: 0; font-size: 24px; letter-spacing: -.02em; }
+.sec-head .src {
+  margin-left: auto;
+  font-size: 13px;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--ink-3);
+}
+.sec-head .src:hover { color: var(--accent-ink); }
+.lead { color: var(--ink-2); margin: 0 0 18px; }
+h3.sub {
+  font-size: 18px;
+  margin: 30px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+h3.sub .tag {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+/* ---------- 카드·그리드 ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin: 14px 0;
+}
+.grid { display: grid; gap: 14px; margin: 14px 0; }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grid > .card { margin: 0; }
+.card h4 { margin: 0 0 6px; font-size: 16px; }
+.card p { margin: 0; color: var(--ink-2); font-size: 15px; }
+.card .big {
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent-ink);
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* ---------- 꼭 기억할 것 ---------- */
+.remember {
+  background: var(--accent-soft);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  padding: 18px 22px 18px 22px;
+  margin: 18px 0;
+}
+.remember .label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent-ink);
+  letter-spacing: .04em;
+  margin-bottom: 8px;
+}
+.remember ol { margin: 0; padding-left: 0; list-style: none; counter-reset: r; }
+.remember li {
+  counter-increment: r;
+  position: relative;
+  padding-left: 34px;
+  margin: 8px 0;
+}
+.remember li::before {
+  content: counter(r);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- 알림 상자 ---------- */
+.note {
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 14px 0;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  font-size: 15px;
+}
+.note b.h { display: block; margin-bottom: 4px; }
+.note.warn { background: var(--warn-soft); border-color: transparent; }
+.note.warn b.h { color: var(--warn); }
+.note.ok { background: var(--ok-soft); border-color: transparent; }
+.note.ok b.h { color: var(--ok); }
+
+/* ---------- 형식(문법) 블록 ---------- */
+.syntax {
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 14px 0;
+  border: 1px solid var(--line);
+  background: var(--code-bg);
+}
+.syntax-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, .04);
+  border-bottom: 1px solid rgba(255, 255, 255, .06);
+  font-size: 12px;
+  color: #aab2c5;
+  font-weight: 600;
+}
+.syntax-bar .kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.syntax-bar .kind::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.copy {
+  border: 0;
+  background: transparent;
+  color: #aab2c5;
+  font: inherit;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.copy:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+pre {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  color: var(--code-ink);
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.65;
+  tab-size: 2;
+}
+.t-sel { color: var(--tok-sel); }
+.t-prop { color: var(--tok-prop); }
+.t-val { color: var(--tok-val); }
+.t-com { color: var(--tok-com); font-style: italic; }
+.t-punc { color: var(--tok-punc); }
+.t-ph { color: #f5a3c7; }
+
+/* ---------- 속성값 표 ---------- */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  margin: 14px 0;
+}
+table.ref { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.ref caption {
+  caption-side: top;
+  text-align: left;
+  padding: 12px 16px 10px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+}
+table.ref caption .tno {
+  font-family: var(--mono);
+  color: var(--accent-ink);
+  margin-right: 6px;
+}
+table.ref th, table.ref td {
+  padding: 10px 16px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line-2);
+}
+table.ref thead th {
+  font-size: 12px;
+  letter-spacing: .04em;
+  color: var(--ink-3);
+  font-weight: 700;
+  background: var(--surface);
+}
+table.ref tbody tr:last-child td { border-bottom: 0; }
+table.ref tbody tr:hover td { background: var(--surface-2); }
+table.ref td:first-child { white-space: nowrap; }
+table.ref td.score { font-family: var(--mono); font-weight: 700; color: var(--accent-ink); }
+
+/* ---------- 실행 결과 미리보기 ---------- */
+.demo {
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  margin: 14px 0;
+}
+.demo-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-3);
+  padding: 8px 14px;
+  border-bottom: 1px dashed var(--line);
+  letter-spacing: .04em;
+}
+.demo-body { padding: 18px; }
+
+/* ---------- 비교 표(vs) ---------- */
+.vs {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: stretch;
+  margin: 14px 0;
+}
+.vs .mid {
+  align-self: center;
+  font-family: var(--mono);
+  font-weight: 800;
+  color: var(--ink-3);
+}
+.vs .card { margin: 0; }
+
+/* ---------- 확인 문제 ---------- */
+details.quiz {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 18px;
+  margin: 10px 0;
+}
+details.quiz summary { cursor: pointer; font-weight: 600; }
+details.quiz summary::marker { color: var(--accent); }
+details.quiz[open] summary { margin-bottom: 8px; }
+details.quiz .ans {
+  border-top: 1px dashed var(--line);
+  padding-top: 8px;
+  color: var(--ink-2);
+}
+details.quiz .ans b { color: var(--accent-ink); }
+
+/* ---------- 아래쪽 이동 ---------- */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 64px;
+}
+.pager a {
+  display: block;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color .15s ease;
+}
+.pager a:hover { border-color: var(--accent); }
+.pager small { display: block; color: var(--ink-3); font-size: 12px; }
+.pager .next { text-align: right; }
+.foot { margin-top: 40px; color: var(--ink-3); font-size: 13px; text-align: center; }
+
+.to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  font-size: 18px;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 960px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 16px 16px 64px; }
+  .sidebar { position: static; max-height: none; }
+  .toc-wrap { display: none; }
+  .g3, .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .hero { padding: 26px 20px 22px; }
+  .hero::after { font-size: 100px; }
+  .g2, .g3, .g4 { grid-template-columns: minmax(0, 1fr); }
+  .vs { grid-template-columns: 1fr; }
+  .vs .mid { justify-self: center; }
+  .sec-head { flex-wrap: wrap; }
+  .sec-head .src { margin-left: 0; }
+  .pager { grid-template-columns: 1fr; }
+  :not(pre) > code { white-space: normal; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+@media print {
+  .sidebar, .to-top, .pager, .copy { display: none !important; }
+  .layout { display: block; padding: 0; }
+  .sec { break-inside: avoid-page; }
+}
+
+/* ---------- 페이지 전용: 실습 영역 ---------- */
+.anatomy { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px; font-family: var(--mono); font-size: clamp(18px, 2.6vw, 26px); font-weight: 700; padding: 8px 0 4px; }
+.anatomy .part { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.anatomy .part span { padding: 6px 10px; border-radius: 10px; }
+.anatomy .part small { font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--ink-3); }
+.anatomy .a1 span { background: #fff1dd; color: #a85b00; }
+.anatomy .a2 span { background: #e3f2ff; color: #0b5cab; }
+.anatomy .a3 span { background: #e9f7df; color: #3b7a12; }
+.anatomy .a0 span { color: var(--ink-3); padding: 6px 2px; }
+:root[data-theme="dark"] .anatomy .a1 span { background: #3a2a12; color: #ffc27a; }
+:root[data-theme="dark"] .anatomy .a2 span { background: #14293d; color: #8ccaff; }
+:root[data-theme="dark"] .anatomy .a3 span { background: #1c2f14; color: #b5e48c; }
+
+.play { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); margin: 14px 0; }
+.play-stage { padding: 22px; min-height: 220px; display: flex; flex-direction: column; gap: 14px; justify-content: center; background-image: linear-gradient(var(--line-2) 1px, transparent 1px), linear-gradient(90deg, var(--line-2) 1px, transparent 1px); background-size: 20px 20px; overflow: auto; }
+.play-ctrl { padding: 16px 18px; border-left: 1px solid var(--line); background: var(--surface-2); display: flex; flex-direction: column; gap: 10px; }
+.play-ctrl .ttl { font-size: 12px; font-weight: 800; letter-spacing: .06em; color: var(--ink-3); }
+.ctrl { display: grid; gap: 3px; font-size: 13px; color: var(--ink-2); }
+.ctrl .row { display: flex; justify-content: space-between; }
+.ctrl output { font-family: var(--mono); color: var(--accent-ink); font-weight: 700; }
+.ctrl select, .ctrl input[type=text] { font: inherit; font-size: 13px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); width: 100%; }
+.ctrl input[type=range] { width: 100%; accent-color: var(--accent); }
+.play-out { grid-column: 1 / -1; border-top: 1px solid var(--line); background: var(--code-bg); }
+@media (max-width: 760px) { .play { grid-template-columns: 1fr; } .play-ctrl { border-left: 0; border-top: 1px solid var(--line); } }
+
+.presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.presets button { font-family: var(--mono); font-size: 12px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); cursor: pointer; }
+.presets button:hover, .presets button.on { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); }
+
+.lab-dom [data-l] { position: relative; border: 1.5px solid var(--line); border-radius: 10px; padding: 26px 10px 10px; margin: 8px 0 0; background: var(--surface); color: var(--ink-2); font-size: 14px; list-style: none; display: block; text-decoration: none; transition: background-color .15s ease, border-color .15s ease; }
+.lab-dom [data-l]::before { content: attr(data-l); position: absolute; left: 8px; top: 5px; font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--ink-3); }
+.lab-dom ul { padding-left: 10px; }
+.lab-dom .hit { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+.lab-dom .hit::before { color: var(--accent-ink); }
+.lab-msg { font-size: 13px; color: var(--ink-2); }
+.lab-msg b { color: var(--accent-ink); font-family: var(--mono); }
+
+.state-demos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.state-demos .cell { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: var(--surface); font-size: 14px; }
+.state-demos .cell > code { display: inline-block; margin-bottom: 10px; }
+.d-hover { display: inline-block; padding: 8px 14px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--line); transition: background-color .2s ease, color .2s ease; }
+.d-hover:hover { background: var(--accent); color: #fff; }
+.d-hover:active { background: var(--ink); }
+.d-focus { font: inherit; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 8px; width: 100%; background: var(--surface); color: var(--ink); outline: none; }
+.d-focus:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.d-check:checked + label { color: var(--accent-ink); font-weight: 700; text-decoration: line-through; }
+.d-btn { font: inherit; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: #fff; margin-right: 6px; }
+.d-btn:disabled { background: var(--line); border-color: var(--line); color: var(--ink-3); }
+.d-quote::before { content: '“'; color: var(--accent); font-weight: 800; }
+.d-quote::after { content: '” ✔'; color: var(--accent); font-weight: 800; }
+
+.seq { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.seq > * { margin: 0; font-family: var(--mono); font-size: 13px; padding: 8px 14px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--surface); }
+.seq > .x { border-style: dashed; color: var(--ink-3); }
+.seq > .hit { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.spec { display: flex; gap: 8px; flex-wrap: wrap; align-items: stretch; }
+.spec .cell { flex: 1 1 90px; border: 1px solid var(--line); border-radius: 12px; padding: 10px; text-align: center; background: var(--surface); }
+.spec .cell b { display: block; font-family: var(--mono); font-size: 26px; color: var(--accent-ink); }
+.spec .cell small { color: var(--ink-3); font-size: 12px; }
+.spec .cell.total { background: var(--accent); border-color: var(--accent); }
+.spec .cell.total b, .spec .cell.total small { color: #fff; }
+
+.swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.sw { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.sw i { display: block; height: 54px; }
+.sw code { display: block; padding: 8px 10px; background: none; color: var(--ink-2); white-space: normal; }
+.checker { background-image: linear-gradient(45deg, #ccc 25%, transparent 25%, transparent 75%, #ccc 75%), linear-gradient(45deg, #ccc 25%, transparent 25%, transparent 75%, #ccc 75%); background-size: 14px 14px; background-position: 0 0, 7px 7px; }
+
+.bm-margin { background: #f9cc9d; display: inline-block; align-self: center; position: relative; }
+.bm-border { background: #3d4252; }
+.bm-padding { background: #c3deb7; }
+.bm-content { background: #8cb6ea; height: 70px; display: grid; place-items: center; font-family: var(--mono); font-size: 12px; color: #12305a; font-weight: 700; overflow: hidden; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--ink-2); justify-content: center; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.readout { text-align: center; font-size: 14px; color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; align-self: center; }
+.readout b { font-family: var(--mono); color: var(--accent-ink); font-size: 17px; }
+
+.bs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
+.bs-grid div { padding: 14px 8px; text-align: center; font-family: var(--mono); font-size: 13px; border-width: 4px; border-color: var(--accent); background: var(--surface); border-radius: 2px; }
+
+.disp-row { border: 1px dashed var(--line); border-radius: 10px; padding: 10px; background: var(--surface); margin-top: 8px; }
+.disp-row .bx { background: var(--accent-soft); color: var(--accent-ink); border: 1px solid var(--accent); padding: 6px 10px; width: 130px; height: 44px; margin: 6px; font-size: 13px; font-family: var(--mono); }
+
+.bg-box { width: 320px; max-width: 100%; height: 200px; border: 2px solid var(--ink); align-self: center; background-color: var(--surface); }
+.type-sample { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; align-self: stretch; }
+.next-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.next-list div { border: 1px dashed var(--line); border-radius: 12px; padding: 12px 14px; color: var(--ink-3); font-size: 14px; }
+.next-list b { display: block; color: var(--ink-2); font-family: var(--mono); font-size: 13px; }
+
+</style>
+</head>
+<body class="ch5">
+<div class="layout">
+  <aside class="sidebar">
+    <a class="brand" href="#top"><span class="brand-mark">CSS</span><span>학습 요약</span></a>
+    <nav class="chapter-switch" aria-label="장 선택"><a href="ch04-summary.html">4장</a><a href="ch05-summary.html" aria-current="page">5장</a><a href="ch06-summary.html">6장</a></nav>
+    <div class="toc-wrap">
+      <p class="toc-title">이 페이지 목차</p>
+      <ul class="toc" id="toc"></ul>
+    </div>
+    <div class="sidebar-tools">
+      <button class="btn" id="themeBtn" type="button">🌙 어둡게</button>
+      <button class="btn" type="button" onclick="window.print()">🖨 인쇄</button>
+    </div>
+  </aside>
+  <main id="top">
+    <header class="hero" data-num="5">
+      <div class="crumbs">FrontEnd_Study / part2-css / 요약</div>
+      <h1>5장 CSS 선택자 다루기</h1>
+      <p>스타일을 줄 요소를 정확하게 고르는 방법을 정리했습니다. 선택자 실험실에서 직접 눌러 보며 확인할 수 있습니다.</p>
+      <div class="chips"><span class="chip"><strong>공부한 날</strong> 2026-11-27 ~ 12-02</span><span class="chip"><strong>절</strong> 5.1 ~ 5.5 + 마무리</span><span class="chip"><strong>핵심</strong> 기본 · 조합 · 가상 요소 · 가상 클래스</span></div>
+    </header>
+    <nav class="overview" aria-label="한눈에 보기"><a class="ov-card" href="#s51"><span class="n">5.1</span><span class="t">기본 선택자</span><span class="d">* · 태그 · # · . · [ ]</span></a><a class="ov-card" href="#s52"><span class="n">5.2</span><span class="t">조합 선택자</span><span class="d">, · > · 공백 · + · ~</span></a><a class="ov-card" href="#s53"><span class="n">5.3</span><span class="t">가상 요소</span><span class="d">::before · ::after</span></a><a class="ov-card" href="#s54"><span class="n">5.4</span><span class="t">가상 클래스</span><span class="d">링크 · 동적 · 입력 · 구조적</span></a><a class="ov-card" href="#s55"><span class="n">5.5</span><span class="t">선택자 조합</span><span class="d">div.box vs div .box</span></a><a class="ov-card" href="#s56"><span class="n">5.6</span><span class="t">퀴즈·마무리</span><span class="d">1분 퀴즈 2개 + 확인 질문</span></a></nav>
+    <section class="sec" id="s51" data-toc="5.1 기본 선택자"><div class="sec-head"><span class="num">5.1</span><h2>기본 선택자</h2><a class="src" href="../ch05-css-selectors/05-01-basic-selectors.html">원본 노트 열기 ↗</a></div><p class="lead">선택자는 "어떤 요소에 스타일을 줄지" 고르는 방법입니다.</p><div class="table-wrap"><table class="ref"><caption>기본 선택자 한눈에 보기</caption><thead><tr><th scope="col">선택자</th><th scope="col">기호</th><th scope="col">예</th><th scope="col">선택 대상</th></tr></thead><tbody><tr><td>전체 선택자</td><td><code>*</code></td><td><code>*{ }</code></td><td>html, head, body까지 모든 요소</td></tr><tr><td>태그 선택자</td><td>태그명</td><td><code>p{ }</code></td><td>태그명이 같은 모든 요소</td></tr><tr><td>아이디 선택자</td><td><code>#</code></td><td><code>#title{ }</code></td><td>id 속성값이 같은 요소 (문서에 하나)</td></tr><tr><td>클래스 선택자</td><td><code>.</code></td><td><code>.box{ }</code></td><td>class 속성값이 같은 요소 (재사용 가능)</td></tr><tr><td>기본 속성 선택자</td><td><code>[ ]</code></td><td><code>a[href]{ }</code></td><td>속성이 있거나 속성값이 일치하는 요소</td></tr><tr><td>문자열 속성 선택자</td><td><code>[ ^= ]</code> 등</td><td><code>a[href$=".pdf"]{ }</code></td><td>속성값의 일부 문자열이 맞는 요소</td></tr></tbody></table></div><h3 class="sub" id="s511" data-toc="5.1.1~5.1.4 전체 · 태그 · 아이디 · 클래스"><span class="tag">5.1.1~5.1.4</span>전체 · 태그 · 아이디 · 클래스</h3><div class="syntax"><div class="syntax-bar"><span class="kind">형식</span><button class="copy" type="button">복사</button></div><pre class="css">*{/* CSS 코드 */}
+태그명{/* CSS 코드 */}
+#id속성값{/* CSS 코드 */}
+.class속성값{/* CSS 코드 */}</pre></div><div class="vs"><div class="card"><h4>아이디 <code>#</code></h4><p>한 문서에서 <b>한 번만</b> 쓴다. 고유한 요소 하나를 가리킬 때.</p></div><div class="mid">vs</div><div class="card"><h4>클래스 <code>.</code></h4><p><b>여러 요소에 재사용</b>할 수 있다. 실무에서 가장 많이 쓴다.</p></div></div><h3 class="sub" id="s515" data-toc="5.1.5 기본 속성 선택자"><span class="tag">5.1.5</span>기본 속성 선택자</h3><div class="syntax"><div class="syntax-bar"><span class="kind">형식</span><button class="copy" type="button">복사</button></div><pre class="css">[속성]{/* CSS 코드 */}
+[속성=값]{/* CSS 코드 */}</pre></div><div class="syntax"><div class="syntax-bar"><span class="kind">예제</span><button class="copy" type="button">복사</button></div><pre class="css">[class="red"]{}   /* class 속성값이 red인 요소 */
+[id="title"]{}    /* id 속성값이 title인 요소 */
+a[href]{}         /* href 속성이 있는 a */</pre></div><h3 class="sub" id="s516" data-toc="5.1.6 문자열 속성 선택자"><span class="tag">5.1.6</span>문자열 속성 선택자</h3><div class="table-wrap"><table class="ref"><caption><span class="tno">표 5-1</span>문자열 속성 선택자 형식</caption><thead><tr><th scope="col">형식</th><th scope="col">설명</th><th scope="col">기억법</th></tr></thead><tbody><tr><td><code>[속성~=문자열]</code></td><td>속성값에 문자열이 포함되어 있으면 선택 (단어 기준)</td><td>단어 포함</td></tr><tr><td><code>[속성|=문자열]</code></td><td>속성값이 문자열과 같거나 문자열-(하이픈)으로 시작하면 선택</td><td>같거나 하이픈 시작</td></tr><tr><td><code>[속성^=문자열]</code></td><td>속성값이 문자열로 시작하면 선택</td><td><b>시작</b></td></tr><tr><td><code>[속성$=문자열]</code></td><td>속성값이 문자열로 끝나면 선택</td><td><b>끝</b></td></tr><tr><td><code>[속성*=문자열]</code></td><td>속성값에 문자열이 포함되면 선택 (전체 값 기준)</td><td><b>포함</b></td></tr></tbody></table></div><div class="remember"><span class="label">⭐ 꼭 기억할 것</span><ol><li>기호로 구분한다: <code>*</code> 전체 / 태그명 / <code>#</code> 아이디 / <code>.</code> 클래스 / <code>[ ]</code> 속성</li><li>id는 한 문서에서 한 번만, class는 여러 번. 스타일 재사용은 클래스로!</li><li>속성 선택자는 다른 선택자와 붙여 쓸 수 있다. 예) <code>a[href]</code>, <code>.title[href]</code></li><li><code>^=</code> 시작, <code>$=</code> 끝, <code>*=</code> 포함, <code>~=</code> 단어 포함, <code>|=</code> 같거나 하이픈으로 시작</li><li>여러 선택자가 겹치면 우선순위가 있다. → <a href="ch06-summary.html#s612">6.1.2</a></li></ol></div></section><section class="sec" id="s52" data-toc="5.2 조합 선택자"><div class="sec-head"><span class="num">5.2</span><h2>조합 선택자</h2><a class="src" href="../ch05-css-selectors/05-02-combinator-selectors.html">원본 노트 열기 ↗</a></div><p class="lead">기본 선택자를 서로 조합해 선택 범위를 더 정확하게 지정합니다.</p><div class="syntax"><div class="syntax-bar"><span class="kind">형식</span><button class="copy" type="button">복사</button></div><pre class="css">선택자1, 선택자2, ... 선택자n{/* CSS 코드 */}   /* 그룹 */
+부모 선택자 &gt; 자식 선택자{/* CSS 코드 */}        /* 자식 */
+선택자1 선택자2 선택자3 ...{/* CSS 코드 */}       /* 하위 */
+이전 선택자 + 대상 선택자{/* CSS 코드 */}        /* 인접 형제 */
+이전 선택자 ~ 대상 선택자{/* CSS 코드 */}        /* 일반 형제 */</pre></div><div class="table-wrap"><table class="ref"><caption>조합 선택자</caption><thead><tr><th scope="col">선택자</th><th scope="col">기호</th><th scope="col">형태</th><th scope="col">선택 범위</th></tr></thead><tbody><tr><td>그룹 선택자</td><td><code>,</code></td><td><code>A, B</code></td><td>선언부가 같은 여러 선택자를 한 번에</td></tr><tr><td>자식 선택자</td><td><code>&gt;</code></td><td><code>A &gt; B</code></td><td>A의 <b>바로 아래(한 단계)</b> 자식 B만</td></tr><tr><td>하위 선택자</td><td>공백</td><td><code>A B</code></td><td>A 안의 <b>모든 단계</b> 자손 B</td></tr><tr><td>인접 형제 선택자</td><td><code>+</code></td><td><code>A + B</code></td><td>A <b>바로 다음</b> 형제 B 하나</td></tr><tr><td>일반 형제 선택자</td><td><code>~</code></td><td><code>A ~ B</code></td><td>A <b>뒤에 오는</b> 형제 B 모두</td></tr></tbody></table></div><div class="vs"><div class="card"><h4>자식 <code>&gt;</code></h4><p>한 단계 아래만 선택</p></div><div class="mid">vs</div><div class="card"><h4>하위 (공백)</h4><p>몇 단계 아래든 모두 선택</p></div></div><div class="vs"><div class="card"><h4>인접 형제 <code>+</code></h4><p>바로 다음 하나만 선택</p></div><div class="mid">vs</div><div class="card"><h4>일반 형제 <code>~</code></h4><p>뒤에 오는 대상 모두 선택</p></div></div><h3 class="sub" id="s52lab" data-toc="선택자 실험실"><span class="tag">실습</span>선택자 실험실 — 눌러서 확인하기</h3><p class="lead">아래 버튼을 누르거나 직접 입력하면, 선택되는 요소가 색으로 표시됩니다. 5.1·5.2·5.4의 선택자를 모두 시험할 수 있습니다.</p><div class="play"><div class="play-stage"><div class="lab-dom" id="labDom"><section id="main" class="box" data-l="section#main.box"><h4 class="title" data-l="h4.title">제목</h4><p class="desc" data-l="p.desc">첫 번째 문단</p><p data-l="p">두 번째 문단</p><ul data-l="ul"><li data-l="li">항목 1</li><li class="on" data-l="li.on">항목 2</li><li data-l="li">항목 3</li></ul><a href="guide.pdf" target="_blank" data-l='a[href="guide.pdf"][target]' onclick="return false">안내서 링크</a><p data-l="p">세 번째 문단</p></section></div></div><div class="play-ctrl"><span class="ttl">선택자 실험실</span><label class="ctrl"><span>선택자를 직접 입력</span><input type="text" id="labInput" value="section > p" spellcheck="false"></label><div class="presets" id="labPresets"></div><p class="lab-msg" id="labMsg"></p></div></div><div class="remember"><span class="label">⭐ 꼭 기억할 것</span><ol><li>기호로 구분한다: <code>,</code> 그룹 / <code>&gt;</code> 자식 / 공백 하위 / <code>+</code> 인접 형제 / <code>~</code> 일반 형제</li><li>자식(&gt;)은 한 단계 아래만, 하위(공백)는 몇 단계 아래든 모두 선택한다.</li><li>인접 형제(+)는 바로 다음 하나만, 일반 형제(~)는 뒤에 오는 대상 모두.</li><li>형제 선택자는 기준 요소보다 <b>앞에 나온 형제는 선택하지 않는다.</b></li><li>한 파일에 예제가 여러 개면 class 이름으로 범위를 좁힌다. 예) <code>div.desc p</code></li></ol></div></section><section class="sec" id="s53" data-toc="5.3 가상 요소 선택자"><div class="sec-head"><span class="num">5.3</span><h2>가상 요소 선택자</h2><a class="src" href="../ch05-css-selectors/05-03-pseudo-element-selectors.html">원본 노트 열기 ↗</a></div><p class="lead">HTML에 실제로 쓰지 않았지만 있는 것처럼 취급해 선택합니다. 콜론 2개(::)를 씁니다.</p><div class="syntax"><div class="syntax-bar"><span class="kind">형식</span><button class="copy" type="button">복사</button></div><pre class="css">기준 선택자::가상 요소 선택자{/* CSS 코드 */}</pre></div><div class="table-wrap"><table class="ref"><caption>가상 요소 선택자</caption><thead><tr><th scope="col">선택자</th><th scope="col">설명</th></tr></thead><tbody><tr><td><code>::before</code></td><td>콘텐츠 <b>앞</b>의 공간을 선택한다.</td></tr><tr><td><code>::after</code></td><td>콘텐츠 <b>뒤</b>의 공간을 선택한다.</td></tr></tbody></table></div><div class="syntax"><div class="syntax-bar"><span class="kind">예제</span><button class="copy" type="button">복사</button></div><pre class="css">p::before{
+  content:'“';
+  color:tomato;
+}
+p::after{
+  content:'” ✔';
+}</pre></div><div class="demo"><div class="demo-label">실행 결과</div><div class="demo-body"><p class="d-quote" style="margin:0">HTML에는 이 문장만 썼습니다</p></div></div><div class="remember"><span class="label">⭐ 꼭 기억할 것</span><ol><li>형식: <code>기준 선택자::before{ content:'추가할 내용'; }</code></li><li><code>content</code> 속성이 없으면 ::before, ::after는 화면에 아무것도 나타나지 않는다.</li><li>기준 선택자를 생략하면 전체 선택자(*)가 들어간 것으로 적용된다.</li><li>content로 만든 콘텐츠도 color 같은 다른 속성으로 꾸밀 수 있다.</li><li>가상 요소는 실제 HTML 콘텐츠가 아니라서 드래그해도 선택되지 않는다.</li></ol></div></section><section class="sec" id="s54" data-toc="5.4 가상 클래스 선택자"><div class="sec-head"><span class="num">5.4</span><h2>가상 클래스 선택자</h2><a class="src" href="../ch05-css-selectors/05-04-pseudo-class-selectors.html">원본 노트 열기 ↗</a></div><p class="lead">요소의 "상태"나 "위치"로 선택합니다. 콜론 1개(:)를 씁니다.</p><div class="syntax"><div class="syntax-bar"><span class="kind">형식</span><button class="copy" type="button">복사</button></div><pre class="css">기준 선택자:가상 클래스 선택자{/* CSS 코드 */}</pre></div><h3 class="sub" id="s541" data-toc="5.4.1 링크 가상 클래스"><span class="tag">5.4.1</span>링크 가상 클래스</h3><div class="table-wrap"><table class="ref"><caption>링크 가상 클래스 선택자</caption><thead><tr><th scope="col">선택자</th><th scope="col">설명</th></tr></thead><tbody><tr><td><code>:link</code></td><td>한 번도 방문하지 않은 링크일 때 선택한다.</td></tr><tr><td><code>:visited</code></td><td>한 번이라도 방문한 적이 있는 링크일 때 선택한다.</td></tr></tbody></table></div><h3 class="sub" id="s542" data-toc="5.4.2 동적 가상 클래스"><span class="tag">5.4.2</span>동적 가상 클래스</h3><div class="table-wrap"><table class="ref"><caption>동적 가상 클래스 선택자</caption><thead><tr><th scope="col">선택자</th><th scope="col">설명</th></tr></thead><tbody><tr><td><code>:hover</code></td><td>요소에 마우스를 올리면 선택자로 지정된다.</td></tr><tr><td><code>:active</code></td><td>요소를 마우스로 클릭하고 있는 동안 선택자로 지정된다.</td></tr></tbody></table></div><h3 class="sub" id="s543" data-toc="5.4.3 입력 요소 가상 클래스"><span class="tag">5.4.3</span>입력 요소 가상 클래스</h3><div class="table-wrap"><table class="ref"><caption>입력 요소 가상 클래스 선택자</caption><thead><tr><th scope="col">선택자</th><th scope="col">설명</th></tr></thead><tbody><tr><td><code>:focus</code></td><td>입력 요소에 커서가 활성화되면 선택자로 지정한다.</td></tr><tr><td><code>:checked</code></td><td>체크박스가 표시되어 있으면 선택자로 지정한다.</td></tr><tr><td><code>:disabled</code></td><td>상호작용 요소가 비활성화되면(disabled 속성) 선택자로 지정한다.</td></tr><tr><td><code>:enabled</code></td><td>상호작용 요소가 활성화되면(disabled 속성이 없으면) 선택자로 지정한다.</td></tr></tbody></table></div><div class="demo"><div class="demo-label">직접 해 보기 — 상태에 따라 스타일이 바뀝니다</div><div class="demo-body"><div class="state-demos"><div class="cell"><code>:hover / :active</code><br><span class="d-hover">마우스를 올리고 눌러 보세요</span></div><div class="cell"><code>:focus</code><br><input class="d-focus" type="text" placeholder="여기를 클릭"></div><div class="cell"><code>:checked + label</code><br><input class="d-check" type="checkbox" id="dchk"> <label for="dchk">체크하면 바뀌는 글자</label></div><div class="cell"><code>:enabled / :disabled</code><br><button class="d-btn" type="button">활성</button><button class="d-btn" type="button" disabled>비활성</button></div></div></div></div><h3 class="sub" id="s544" data-toc="5.4.4 구조적 가상 클래스"><span class="tag">5.4.4</span>구조적 가상 클래스</h3><div class="table-wrap"><table class="ref"><caption>구조적 가상 클래스 선택자</caption><thead><tr><th scope="col">선택자</th><th scope="col">설명</th></tr></thead><tbody><tr><td><code>E:first-child</code></td><td>E 요소가 부모의 첫 번째 자식 요소이면 선택한다.</td></tr><tr><td><code>E:last-child</code></td><td>E 요소가 부모의 마지막 자식 요소이면 선택한다.</td></tr><tr><td><code>E:nth-child(n)</code></td><td>E 요소가 부모의 자식 요소 중 n번째 순서가 맞으면 선택한다.</td></tr><tr><td><code>E:nth-last-child(n)</code></td><td>E 요소가 부모의 자식 요소 중 마지막에서 n번째 순서가 맞으면 선택한다.</td></tr><tr><td><code>E:nth-of-type(n)</code></td><td>부모의 자식 요소 중 n번째로 등장하는 E 요소를 선택한다.</td></tr><tr><td><code>E:nth-last-of-type(n)</code></td><td>부모의 자식 요소 중 마지막에서 n번째로 등장하는 E 요소를 선택한다.</td></tr><tr><td><code>E:first-of-type</code></td><td>부모의 자식 요소 중 첫 번째로 등장하는 E 요소를 선택한다.</td></tr><tr><td><code>E:last-of-type</code></td><td>부모의 자식 요소 중 마지막으로 등장하는 E 요소를 선택한다.</td></tr></tbody></table></div><div class="card"><h4>-child 와 -of-type 의 차이</h4><p>부모 안에 <code>span, p, p, span, p</code> 순서로 자식이 있을 때, 버튼을 눌러 어떤 요소가 선택되는지 확인하세요.</p><div class="presets" id="seqPresets" style="margin-top:10px"></div><div class="seq" id="seqBox"><span class="x">span</span><p>p</p><p>p</p><span class="x">span</span><p>p</p></div><p class="lab-msg" id="seqMsg" style="margin-top:8px"></p></div><div class="vs"><div class="card"><h4><code>-child</code></h4><p><b>태그 종류와 상관없이</b> 모든 자식을 세고, 그 자리가 E일 때만 선택</p></div><div class="mid">vs</div><div class="card"><h4><code>-of-type</code></h4><p><b>같은 태그(E)끼리만</b> 세어서 선택</p></div></div><div class="remember"><span class="label">⭐ 꼭 기억할 것</span><ol><li>형식: <code>기준 선택자:가상 클래스</code> 예) <code>a:visited</code>, <code>p:hover</code>, <code>input:checked</code></li><li><code>E:first-child</code>는 "E의 첫 번째 자식"이 아니라 <b>"부모의 첫 번째 자식인 E"</b>이다.</li><li>-child는 모든 자식을 세고, -of-type은 같은 태그끼리만 센다.</li><li>last, nth-last는 끝에서부터 센다. (<code>nth-last-of-type(1)</code> = <code>last-of-type</code>)</li><li><code>:checked + label</code>처럼 가상 클래스와 조합 선택자를 함께 쓸 수 있다.</li><li>링크가 모두 :visited 색으로 보이면 브라우저 방문 기록 때문이다.</li></ol></div></section><section class="sec" id="s55" data-toc="5.5 다양한 선택자 조합하기"><div class="sec-head"><span class="num">5.5</span><h2>다양한 선택자 조합하기</h2><a class="src" href="../ch05-css-selectors/05-05-selector-combination.html">원본 노트 열기 ↗</a></div><div class="table-wrap"><table class="ref"><caption>선택자 조합</caption><thead><tr><th scope="col">조합</th><th scope="col">예</th><th scope="col">뜻</th></tr></thead><tbody><tr><td>태그 + 클래스</td><td><code>div.box</code></td><td>class가 box인 div</td></tr><tr><td>태그 + 아이디</td><td><code>section#main</code></td><td>id가 main인 section</td></tr><tr><td>아이디 + 클래스</td><td><code>#main.box</code></td><td>id가 main이면서 class가 box인 요소</td></tr><tr><td>가상 클래스 + 하위</td><td><code>div:hover button</code></td><td>마우스를 올린 div 안(하위)의 button</td></tr><tr><td>가상 클래스 + 자식</td><td><code>div:hover &gt; button</code></td><td>마우스를 올린 div의 자식 button</td></tr></tbody></table></div><div class="vs"><div class="card"><h4><code>div.box</code> (붙여 쓰기)</h4><p>div <b>이면서</b> class가 box인 요소 하나</p></div><div class="mid">vs</div><div class="card"><h4><code>div .box</code> (띄어 쓰기)</h4><p>div <b>안에 있는</b> class가 box인 요소</p></div></div><div class="note warn"><b class="h">공백 하나로 의미가 완전히 달라집니다</b>붙여 쓰면 "모든 조건을 동시에 만족하는 요소", 띄어 쓰면 하위 선택자가 됩니다.</div><div class="remember"><span class="label">⭐ 꼭 기억할 것</span><ol><li>붙여 쓰면 "모든 조건을 동시에 만족하는 요소 하나"를 뜻한다. (<code>div.box</code>)</li><li>띄어 쓰면 하위 선택자가 되어 "안에 있는 요소"를 뜻한다. (<code>div .box</code>)</li><li>가상 클래스(:hover)는 어느 선택자에도 붙일 수 있고, 조합 선택자와 함께 쓸 수 있다.</li><li><code>section#main</code>은 <code>#main</code>과 같은 요소를 고르지만 어떤 태그인지 알 수 있어 읽기 쉽다.</li></ol></div></section><section class="sec" id="s56" data-toc="5.6 1분 퀴즈 · 마무리"><div class="sec-head"><span class="num">5.6</span><h2>1분 퀴즈 · 마무리</h2><a class="src" href="../ch05-css-selectors/05-06-review.html">원본 노트 열기 ↗</a></div><div class="card"><p><b>1분 퀴즈 ①</b> 조합 선택자와 기호가 잘못 연결된 것은?</p><p>① 그룹 선택자 - <code>,</code><br>② 자식 선택자 - <code>&gt;</code><br>③ 하위 선택자 - <code>/</code><br>④ 인접 형제 선택자 - <code>+</code><br>⑤ 일반 형제 선택자 - <code>~</code></p></div><details class="quiz"><summary>정답 보기</summary><div class="ans"><b>③</b> — 하위 선택자는 <b>공백</b>으로 구분합니다. <code>/</code>를 쓰면 문법 오류라 적용되지 않습니다.</div></details><div class="card"><p><b>1분 퀴즈 ②</b> 다음 중 가상 클래스 선택자가 아닌 것은?</p><p>① <code>:last-of-type</code><br>② <code>:first-letter</code><br>③ <code>:nth-child(n)</code><br>④ <code>:nth-last-of-type(n)</code><br>⑤ <code>:first-of-type</code></p></div><details class="quiz"><summary>정답 보기</summary><div class="ans"><b>②</b> — <code>::first-letter</code>는 <b>가상 요소</b>입니다. 가상 클래스는 조건에 맞는 "요소 하나"를 통째로 선택하고, 가상 요소는 요소의 "일부분"을 선택합니다.</div></details><details class="quiz"><summary>Q. <code>ul li</code>와 <code>ul &gt; li</code>의 차이는?</summary><div class="ans"><code>ul li</code>는 ul 안의 모든 li(중첩된 목록 포함), <code>ul &gt; li</code>는 ul 바로 아래 li만 선택합니다.</div></details><details class="quiz"><summary>Q. <code>h2 + p</code>와 <code>h2 ~ p</code>의 차이는?</summary><div class="ans"><code>+</code>는 h2 바로 다음 p 하나, <code>~</code>는 h2 뒤에 오는 형제 p 모두입니다.</div></details><details class="quiz"><summary>Q. <code>.pdf</code>로 끝나는 링크만 고르려면?</summary><div class="ans"><code>a[href$=".pdf"]</code></div></details></section>
+    <nav class="pager" aria-label="장 이동"><a href="ch04-summary.html"><small>← 이전 장</small>4장 CSS 기초</a><a class="next" href="ch06-summary.html"><small>다음 장 →</small>6장 CSS 필수 속성</a></nav>
+    <p class="foot">교재: 코딩 자율학습 HTML + CSS + 자바스크립트 · 내 학습 노트를 바탕으로 정리한 복습용 페이지</p>
+  </main>
+</div>
+<button class="to-top" type="button" aria-label="맨 위로">↑</button>
+<script>
+// CSS 학습 요약 페이지 공통 스크립트
+(function () {
+  var root = document.documentElement;
+
+  // 1) 다크 모드: 저장된 값 → 없으면 운영체제 설정
+  var saved = null;
+  try { saved = localStorage.getItem('summary-theme'); } catch (e) {}
+  if (!saved && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) saved = 'dark';
+  if (saved) root.setAttribute('data-theme', saved);
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var themeBtn = document.getElementById('themeBtn');
+    function syncThemeLabel() {
+      if (themeBtn) themeBtn.textContent = root.getAttribute('data-theme') === 'dark' ? '☀️ 밝게' : '🌙 어둡게';
+    }
+    syncThemeLabel();
+    if (themeBtn) themeBtn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('summary-theme', next); } catch (e) {}
+      syncThemeLabel();
+    });
+
+    // 2) 목차 자동 생성 (section.sec 와 h3.sub[id])
+    var toc = document.getElementById('toc');
+    var targets = [];
+    document.querySelectorAll('section.sec').forEach(function (sec) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = '#' + sec.id;
+      a.textContent = sec.getAttribute('data-toc');
+      li.appendChild(a);
+      toc.appendChild(li);
+      targets.push({ el: sec, a: a });
+      sec.querySelectorAll('h3.sub[id]').forEach(function (h) {
+        var li2 = document.createElement('li');
+        li2.className = 'sub';
+        var a2 = document.createElement('a');
+        a2.href = '#' + h.id;
+        a2.textContent = h.getAttribute('data-toc') || h.textContent;
+        li2.appendChild(a2);
+        toc.appendChild(li2);
+        targets.push({ el: h, a: a2 });
+      });
+    });
+
+    // 3) 지금 읽는 위치를 목차에 표시
+    function onScroll() {
+      var current = null;
+      targets.forEach(function (t) {
+        if (t.el.getBoundingClientRect().top < 140) current = t;
+      });
+      targets.forEach(function (t) { t.a.classList.toggle('active', t === current); });
+      document.querySelector('.to-top').classList.toggle('show', window.scrollY > 600);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    document.querySelector('.to-top').addEventListener('click', function () { window.scrollTo(0, 0); });
+
+    // 4) CSS 코드 색칠 (pre.css)
+    function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+    function ph(s) { return esc(s).replace(/&lt;[^&]*?&gt;/g, function (m) { return '<span class="t-ph">' + m + '</span>'; }); }
+    function decl(raw) {
+      var out = '', last = 0, m;
+      var re = /([A-Za-z-]+)(\s*:\s*)([^;\n]*)(;?)/g;
+      while ((m = re.exec(raw))) {
+        out += ph(raw.slice(last, m.index));
+        out += '<span class="t-prop">' + m[1] + '</span><span class="t-punc">' + esc(m[2]) + '</span>' +
+          '<span class="t-val">' + ph(m[3]) + '</span><span class="t-punc">' + m[4] + '</span>';
+        last = re.lastIndex;
+      }
+      return out + ph(raw.slice(last));
+    }
+    function highlightCSS(src) {
+      var out = '', depth = 0;
+      src.split(/(\/\*[\s\S]*?\*\/)/).forEach(function (seg) {
+        if (seg.indexOf('/*') === 0) { out += '<span class="t-com">' + esc(seg) + '</span>'; return; }
+        var parts = seg.split(/([{}])/);
+        parts.forEach(function (p, i) {
+          if (p === '{') { depth++; out += '<span class="t-punc">{</span>'; }
+          else if (p === '}') { depth = Math.max(0, depth - 1); out += '<span class="t-punc">}</span>'; }
+          else if (depth > 0) out += decl(p);
+          else if (parts[i + 1] === '{') {
+            var cut = p.trimEnd().lastIndexOf('\n') + 1;
+            var head = p.slice(0, cut), sel = p.slice(cut);
+            var lead = sel.match(/^\s*/)[0];
+            out += decl(head) + esc(lead) + '<span class="t-sel">' + ph(sel.slice(lead.length)) + '</span>';
+          }
+          else out += decl(p);
+        });
+      });
+      return out;
+    }
+    window.__hl = highlightCSS;
+    document.querySelectorAll('pre.css').forEach(function (pre) {
+      pre.innerHTML = highlightCSS(pre.textContent);
+    });
+
+    // 5) 복사 버튼
+    document.querySelectorAll('.syntax').forEach(function (box) {
+      var btn = box.querySelector('.copy');
+      var pre = box.querySelector('pre');
+      if (!btn || !pre) return;
+      btn.addEventListener('click', function () {
+        var done = function () { btn.textContent = '복사됨 ✓'; setTimeout(function () { btn.textContent = '복사'; }, 1400); };
+        if (navigator.clipboard) navigator.clipboard.writeText(pre.textContent).then(done, function () {});
+      });
+    });
+
+    // 6) 페이지별 추가 기능
+    if (window.pageInit) window.pageInit();
+  });
+})();
+
+</script>
+<script>
+
+window.pageInit = function () {
+  var dom = document.getElementById('labDom');
+  var input = document.getElementById('labInput');
+  var msg = document.getElementById('labMsg');
+  var presets = ['*', 'p', '#main', '.desc', '[target]', 'a[href$=".pdf"]', 'h4, li', 'section > p', 'section li',
+                 'h4 + p', 'h4 ~ p', 'li.on', 'li:first-child', 'li:nth-child(2)', 'li:last-child', 'p:first-of-type', 'p:last-of-type', 'p:nth-child(2)'];
+  function run(sel) {
+    dom.querySelectorAll('.hit').forEach(function (e) { e.classList.remove('hit'); });
+    try {
+      var list = dom.querySelectorAll(sel);
+      list.forEach(function (e) { e.classList.add('hit'); });
+      msg.innerHTML = '<b>' + sel.replace(/</g, '&lt;') + '</b> → ' + list.length + '개 선택';
+    } catch (e) { msg.textContent = '올바른 선택자가 아닙니다.'; }
+    document.querySelectorAll('#labPresets button').forEach(function (b) { b.classList.toggle('on', b.textContent === sel); });
+  }
+  var box = document.getElementById('labPresets');
+  presets.forEach(function (p) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = p;
+    b.addEventListener('click', function () { input.value = p; run(p); });
+    box.appendChild(b);
+  });
+  input.addEventListener('input', function () { run(input.value.trim() || '*'); });
+  run(input.value);
+
+  var seq = document.getElementById('seqBox'), seqMsg = document.getElementById('seqMsg');
+  var sp = [['p:first-child', '첫 번째 자식은 span이라 p가 아님 → 선택 없음'],
+            ['p:nth-child(2)', '모든 자식 중 2번째가 p → 선택'],
+            ['p:last-child', '마지막 자식이 p → 선택'],
+            ['p:first-of-type', 'p끼리 세어 첫 번째'],
+            ['p:nth-of-type(2)', 'p끼리 세어 2번째 (전체로는 3번째 자식)'],
+            ['p:last-of-type', 'p끼리 세어 마지막'],
+            ['p:nth-last-of-type(1)', '끝에서 첫 번째 p = last-of-type']];
+  var sbox = document.getElementById('seqPresets');
+  sp.forEach(function (it) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = it[0];
+    b.addEventListener('click', function () {
+      seq.querySelectorAll('.hit').forEach(function (e) { e.classList.remove('hit'); });
+      var l = seq.querySelectorAll(it[0]); l.forEach(function (e) { e.classList.add('hit'); });
+      seqMsg.innerHTML = '<b>' + it[0] + '</b> — ' + it[1];
+      sbox.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+    });
+    sbox.appendChild(b);
+  });
+  sbox.querySelectorAll('button')[1].click();
+};
+
+</script>
+</body>
+</html>
