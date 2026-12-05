@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4장 웹 스타일링을 위한 CSS 기초 · 정리 노트</title>
+    <meta name="description" content="코딩 자율학습 HTML+CSS+자바스크립트 4장(CSS 문법, CSS 적용 방법)을 공부하고 정리한 페이지">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="assets/summary.css">
+</head>
+<body data-ch="4">
+<div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="목차"></aside>
+
+    <main>
+        <header class="hero" data-no="04">
+            <div class="eyebrow">Part 2 · CSS — Chapter 04</div>
+            <h1>웹 스타일링을 위한 CSS 기초 배우기</h1>
+            <p>HTML로 뼈대를 세웠다면, 이제 꾸밀 차례. CSS가 왜 생겼는지, 어떻게 쓰는지(문법), 어디에 쓰는지(적용 방법 3가지)를 정리했다.</p>
+            <div class="hero-meta">
+                <span>📅 공부한 날 2026-11-26</span>
+                <span>📂 part2-css/ch04-css-basics</span>
+                <span>✅ 4.1 · 4.2 · 퀴즈 · 셀프 체크 완료</span>
+            </div>
+            <div class="hero-bar" title="진행률 100%"><i style="width:100%"></i></div>
+        </header>
+
+        <!-- ===================== 4장 도입 ===================== -->
+        <section class="part">
+            <h2 id="intro"><span class="no">4.0</span>CSS는 왜 생겼을까</h2>
+            <div class="card">
+                <h3>구조와 디자인의 분리</h3>
+                <p>건물을 지을 때 구조를 설계한 뒤 인테리어를 하는 것처럼, 웹 페이지도 <b>HTML로 구조</b>를 만든 다음 <b>보기 좋게 꾸미는 단계</b>가 필요하다.</p>
+                <ul>
+                    <li>초창기 HTML은 태그의 <code>style</code> 속성으로 꾸몄다.</li>
+                    <li>웹이 발전하면서 한 문서에 <b>구조(태그)</b>와 <b>디자인(스타일)</b>이 섞여 있는 것이 문제가 됐다.</li>
+                    <li>그래서 W3C가 둘을 분리하기로 했고, 그 방법으로 <b>CSS</b>가 만들어졌다.</li>
+                </ul>
+                <div class="grid-2">
+                    <div class="mini"><h5>CSS (Cascading Style Sheets)</h5><p>웹 문서의 태그에 스타일을 적용하려고 W3C가 만든 언어</p></div>
+                    <div class="mini"><h5>지금의 방식</h5><p>태그와 스타일을 함께 쓰던 방식은 피하고, <b>분리해서</b> 작성한다</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 4.1 ===================== -->
+        <section class="part">
+            <h2 id="s41"><span class="no">4.1</span>CSS 문법 살펴보기</h2>
+            <div class="src-links"><a href="../part2-css/ch04-css-basics/04-01-css-syntax.html">📄 내 공부 파일 04-01-css-syntax.html</a></div>
+
+            <article class="card">
+                <h3><span class="no">4.1.1</span>문법 형식</h3>
+                <p>CSS 문법은 크게 <b>선택자</b>와 <b>선언부</b>로 나뉜다.</p>
+                <div class="syntax">선택자{선언부}  =  선택자{속성:값;}</div>
+                <div class="tbl-wrap"><table>
+                    <thead><tr><th>구성</th><th>역할</th></tr></thead>
+                    <tbody>
+                        <tr><td><b>선택자</b></td><td class="wrap">스타일을 적용할 HTML 태그(요소)를 고르는 영역</td></tr>
+                        <tr><td><b>선언부</b></td><td class="wrap">선택한 태그에 적용할 스타일을 적는 영역. 중괄호 <code>{ }</code> 안에 쓴다</td></tr>
+                        <tr><td><b>속성 : 값</b></td><td class="wrap">스타일은 반드시 속성과 값을 <b>한 쌍</b>으로 쓴다</td></tr>
+                        <tr><td><b>세미콜론 ;</b></td><td class="wrap">값 뒤에 붙이면 여러 스타일을 이어서 쓸 수 있다</td></tr>
+                    </tbody>
+                </table></div>
+                <div class="demo" data-title="h4의 글자 크기 24px, 색상 빨강 (책은 h1, 내 파일은 h4로 실습)" data-src="../part2-css/ch04-css-basics/04-01-css-syntax.html">
+<script type="text/plain" class="css">
+h4{
+    font-size:24px;
+    color:red;
+}
+</script>
+<script type="text/plain" class="html">
+<h4>CSS 문법 형식 첫 적용</h4>
+</script>
+                </div>
+                <div class="callout note"><b>📝 Note · 줄 바꿈과 들여쓰기</b>
+                    <p>CSS에서 줄 바꿈과 들여쓰기는 필수가 아니다. 하지만 HTML·CSS·자바스크립트 모두 적절히 쓰면 <b>코드 읽기가 훨씬 쉬워진다.</b></p>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3><span class="no">4.1.2</span>주석</h3>
+                <p>주석은 코드에 설명을 남기는 것. CSS에서는 <code>/*</code>와 <code>*/</code> 사이에 쓴다.</p>
+                <div class="syntax">/* 주석에 들어갈 내용 */</div>
+                <div class="demo" data-title="주석 안의 스타일은 브라우저가 무시한다" data-src="../part2-css/ch04-css-basics/04-01-css-syntax.html">
+<script type="text/plain" class="css">
+/*
+    아래 h5 규칙은 주석 안에 있어서 적용되지 않는다
+    h5{
+        color:blue;
+    }
+*/
+</script>
+<script type="text/plain" class="html">
+<h5>CSS 주석 확인: 이 글자가 파란색이 아니면 주석이 동작한 것</h5>
+</script>
+                </div>
+                <div class="callout warn"><b>⚠️ 주의</b>
+                    <p>HTML과 마찬가지로 브라우저의 <b>소스 보기</b>에서 주석이 그대로 보인다. 중요한 정보는 적지 않는다.</p>
+                </div>
+            </article>
+
+            <article class="card keys">
+                <h3>📌 4.1 핵심 정리</h3>
+                <dl class="kw">
+                    <div><dt>CSS</dt><dd>구조(HTML)와 디자인을 분리하려고 W3C가 만든 스타일 언어</dd></div>
+                    <div><dt>선택자</dt><dd>스타일을 적용할 태그(요소)를 고르는 부분</dd></div>
+                    <div><dt>선언부</dt><dd>중괄호 { } 안에 스타일을 작성하는 부분</dd></div>
+                    <div><dt>속성 : 값</dt><dd>항상 한 쌍으로, 여러 개는 세미콜론(;)으로 구분</dd></div>
+                    <div><dt>주석 /* */</dt><dd>CSS 코드에 설명을 남기는 방법</dd></div>
+                </dl>
+                <ol class="remember">
+                    <li>CSS 문법 형식은 <code>선택자{속성:값;}</code> — 예) <code>h1{ font-size:24px; color:red; }</code></li>
+                    <li>줄 바꿈과 들여쓰기는 필수는 아니지만, 가독성을 위해 항상 지킨다.</li>
+                    <li>CSS 주석은 <code>/* */</code>, HTML 주석은 <code>&lt;!-- --&gt;</code>. style 태그 안에서는 CSS 주석을 쓴다.</li>
+                    <li>주석 안의 코드는 브라우저가 무시한다. (h5 예제로 확인)</li>
+                    <li>주석은 소스 보기로 누구나 볼 수 있으므로 중요한 정보는 적지 않는다.</li>
+                </ol>
+            </article>
+        </section>
+
+        <!-- ===================== 4.2 ===================== -->
+        <section class="part">
+            <h2 id="s42"><span class="no">4.2</span>CSS 적용하기</h2>
+            <p class="part-lead">작성한 CSS를 HTML 문서에 적용하는 대표적인 방법은 3가지다.</p>
+            <div class="src-links">
+                <a href="../part2-css/ch04-css-basics/04-02-css-apply.html">📄 내 공부 파일 04-02-css-apply.html</a>
+                <a href="../part2-css/ch04-css-basics/css/04-02-external.css">📄 css/04-02-external.css</a>
+            </div>
+
+            <article class="card">
+                <h3>한눈에 비교</h3>
+                <div class="tbl-wrap"><table>
+                    <thead><tr><th>방법</th><th>어디에 쓰나</th><th>형식</th><th>특징</th></tr></thead>
+                    <tbody>
+                        <tr><td><b>내부 스타일 시트</b></td><td class="wrap">HTML 파일 안 <code>style</code> 태그 (보통 head)</td><td><code>&lt;style&gt; … &lt;/style&gt;</code></td><td class="wrap">빠르게 적용되지만, 문서를 해석할 때마다 CSS를 다시 읽는다</td></tr>
+                        <tr><td><b>외부 스타일 시트</b></td><td class="wrap">별도의 <code>.css</code> 파일</td><td><code>&lt;link rel="stylesheet" href="…"&gt;</code></td><td class="wrap">유지 보수가 편하고 성능도 가장 좋다 → <b>실무 기본</b></td></tr>
+                        <tr><td><b>인라인 스타일</b></td><td class="wrap">태그의 <code>style</code> 속성</td><td><code>&lt;태그 style="…"&gt;</code></td><td class="wrap">선택자가 필요 없다. 특별한 경우가 아니면 쓰지 않는다</td></tr>
+                    </tbody>
+                </table></div>
+            </article>
+
+            <article class="card">
+                <h3><span class="no">4.2.1</span>내부 스타일 시트 사용하기</h3>
+                <p>내부 스타일 시트(internal style sheet)는 <b>HTML 파일 내부</b>에 CSS를 작성하는 방법이다. <code>style</code> 태그의 콘텐츠로 CSS 코드를 쓴다.</p>
+                <div class="syntax">&lt;style&gt;
+    /* CSS 코드 */
+&lt;/style&gt;</div>
+                <div class="demo" data-title="내부 스타일 시트가 적용되면 파랑, 안 되면 검정" data-src="../part2-css/ch04-css-basics/04-02-css-apply.html">
+<script type="text/plain" class="show" data-lang="html" data-label="HTML · head 안">
+<style>
+    h3{
+        color:blue;
+    }
+</style>
+</script>
+<script type="text/plain" class="css">
+h3{
+    color:blue;
+}
+</script>
+<script type="text/plain" class="html">
+<h3>내부 스타일 시트가 적용되면 파란색으로 보인다.</h3>
+</script>
+                </div>
+                <h4>style 태그는 왜 head 안에 쓸까</h4>
+                <ul>
+                    <li>위치에 정해진 기준은 없지만 보통 <code>head</code> 안에 쓴다.</li>
+                    <li>브라우저는 HTML을 <b>첫 줄부터 순서대로</b> 해석하고, 화면에 보이는 내용은 <code>body</code>에 있다.</li>
+                    <li><span class="yes">장점</span> — body 내용이 보이기 전에 CSS를 불러와서 디자인이 빠르게 적용된다.</li>
+                    <li><span class="nope">단점</span> — HTML 문서를 해석할 때마다 CSS 코드를 매번 다시 읽어서 성능에는 좋지 않다.</li>
+                </ul>
+            </article>
+
+            <article class="card">
+                <h3><span class="no">4.2.2</span>외부 스타일 시트 사용하기</h3>
+                <p>외부 스타일 시트(external style sheet)는 CSS만 적는 <b>별도 파일</b>(확장자 <code>.css</code>)을 만들고, HTML에서 <code>link</code> 태그로 연결하는 방법이다.</p>
+                <div class="syntax">&lt;link rel="stylesheet" href="css 파일 경로"&gt;</div>
+                <div class="demo" data-title="외부 스타일 시트가 적용되면 초록" data-src="../part2-css/ch04-css-basics/04-02-css-apply.html">
+<script type="text/plain" class="show" data-lang="css" data-label="css/04-02-external.css">
+h4{
+    color:green;
+}
+</script>
+<script type="text/plain" class="show" data-lang="html" data-label="HTML · head 안">
+<link rel="stylesheet" href="css/04-02-external.css">
+</script>
+<script type="text/plain" class="css">
+h4{ color:green; }
+</script>
+<script type="text/plain" class="html">
+<h4>외부 스타일 시트를 적용하여 초록색으로 변하면 성공.</h4>
+</script>
+                </div>
+                <h4>폴더 구조와 href 경로</h4>
+                <div class="grid-2">
+                    <div class="mini"><h5>책의 구조</h5>
+<pre class="block">CODE
+ └ 04
+    └ 02
+       ├ index.html
+       ├ internal.html
+       └ style.css      ← href="style.css"</pre>
+                        <p>HTML과 CSS가 같은 폴더라서 파일 이름만 적는다.</p>
+                    </div>
+                    <div class="mini"><h5>내 프로젝트의 구조</h5>
+<pre class="block">ch04-css-basics
+ ├ 04-02-css-apply.html
+ └ css
+    └ 04-02-external.css
+       ← href="css/04-02-external.css"</pre>
+                        <p>CSS가 css 폴더 안에 있어서 폴더 이름까지 적는다.</p>
+                    </div>
+                </div>
+                <div class="callout mine"><b>✍️ 내가 정리한 점</b>
+                    <p>href 경로는 항상 <b>link 태그를 쓰는 HTML 파일의 위치</b>를 기준으로 적는다.</p>
+                </div>
+                <div class="callout warn"><b>⚠️ 실제로 겪은 실수</b>
+                    <p><code>rel</code>(relationship, 관계)을 <code>ref</code>로 잘못 쓰면 <b>오류 메시지 없이 CSS만 적용되지 않는다.</b> CSS가 안 먹으면 link 태그부터 확인!</p>
+                </div>
+                <div class="callout"><b>💡 TIP</b><p>책 자료실의 예제 파일은 프로젝트 폴더 안에 장별 하위 폴더가 있다.</p></div>
+            </article>
+
+            <article class="card">
+                <h3><span class="no">4.2.3</span>인라인 스타일 사용하기</h3>
+                <p>인라인 스타일(inline style)은 태그의 <code>style</code> 속성에 CSS를 직접 적는 방법이다. 태그에 바로 쓰기 때문에 <b>선택자가 필요 없다.</b></p>
+                <div class="syntax">&lt;태그 style="CSS 코드"&gt;&lt;/태그&gt;</div>
+                <div class="demo" data-title="인라인 스타일로 빨강 + 24px" data-src="../part2-css/ch04-css-basics/04-02-css-apply.html">
+<script type="text/plain" class="html">
+<h5 style="color:red; font-size:24px;">인라인 스타일 빨간색으로 적용</h5>
+</script>
+                </div>
+                <div class="callout advice"><b>🧑‍🏫 수코딩의 조언</b>
+                    <ul>
+                        <li>3가지 중 무엇이 좋은지는 상황에 따라 달라서 정답은 없다.</li>
+                        <li>다만 실무에서는 대부분 <b>외부 스타일 시트</b>를 쓴다. 유지 보수가 편하고 성능도 가장 좋기 때문이다.</li>
+                        <li>인라인 스타일은 특별한 경우 말고는 실무에서 거의 쓰지 않으니 되도록 피한다.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="card keys">
+                <h3>📌 4.2 핵심 정리</h3>
+                <dl class="kw">
+                    <div><dt>내부 스타일 시트</dt><dd>HTML 파일 안 style 태그에 CSS 작성 (보통 head 안)</dd></div>
+                    <div><dt>외부 스타일 시트</dt><dd>별도 .css 파일에 작성하고 link 태그로 연결</dd></div>
+                    <div><dt>인라인 스타일</dt><dd>태그의 style 속성에 직접 작성 (선택자 없음)</dd></div>
+                    <div><dt>link 태그</dt><dd>&lt;link rel="stylesheet" href="CSS 파일 경로"&gt;</dd></div>
+                    <div><dt>rel / href</dt><dd>rel은 연결한 파일의 종류(관계), href는 파일 위치</dd></div>
+                </dl>
+                <ol class="remember">
+                    <li>CSS 적용 방법은 3가지 : 내부(style 태그), 외부(link 태그), 인라인(style 속성)</li>
+                    <li>실무에서는 유지 보수와 성능이 좋은 <b>외부 스타일 시트</b>를 주로 쓴다.</li>
+                    <li>인라인 스타일은 특별한 경우가 아니면 쓰지 않는다.</li>
+                    <li>href 경로는 link 태그를 쓰는 HTML 파일 위치 기준 — 예) <code>css/04-02-external.css</code></li>
+                    <li>rel 속성에 오타가 있으면 오류 없이 CSS만 적용되지 않는다. 적용이 안 되면 link 태그부터 확인!</li>
+                </ol>
+            </article>
+        </section>
+
+        <!-- ===================== 4장 마무리 ===================== -->
+        <section class="part">
+            <h2 id="s43"><span class="no">4.3</span>1분 퀴즈 · 마무리 · 셀프 체크</h2>
+            <div class="src-links">
+                <a href="../part2-css/ch04-css-basics/04-03-review.html">📄 내 공부 파일 04-03-review.html</a>
+                <a href="../part2-css/ch04-css-basics/css/04-03-selfcheck.css">📄 css/04-03-selfcheck.css</a>
+            </div>
+
+            <article class="card">
+                <h3>1분 퀴즈</h3>
+                <p><b>다음 중 설명이 올바르지 않은 것은?</b></p>
+                <ol class="choices">
+                    <li>CSS는 선택자와 선언부로 구성되어 있다.</li>
+                    <li class="answer">인라인 스타일 방법은 별도의 CSS 파일이 필요하다.</li>
+                    <li>성능 면에서 가장 좋은 CSS 적용 방법은 외부 스타일 시트 방법이다.</li>
+                    <li>내부 스타일 시트 방법에서는 style 태그에 CSS 코드를 작성한다.</li>
+                    <li>CSS에서 주석 내용은 /*와 */ 사이에 작성한다.</li>
+                </ol>
+                <details class="quiz"><summary>내 답과 이유 보기</summary>
+                    <div><p><b>2번.</b> 별도의 CSS 파일이 필요한 것은 외부 스타일 시트 방법이고, 인라인 스타일은 태그 안에 직접 작성한다.</p></div>
+                </details>
+            </article>
+
+            <article class="card">
+                <h3>4장 마무리</h3>
+                <div class="grid-2">
+                    <div class="mini"><h5>① CSS 기본 문법</h5>
+                        <p><b>선택자</b> — CSS 속성을 적용할 대상(태그, 요소)을 지정하는 영역</p>
+                        <p><b>선언부</b> — 지정한 대상에 적용할 속성과 값을 적는 영역</p>
+                    </div>
+                    <div class="mini"><h5>② 주석</h5>
+                        <p>코드에 설명을 남기는 것. <code>/*</code> 와 <code>*/</code> 사이에 작성한다.</p>
+                    </div>
+                    <div class="mini"><h5>③ CSS 적용 방법 3가지</h5>
+                        <p><b>내부</b> — HTML 문서 안에 style 태그로 작성</p>
+                        <p><b>외부</b> — 별도 CSS 파일을 만들어 link 태그로 연결</p>
+                        <p><b>인라인</b> — 모든 태그에서 쓸 수 있는 style 속성으로 적용</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3>4장 셀프 체크</h3>
+                <p><b>문제.</b> 아래 CSS 코드를 내부(internal.html) · 외부(external.html) · 인라인(inline.html) 방법으로 각각 적용해 보기.</p>
+<pre class="block" data-lang="css">p{
+    color:red;
+}</pre>
+                <p>내 파일에서는 결과가 구분되도록 방법마다 색을 다르게 했다. (내부 = 빨강 / 외부 = 파랑 / 인라인 = 갈색)</p>
+                <div class="demo" data-title="세 가지 방법을 한 페이지에서 확인" data-src="../part2-css/ch04-css-basics/04-03-review.html">
+<script type="text/plain" class="show" data-lang="html" data-label="HTML · head 안">
+<!-- 내부 스타일 시트 -->
+<style>
+    p{
+        color:red;
+    }
+</style>
+<!-- 외부 스타일 시트 -->
+<link rel="stylesheet" href="css/04-03-selfcheck.css">
+</script>
+<script type="text/plain" class="show" data-lang="css" data-label="css/04-03-selfcheck.css">
+ins{
+    color:blue;
+}
+</script>
+<script type="text/plain" class="css">
+p{ color:red; }
+ins{ color:blue; }
+</script>
+<script type="text/plain" class="html">
+<p>내부 스타일 시트 → 적용되면 빨간색</p>
+<ins>외부 스타일 시트 → 적용되면 파란색</ins>
+<p style="color:brown;">인라인 스타일 → 적용되면 갈색</p>
+</script>
+                </div>
+                <div class="callout observe"><b>🔍 내가 관찰한 점 · 적용 우선순위</b>
+                    <p>인라인 스타일을 쓴 p 태그는 내부 스타일 시트의 <code>p{ color:red; }</code> 대상이기도 한데, 빨강이 아니라 <b>갈색</b>으로 보인다.</p>
+                    <p>→ 같은 태그에 여러 방법이 겹치면 <b>인라인 스타일이 내부 스타일 시트보다 우선</b> 적용된다. (자세한 규칙은 <a href="ch06-css-properties.html#s612">6.1.2 적용 우선순위와 개별성</a>)</p>
+                </div>
+            </article>
+        </section>
+
+        <footer class="end">
+            <span>코딩 자율학습 HTML + CSS + 자바스크립트 · 4장 정리</span>
+            <span class="pager"><a href="ch05-css-selectors.html">다음 · 5장 CSS 선택자 →</a></span>
+        </footer>
+    </main>
+</div>
+<script src="assets/summary.js"></script>
+</body>
+</html>
