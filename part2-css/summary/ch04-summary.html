@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4장 웹 스타일링을 위한 CSS 기초 배우기 요약 | FrontEnd_Study</title>
+<!--
+  4장 웹 스타일링을 위한 CSS 기초 배우기 학습 요약 페이지
+  - 원본 학습 노트(각 절 파일)의 형식·표·핵심 정리를 한 페이지에 모은 복습용 페이지
+  - 아직 배우지 않은 CSS(Flexbox, Grid, 변수, 반응형)와 자바스크립트도 사용했다
+  - 설치 없이 이 파일 하나만 브라우저로 열면 된다
+-->
+<style>
+/* ==========================================================
+   CSS 학습 요약 페이지 공통 스타일
+   - 4장·5장·6장 요약 페이지가 같은 디자인을 쓰도록 build.py가 각 HTML 안에 넣는다.
+   ========================================================== */
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --surface-2: #faf8f4;
+  --ink: #1f2328;
+  --ink-2: #4a5059;
+  --ink-3: #7b828c;
+  --line: #e6e1d8;
+  --line-2: #efeae2;
+  --accent: #3b5bdb;
+  --accent-soft: #e8edff;
+  --accent-ink: #2c45ad;
+  --code-bg: #1e2230;
+  --code-ink: #e6e9f2;
+  --tok-sel: #ffb86b;
+  --tok-prop: #7ec8ff;
+  --tok-val: #b5e48c;
+  --tok-com: #7f8aa3;
+  --tok-punc: #c9cfdd;
+  --warn: #b45309;
+  --warn-soft: #fff4e5;
+  --ok: #15803d;
+  --ok-soft: #e9f7ee;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(31, 35, 40, .04), 0 8px 24px rgba(31, 35, 40, .06);
+  --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --mono: "JetBrains Mono", "D2Coding", Consolas, monospace;
+}
+
+/* 장마다 강조색만 바꾼다 */
+body.ch4 { --accent: #3b5bdb; --accent-soft: #e8edff; --accent-ink: #2c45ad; }
+body.ch5 { --accent: #0f8b7d; --accent-soft: #e0f4f1; --accent-ink: #0b6b60; }
+body.ch6 { --accent: #e0563b; --accent-soft: #fde9e4; --accent-ink: #b33d25; }
+
+:root[data-theme="dark"] {
+  --bg: #14161b;
+  --surface: #1b1e25;
+  --surface-2: #20242c;
+  --ink: #e8eaee;
+  --ink-2: #b6bcc6;
+  --ink-3: #8a919c;
+  --line: #2c313b;
+  --line-2: #262a33;
+  --code-bg: #0f1117;
+  --warn-soft: #2b2113;
+  --ok-soft: #13261a;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+}
+:root[data-theme="dark"] body.ch4 { --accent: #7c93ff; --accent-soft: #232a45; --accent-ink: #a9b8ff; }
+:root[data-theme="dark"] body.ch5 { --accent: #3cc2b1; --accent-soft: #173330; --accent-ink: #7fe0d3; }
+:root[data-theme="dark"] body.ch6 { --accent: #ff7a5e; --accent-soft: #3a211b; --accent-ink: #ffab98; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+}
+a { color: var(--accent-ink); }
+code, .mono { font-family: var(--mono); font-size: .9em; }
+:not(pre) > code {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  padding: .1em .4em;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+/* ---------- 전체 레이아웃 ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 40px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+.sidebar {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  padding-right: 4px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 700;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 14px;
+}
+.chapter-switch {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 20px;
+}
+.chapter-switch a {
+  text-align: center;
+  padding: 7px 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--surface);
+}
+.chapter-switch a[aria-current="page"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.toc-title {
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: var(--ink-3);
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+.toc { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 1px 0; }
+.toc a {
+  display: block;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: var(--ink-2);
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 1.4;
+  border-left: 2px solid transparent;
+}
+.toc a:hover { background: var(--surface); color: var(--ink); }
+.toc a.active {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 600;
+  border-left-color: var(--accent);
+}
+.toc .sub a { padding-left: 24px; font-size: 13px; }
+.sidebar-tools { display: flex; gap: 8px; margin-top: 20px; }
+.btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  border-radius: 10px;
+  padding: 7px 12px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+.btn.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* ---------- 머리말 ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 36px 36px 30px;
+  box-shadow: var(--shadow);
+  margin-bottom: 28px;
+}
+.hero::after {
+  content: attr(data-num);
+  position: absolute;
+  right: 24px;
+  top: -18px;
+  font-family: var(--mono);
+  font-size: 150px;
+  font-weight: 800;
+  color: var(--accent-soft);
+  line-height: 1;
+  pointer-events: none;
+}
+.crumbs { font-size: 13px; color: var(--ink-3); margin-bottom: 10px; position: relative; z-index: 1; }
+.hero h1 {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 10px;
+  font-size: clamp(26px, 3.4vw, 36px);
+  line-height: 1.3;
+  letter-spacing: -.02em;
+}
+.hero p { position: relative; z-index: 1; margin: 0; color: var(--ink-2); max-width: 62ch; }
+.chips { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+}
+.chip strong { color: var(--ink); }
+
+/* ---------- 한눈에 보기 카드 ---------- */
+.overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 36px;
+}
+.ov-card {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 16px 14px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.ov-card:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: var(--shadow); }
+.ov-card .n { font-family: var(--mono); font-size: 12px; color: var(--accent-ink); font-weight: 700; }
+.ov-card .t { display: block; font-weight: 700; margin: 2px 0 6px; }
+.ov-card .d { font-size: 13px; color: var(--ink-3); line-height: 1.5; }
+
+/* ---------- 절(section) ---------- */
+.sec { margin-bottom: 56px; }
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+.sec-head .num {
+  font-family: var(--mono);
+  font-weight: 800;
+  color: var(--accent);
+  font-size: 22px;
+}
+.sec-head h2 { margin: 0; font-size: 24px; letter-spacing: -.02em; }
+.sec-head .src {
+  margin-left: auto;
+  font-size: 13px;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--ink-3);
+}
+.sec-head .src:hover { color: var(--accent-ink); }
+.lead { color: var(--ink-2); margin: 0 0 18px; }
+h3.sub {
+  font-size: 18px;
+  margin: 30px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+h3.sub .tag {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+/* ---------- 카드·그리드 ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin: 14px 0;
+}
+.grid { display: grid; gap: 14px; margin: 14px 0; }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grid > .card { margin: 0; }
+.card h4 { margin: 0 0 6px; font-size: 16px; }
+.card p { margin: 0; color: var(--ink-2); font-size: 15px; }
+.card .big {
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent-ink);
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* ---------- 꼭 기억할 것 ---------- */
+.remember {
+  background: var(--accent-soft);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  padding: 18px 22px 18px 22px;
+  margin: 18px 0;
+}
+.remember .label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent-ink);
+  letter-spacing: .04em;
+  margin-bottom: 8px;
+}
+.remember ol { margin: 0; padding-left: 0; list-style: none; counter-reset: r; }
+.remember li {
+  counter-increment: r;
+  position: relative;
+  padding-left: 34px;
+  margin: 8px 0;
+}
+.remember li::before {
+  content: counter(r);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- 알림 상자 ---------- */
+.note {
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 14px 0;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  font-size: 15px;
+}
+.note b.h { display: block; margin-bottom: 4px; }
+.note.warn { background: var(--warn-soft); border-color: transparent; }
+.note.warn b.h { color: var(--warn); }
+.note.ok { background: var(--ok-soft); border-color: transparent; }
+.note.ok b.h { color: var(--ok); }
+
+/* ---------- 형식(문법) 블록 ---------- */
+.syntax {
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 14px 0;
+  border: 1px solid var(--line);
+  background: var(--code-bg);
+}
+.syntax-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, .04);
+  border-bottom: 1px solid rgba(255, 255, 255, .06);
+  font-size: 12px;
+  color: #aab2c5;
+  font-weight: 600;
+}
+.syntax-bar .kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.syntax-bar .kind::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.copy {
+  border: 0;
+  background: transparent;
+  color: #aab2c5;
+  font: inherit;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.copy:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+pre {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  color: var(--code-ink);
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.65;
+  tab-size: 2;
+}
+.t-sel { color: var(--tok-sel); }
+.t-prop { color: var(--tok-prop); }
+.t-val { color: var(--tok-val); }
+.t-com { color: var(--tok-com); font-style: italic; }
+.t-punc { color: var(--tok-punc); }
+.t-ph { color: #f5a3c7; }
+
+/* ---------- 속성값 표 ---------- */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  margin: 14px 0;
+}
+table.ref { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.ref caption {
+  caption-side: top;
+  text-align: left;
+  padding: 12px 16px 10px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+}
+table.ref caption .tno {
+  font-family: var(--mono);
+  color: var(--accent-ink);
+  margin-right: 6px;
+}
+table.ref th, table.ref td {
+  padding: 10px 16px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line-2);
+}
+table.ref thead th {
+  font-size: 12px;
+  letter-spacing: .04em;
+  color: var(--ink-3);
+  font-weight: 700;
+  background: var(--surface);
+}
+table.ref tbody tr:last-child td { border-bottom: 0; }
+table.ref tbody tr:hover td { background: var(--surface-2); }
+table.ref td:first-child { white-space: nowrap; }
+table.ref td.score { font-family: var(--mono); font-weight: 700; color: var(--accent-ink); }
+
+/* ---------- 실행 결과 미리보기 ---------- */
+.demo {
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  margin: 14px 0;
+}
+.demo-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-3);
+  padding: 8px 14px;
+  border-bottom: 1px dashed var(--line);
+  letter-spacing: .04em;
+}
+.demo-body { padding: 18px; }
+
+/* ---------- 비교 표(vs) ---------- */
+.vs {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: stretch;
+  margin: 14px 0;
+}
+.vs .mid {
+  align-self: center;
+  font-family: var(--mono);
+  font-weight: 800;
+  color: var(--ink-3);
+}
+.vs .card { margin: 0; }
+
+/* ---------- 확인 문제 ---------- */
+details.quiz {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 18px;
+  margin: 10px 0;
+}
+details.quiz summary { cursor: pointer; font-weight: 600; }
+details.quiz summary::marker { color: var(--accent); }
+details.quiz[open] summary { margin-bottom: 8px; }
+details.quiz .ans {
+  border-top: 1px dashed var(--line);
+  padding-top: 8px;
+  color: var(--ink-2);
+}
+details.quiz .ans b { color: var(--accent-ink); }
+
+/* ---------- 아래쪽 이동 ---------- */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 64px;
+}
+.pager a {
+  display: block;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color .15s ease;
+}
+.pager a:hover { border-color: var(--accent); }
+.pager small { display: block; color: var(--ink-3); font-size: 12px; }
+.pager .next { text-align: right; }
+.foot { margin-top: 40px; color: var(--ink-3); font-size: 13px; text-align: center; }
+
+.to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  font-size: 18px;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 960px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 16px 16px 64px; }
+  .sidebar { position: static; max-height: none; }
+  .toc-wrap { display: none; }
+  .g3, .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .hero { padding: 26px 20px 22px; }
+  .hero::after { font-size: 100px; }
+  .g2, .g3, .g4 { grid-template-columns: minmax(0, 1fr); }
+  .vs { grid-template-columns: 1fr; }
+  .vs .mid { justify-self: center; }
+  .sec-head { flex-wrap: wrap; }
+  .sec-head .src { margin-left: 0; }
+  .pager { grid-template-columns: 1fr; }
+  :not(pre) > code { white-space: normal; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+@media print {
+  .sidebar, .to-top, .pager, .copy { display: none !important; }
+  .layout { display: block; padding: 0; }
+  .sec { break-inside: avoid-page; }
+}
+
+/* ---------- 페이지 전용: 실습 영역 ---------- */
+.anatomy { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px; font-family: var(--mono); font-size: clamp(18px, 2.6vw, 26px); font-weight: 700; padding: 8px 0 4px; }
+.anatomy .part { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.anatomy .part span { padding: 6px 10px; border-radius: 10px; }
+.anatomy .part small { font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--ink-3); }
+.anatomy .a1 span { background: #fff1dd; color: #a85b00; }
+.anatomy .a2 span { background: #e3f2ff; color: #0b5cab; }
+.anatomy .a3 span { background: #e9f7df; color: #3b7a12; }
+.anatomy .a0 span { color: var(--ink-3); padding: 6px 2px; }
+:root[data-theme="dark"] .anatomy .a1 span { background: #3a2a12; color: #ffc27a; }
+:root[data-theme="dark"] .anatomy .a2 span { background: #14293d; color: #8ccaff; }
+:root[data-theme="dark"] .anatomy .a3 span { background: #1c2f14; color: #b5e48c; }
+
+.play { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); margin: 14px 0; }
+.play-stage { padding: 22px; min-height: 220px; display: flex; flex-direction: column; gap: 14px; justify-content: center; background-image: linear-gradient(var(--line-2) 1px, transparent 1px), linear-gradient(90deg, var(--line-2) 1px, transparent 1px); background-size: 20px 20px; overflow: auto; }
+.play-ctrl { padding: 16px 18px; border-left: 1px solid var(--line); background: var(--surface-2); display: flex; flex-direction: column; gap: 10px; }
+.play-ctrl .ttl { font-size: 12px; font-weight: 800; letter-spacing: .06em; color: var(--ink-3); }
+.ctrl { display: grid; gap: 3px; font-size: 13px; color: var(--ink-2); }
+.ctrl .row { display: flex; justify-content: space-between; }
+.ctrl output { font-family: var(--mono); color: var(--accent-ink); font-weight: 700; }
+.ctrl select, .ctrl input[type=text] { font: inherit; font-size: 13px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); width: 100%; }
+.ctrl input[type=range] { width: 100%; accent-color: var(--accent); }
+.play-out { grid-column: 1 / -1; border-top: 1px solid var(--line); background: var(--code-bg); }
+@media (max-width: 760px) { .play { grid-template-columns: 1fr; } .play-ctrl { border-left: 0; border-top: 1px solid var(--line); } }
+
+.presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.presets button { font-family: var(--mono); font-size: 12px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); cursor: pointer; }
+.presets button:hover, .presets button.on { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); }
+
+.lab-dom [data-l] { position: relative; border: 1.5px solid var(--line); border-radius: 10px; padding: 26px 10px 10px; margin: 8px 0 0; background: var(--surface); color: var(--ink-2); font-size: 14px; list-style: none; display: block; text-decoration: none; transition: background-color .15s ease, border-color .15s ease; }
+.lab-dom [data-l]::before { content: attr(data-l); position: absolute; left: 8px; top: 5px; font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--ink-3); }
+.lab-dom ul { padding-left: 10px; }
+.lab-dom .hit { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+.lab-dom .hit::before { color: var(--accent-ink); }
+.lab-msg { font-size: 13px; color: var(--ink-2); }
+.lab-msg b { color: var(--accent-ink); font-family: var(--mono); }
+
+.state-demos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.state-demos .cell { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: var(--surface); font-size: 14px; }
+.state-demos .cell > code { display: inline-block; margin-bottom: 10px; }
+.d-hover { display: inline-block; padding: 8px 14px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--line); transition: background-color .2s ease, color .2s ease; }
+.d-hover:hover { background: var(--accent); color: #fff; }
+.d-hover:active { background: var(--ink); }
+.d-focus { font: inherit; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 8px; width: 100%; background: var(--surface); color: var(--ink); outline: none; }
+.d-focus:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.d-check:checked + label { color: var(--accent-ink); font-weight: 700; text-decoration: line-through; }
+.d-btn { font: inherit; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: #fff; margin-right: 6px; }
+.d-btn:disabled { background: var(--line); border-color: var(--line); color: var(--ink-3); }
+.d-quote::before { content: '“'; color: var(--accent); font-weight: 800; }
+.d-quote::after { content: '” ✔'; color: var(--accent); font-weight: 800; }
+
+.seq { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.seq > * { margin: 0; font-family: var(--mono); font-size: 13px; padding: 8px 14px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--surface); }
+.seq > .x { border-style: dashed; color: var(--ink-3); }
+.seq > .hit { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.spec { display: flex; gap: 8px; flex-wrap: wrap; align-items: stretch; }
+.spec .cell { flex: 1 1 90px; border: 1px solid var(--line); border-radius: 12px; padding: 10px; text-align: center; background: var(--surface); }
+.spec .cell b { display: block; font-family: var(--mono); font-size: 26px; color: var(--accent-ink); }
+.spec .cell small { color: var(--ink-3); font-size: 12px; }
+.spec .cell.total { background: var(--accent); border-color: var(--accent); }
+.spec .cell.total b, .spec .cell.total small { color: #fff; }
+
+.swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.sw { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.sw i { display: block; height: 54px; }
+.sw code { display: block; padding: 8px 10px; background: none; color: var(--ink-2); white-space: normal; }
+.checker { background-image: linear-gradient(45deg, #ccc 25%, transparent 25%, transparent 75%, #ccc 75%), linear-gradient(45deg, #ccc 25%, transparent 25%, transparent 75%, #ccc 75%); background-size: 14px 14px; background-position: 0 0, 7px 7px; }
+
+.bm-margin { background: #f9cc9d; display: inline-block; align-self: center; position: relative; }
+.bm-border { background: #3d4252; }
+.bm-padding { background: #c3deb7; }
+.bm-content { background: #8cb6ea; height: 70px; display: grid; place-items: center; font-family: var(--mono); font-size: 12px; color: #12305a; font-weight: 700; overflow: hidden; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--ink-2); justify-content: center; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.readout { text-align: center; font-size: 14px; color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; align-self: center; }
+.readout b { font-family: var(--mono); color: var(--accent-ink); font-size: 17px; }
+
+.bs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
+.bs-grid div { padding: 14px 8px; text-align: center; font-family: var(--mono); font-size: 13px; border-width: 4px; border-color: var(--accent); background: var(--surface); border-radius: 2px; }
+
+.disp-row { border: 1px dashed var(--line); border-radius: 10px; padding: 10px; background: var(--surface); margin-top: 8px; }
+.disp-row .bx { background: var(--accent-soft); color: var(--accent-ink); border: 1px solid var(--accent); padding: 6px 10px; width: 130px; height: 44px; margin: 6px; font-size: 13px; font-family: var(--mono); }
+
+.bg-box { width: 320px; max-width: 100%; height: 200px; border: 2px solid var(--ink); align-self: center; background-color: var(--surface); }
+.type-sample { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; align-self: stretch; }
+.next-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.next-list div { border: 1px dashed var(--line); border-radius: 12px; padding: 12px 14px; color: var(--ink-3); font-size: 14px; }
+.next-list b { display: block; color: var(--ink-2); font-family: var(--mono); font-size: 13px; }
+
+</style>
+</head>
+<body class="ch4">
+<div class="layout">
+  <aside class="sidebar">
+    <a class="brand" href="#top"><span class="brand-mark">CSS</span><span>학습 요약</span></a>
+    <nav class="chapter-switch" aria-label="장 선택"><a href="ch04-summary.html" aria-current="page">4장</a><a href="ch05-summary.html">5장</a><a href="ch06-summary.html">6장</a></nav>
+    <div class="toc-wrap">
+      <p class="toc-title">이 페이지 목차</p>
+      <ul class="toc" id="toc"></ul>
+    </div>
+    <div class="sidebar-tools">
+      <button class="btn" id="themeBtn" type="button">🌙 어둡게</button>
+      <button class="btn" type="button" onclick="window.print()">🖨 인쇄</button>
+    </div>
+  </aside>
+  <main id="top">
+    <header class="hero" data-num="4">
+      <div class="crumbs">FrontEnd_Study / part2-css / 요약</div>
+      <h1>4장 웹 스타일링을 위한 CSS 기초 배우기</h1>
+      <p>CSS가 무엇인지, 어떻게 쓰고, HTML에 어떻게 연결하는지를 정리했습니다.</p>
+      <div class="chips"><span class="chip"><strong>공부한 날</strong> 2026-11-26</span><span class="chip"><strong>절</strong> 4.1 ~ 4.3</span><span class="chip"><strong>핵심</strong> 선택자{속성:값;}</span></div>
+    </header>
+    <nav class="overview" aria-label="한눈에 보기"><a class="ov-card" href="#s41"><span class="n">4.1</span><span class="t">CSS 문법</span><span class="d">선택자·선언부, 주석</span></a><a class="ov-card" href="#s42"><span class="n">4.2</span><span class="t">CSS 적용하기</span><span class="d">내부·외부·인라인</span></a><a class="ov-card" href="#s43"><span class="n">4.3</span><span class="t">퀴즈·셀프 체크</span><span class="d">1분 퀴즈, 우선순위 관찰</span></a></nav>
+    <section class="sec" id="s41" data-toc="4.1 CSS 문법 살펴보기"><div class="sec-head"><span class="num">4.1</span><h2>CSS 문법 살펴보기</h2><a class="src" href="../ch04-css-basics/04-01-css-syntax.html">원본 노트 열기 ↗</a></div><p class="lead">CSS는 선택자와 선언부, 두 부분으로 이루어집니다.</p><div class="card"><h4>CSS란?</h4><p><b>CSS(Cascading Style Sheets)</b>는 HTML 태그에 스타일을 적용하기 위해 W3C가 만든 언어입니다. HTML은 구조(뼈대), CSS는 디자인(인테리어)을 맡아 둘을 분리합니다.</p></div><h3 class="sub" id="s411" data-toc="4.1.1 문법 형식"><span class="tag">4.1.1</span>문법 형식</h3><div class="card"><div class="anatomy"><div class="part a1"><span>h1</span><small>선택자</small></div><div class="part a0"><span>{</span><small>&nbsp;</small></div><div class="part a2"><span>font-size</span><small>속성</small></div><div class="part a0"><span>:</span><small>&nbsp;</small></div><div class="part a3"><span>24px</span><small>값</small></div><div class="part a0"><span>;</span><small>&nbsp;</small></div><div class="part a0"><span>}</span><small>&nbsp;</small></div></div><p>중괄호 <code>{ }</code> 안 전체가 <b>선언부</b>입니다. 스타일은 항상 <b>속성:값</b> 한 쌍이고, 세미콜론(;)으로 여러 개를 이어 씁니다.</p></div><div class="syntax"><div class="syntax-bar"><span class="kind">형식</span><button class="copy" type="button">복사</button></div><pre class="css">선택자{선언부}
+선택자{속성:값;}</pre></div><div class="syntax"><div class="syntax-bar"><span class="kind">예제</span><button class="copy" type="button">복사</button></div><pre class="css">h1{
+  font-size:24px;
+  color:red;
+}</pre></div><div class="table-wrap"><table class="ref"><caption>문법 구성 요소</caption><thead><tr><th scope="col">구성 요소</th><th scope="col">설명</th></tr></thead><tbody><tr><td>선택자</td><td>스타일을 적용할 HTML 태그(요소)를 선택하는 영역</td></tr><tr><td>선언부</td><td>선택한 태그에 적용할 스타일을 작성하는 영역, 중괄호 { } 안</td></tr><tr><td>속성 : 값</td><td>스타일은 반드시 한 쌍으로 작성</td></tr><tr><td>세미콜론 ;</td><td>값 뒤에 붙여 여러 스타일을 연속해서 작성</td></tr></tbody></table></div><div class="note "><b class="h">Note · 줄 바꿈과 들여쓰기</b>꼭 해야 하는 것은 아니지만, 가독성을 위해 항상 지킵니다.</div><h3 class="sub" id="s412" data-toc="4.1.2 주석"><span class="tag">4.1.2</span>주석</h3><div class="syntax"><div class="syntax-bar"><span class="kind">형식</span><button class="copy" type="button">복사</button></div><pre class="css">/* 주석에 들어갈 내용 */</pre></div><div class="syntax"><div class="syntax-bar"><span class="kind">예제 — 주석 안의 코드는 무시된다</span><button class="copy" type="button">복사</button></div><pre class="css">/*
+h5{
+  color:blue;
+}
+*/</pre></div><div class="note warn"><b class="h">주의</b>주석은 브라우저의 소스 보기로 누구나 볼 수 있습니다. 중요한 정보는 적지 않습니다.</div><div class="remember"><span class="label">⭐ 꼭 기억할 것</span><ol><li>CSS 문법 형식은 <code>선택자{속성:값;}</code></li><li>줄 바꿈과 들여쓰기는 필수는 아니지만 가독성을 위해 지킨다.</li><li>CSS 주석은 <code>/* */</code>, HTML 주석은 <code>&lt;!-- --&gt;</code>. style 태그 안에서는 CSS 주석을 쓴다.</li><li>주석 안의 코드는 브라우저가 무시한다.</li><li>주석은 누구나 볼 수 있으므로 중요한 정보는 적지 않는다.</li></ol></div></section><section class="sec" id="s42" data-toc="4.2 CSS 적용하기"><div class="sec-head"><span class="num">4.2</span><h2>CSS 적용하기</h2><a class="src" href="../ch04-css-basics/04-02-css-apply.html">원본 노트 열기 ↗</a></div><p class="lead">작성한 CSS를 HTML 문서에 적용하는 방법은 3가지입니다.</p><div class="grid g3"><div class="card"><span class="big">&lt;style&gt;</span><h4>내부 스타일 시트</h4><p>HTML 파일 안 style 태그에 작성. 보통 head 안에 둔다.</p></div><div class="card"><span class="big">&lt;link&gt;</span><h4>외부 스타일 시트</h4><p>별도 .css 파일에 작성하고 link 태그로 연결. <b>실무 표준</b></p></div><div class="card"><span class="big">style=""</span><h4>인라인 스타일</h4><p>태그의 style 속성에 직접 작성. 선택자가 필요 없다.</p></div></div><h3 class="sub" id="s421" data-toc="4.2.1 내부 스타일 시트"><span class="tag">4.2.1</span>내부 스타일 시트</h3><div class="syntax"><div class="syntax-bar"><span class="kind">형식</span><button class="copy" type="button">복사</button></div><pre class="html">&lt;style&gt;
+  /* CSS 코드 */
+&lt;/style&gt;</pre></div><div class="syntax"><div class="syntax-bar"><span class="kind">예제</span><button class="copy" type="button">복사</button></div><pre class="html">&lt;head&gt;
+  &lt;style&gt;
+    h1{
+      color:blue;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;</pre></div><div class="grid g2"><div class="note ok"><b class="h">장점</b>head에 쓰면 body 내용이 보이기 전에 CSS를 불러와 디자인이 빠르게 적용됩니다.</div><div class="note warn"><b class="h">단점</b>HTML 문서를 해석할 때마다 CSS 코드를 매번 다시 읽어 성능상 좋지 않습니다.</div></div><h3 class="sub" id="s422" data-toc="4.2.2 외부 스타일 시트"><span class="tag">4.2.2</span>외부 스타일 시트</h3><div class="syntax"><div class="syntax-bar"><span class="kind">형식</span><button class="copy" type="button">복사</button></div><pre class="html">&lt;link rel="stylesheet" href="css 파일 경로"&gt;</pre></div><div class="syntax"><div class="syntax-bar"><span class="kind">내 프로젝트 예 — 폴더 구조와 경로</span><button class="copy" type="button">복사</button></div><pre class="html">ch04-css-basics/
+├── 04-02-css-apply.html      ← link 태그를 쓰는 파일
+└── css/
+    └── 04-02-external.css    ← href="css/04-02-external.css"</pre></div><div class="table-wrap"><table class="ref"><caption>link 태그의 속성</caption><thead><tr><th scope="col">속성</th><th scope="col">뜻</th><th scope="col">값</th></tr></thead><tbody><tr><td><code>rel</code></td><td>연결한 파일의 종류(관계, relationship)</td><td><code>stylesheet</code></td></tr><tr><td><code>href</code></td><td>연결할 파일의 위치</td><td>.css 파일 경로</td></tr></tbody></table></div><div class="note warn"><b class="h">실제로 겪은 실수</b><code>rel</code>을 <code>ref</code>로 잘못 쓰면 <b>오류 메시지 없이 CSS만 적용되지 않습니다.</b> CSS가 안 먹으면 link 태그부터 확인합니다.</div><div class="note "><b class="h">경로 기준</b>href 경로는 항상 <b>link 태그를 쓰는 HTML 파일의 위치</b>를 기준으로 적습니다.</div><h3 class="sub" id="s423" data-toc="4.2.3 인라인 스타일"><span class="tag">4.2.3</span>인라인 스타일</h3><div class="syntax"><div class="syntax-bar"><span class="kind">형식</span><button class="copy" type="button">복사</button></div><pre class="html">&lt;태그 style="CSS 코드"&gt;&lt;/태그&gt;</pre></div><div class="syntax"><div class="syntax-bar"><span class="kind">예제</span><button class="copy" type="button">복사</button></div><pre class="html">&lt;h1 style="color:red; font-size:24px;"&gt;인라인 스타일&lt;/h1&gt;</pre></div><h3 class="sub" id="s42c" data-toc="세 방법 비교"><span class="tag">비교</span>세 가지 방법 한눈에 비교</h3><div class="table-wrap"><table class="ref"><caption>CSS 적용 방법 비교</caption><thead><tr><th scope="col">방법</th><th scope="col">작성 위치</th><th scope="col">선택자</th><th scope="col">유지 보수·성능</th><th scope="col">실무 사용</th></tr></thead><tbody><tr><td>내부 스타일 시트</td><td>HTML 안 <code>&lt;style&gt;</code></td><td>필요</td><td>파일마다 따로 관리, 매번 다시 읽음</td><td>가끔</td></tr><tr><td><b>외부 스타일 시트</b></td><td>별도 .css + <code>&lt;link&gt;</code></td><td>필요</td><td><b>가장 좋음</b></td><td><b>대부분</b></td></tr><tr><td>인라인 스타일</td><td>태그의 <code>style</code> 속성</td><td>불필요</td><td>태그마다 흩어져 관리 어려움</td><td>거의 안 씀</td></tr></tbody></table></div><div class="remember"><span class="label">⭐ 꼭 기억할 것</span><ol><li>CSS 적용 방법은 3가지: 내부(<code>style</code> 태그), 외부(<code>link</code> 태그), 인라인(<code>style</code> 속성)</li><li>실무에서는 유지 보수와 성능이 좋은 <b>외부 스타일 시트</b>를 주로 쓴다.</li><li>인라인 스타일은 특별한 경우가 아니면 쓰지 않는다.</li><li>href 경로는 link 태그를 쓰는 HTML 파일 위치 기준이다.</li><li>rel 속성에 오타가 있으면 오류 없이 CSS만 적용되지 않는다.</li></ol></div></section><section class="sec" id="s43" data-toc="4.3 1분 퀴즈 · 마무리 · 셀프 체크"><div class="sec-head"><span class="num">4.3</span><h2>1분 퀴즈 · 마무리 · 셀프 체크</h2><a class="src" href="../ch04-css-basics/04-03-review.html">원본 노트 열기 ↗</a></div><h3 class="sub" id="s431" data-toc="1분 퀴즈"><span class="tag">퀴즈</span>4장 1분 퀴즈</h3><div class="card"><p><b>다음 중 설명이 올바르지 않은 것을 고르세요.</b></p><p>① CSS는 선택자와 선언부로 구성되어 있다.<br>② 인라인 스타일 방법은 별도의 CSS 파일이 필요하다.<br>③ 성능 면에서 가장 좋은 CSS 적용 방법은 외부 스타일 시트 방법이다.<br>④ 내부 스타일 시트 방법에서는 style 태그에 CSS 코드를 작성한다.<br>⑤ CSS에서 주석 내용은 /*와 */ 사이에 작성한다.</p></div><details class="quiz"><summary>정답 보기</summary><div class="ans"><b>②</b> — 별도의 CSS 파일이 필요한 것은 외부 스타일 시트 방법입니다. 인라인 스타일은 태그의 style 속성에 직접 작성합니다.</div></details><h3 class="sub" id="s432" data-toc="셀프 체크"><span class="tag">셀프 체크</span>같은 CSS를 세 가지 방법으로 적용하기</h3><div class="syntax"><div class="syntax-bar"><span class="kind">주어진 CSS</span><button class="copy" type="button">복사</button></div><pre class="css">p{
+  color:red;
+}</pre></div><div class="grid g3"><div class="card"><h4>internal.html</h4><div class="syntax"><div class="syntax-bar"><span class="kind">내부</span><button class="copy" type="button">복사</button></div><pre class="html">&lt;style&gt;
+  p{ color:red; }
+&lt;/style&gt;</pre></div></div><div class="card"><h4>external.html</h4><div class="syntax"><div class="syntax-bar"><span class="kind">외부</span><button class="copy" type="button">복사</button></div><pre class="html">&lt;link rel="stylesheet"
+      href="css/04-03-selfcheck.css"&gt;</pre></div></div><div class="card"><h4>inline.html</h4><div class="syntax"><div class="syntax-bar"><span class="kind">인라인</span><button class="copy" type="button">복사</button></div><pre class="html">&lt;p style="color:red;"&gt;...&lt;/p&gt;</pre></div></div></div><div class="note ok"><b class="h">직접 관찰한 점 · 적용 우선순위</b>내부 스타일 시트에 <code>p{ color:red; }</code>가 있어도, 인라인 스타일을 쓴 p는 인라인 색으로 보였습니다. → 같은 태그에 여러 방법이 겹치면 <b>인라인 스타일이 우선</b>합니다. 자세한 규칙은 <a href="ch06-summary.html#s612">6.1.2 적용 우선순위와 개별성</a>에서 배웁니다.</div><h3 class="sub" id="s433" data-toc="확인 질문"><span class="tag">확인</span>확인 질문</h3><details class="quiz"><summary>Q1. <code>h2{ color blue }</code>는 왜 적용되지 않을까요?</summary><div class="ans">속성과 값 사이에 <b>콜론(:)</b>이 없습니다. → <code>h2{ color:blue; }</code></div></details><details class="quiz"><summary>Q2. HTML 파일은 <code>pages/about.html</code>, CSS 파일은 <code>pages/css/about.css</code>에 있습니다. href는?</summary><div class="ans"><b><code>css/about.css</code></b> — link 태그를 쓰는 HTML 파일 위치가 기준입니다.</div></details><details class="quiz"><summary>Q3. 외부 스타일 시트를 연결했는데 오류도 없이 스타일만 안 먹습니다. 가장 먼저 볼 곳은?</summary><div class="ans">link 태그의 <b>rel="stylesheet"</b> 오타와 <b>href 경로</b>입니다.</div></details><details class="quiz"><summary>Q4. style 태그 안에서 설명을 남기려면 어떤 주석을 써야 하나요?</summary><div class="ans"><b><code>/* */</code></b> — style 태그 안은 CSS 영역입니다.</div></details></section>
+    <nav class="pager" aria-label="장 이동"><span></span><a class="next" href="ch05-summary.html"><small>다음 장 →</small>5장 CSS 선택자</a></nav>
+    <p class="foot">교재: 코딩 자율학습 HTML + CSS + 자바스크립트 · 내 학습 노트를 바탕으로 정리한 복습용 페이지</p>
+  </main>
+</div>
+<button class="to-top" type="button" aria-label="맨 위로">↑</button>
+<script>
+// CSS 학습 요약 페이지 공통 스크립트
+(function () {
+  var root = document.documentElement;
+
+  // 1) 다크 모드: 저장된 값 → 없으면 운영체제 설정
+  var saved = null;
+  try { saved = localStorage.getItem('summary-theme'); } catch (e) {}
+  if (!saved && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) saved = 'dark';
+  if (saved) root.setAttribute('data-theme', saved);
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var themeBtn = document.getElementById('themeBtn');
+    function syncThemeLabel() {
+      if (themeBtn) themeBtn.textContent = root.getAttribute('data-theme') === 'dark' ? '☀️ 밝게' : '🌙 어둡게';
+    }
+    syncThemeLabel();
+    if (themeBtn) themeBtn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('summary-theme', next); } catch (e) {}
+      syncThemeLabel();
+    });
+
+    // 2) 목차 자동 생성 (section.sec 와 h3.sub[id])
+    var toc = document.getElementById('toc');
+    var targets = [];
+    document.querySelectorAll('section.sec').forEach(function (sec) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = '#' + sec.id;
+      a.textContent = sec.getAttribute('data-toc');
+      li.appendChild(a);
+      toc.appendChild(li);
+      targets.push({ el: sec, a: a });
+      sec.querySelectorAll('h3.sub[id]').forEach(function (h) {
+        var li2 = document.createElement('li');
+        li2.className = 'sub';
+        var a2 = document.createElement('a');
+        a2.href = '#' + h.id;
+        a2.textContent = h.getAttribute('data-toc') || h.textContent;
+        li2.appendChild(a2);
+        toc.appendChild(li2);
+        targets.push({ el: h, a: a2 });
+      });
+    });
+
+    // 3) 지금 읽는 위치를 목차에 표시
+    function onScroll() {
+      var current = null;
+      targets.forEach(function (t) {
+        if (t.el.getBoundingClientRect().top < 140) current = t;
+      });
+      targets.forEach(function (t) { t.a.classList.toggle('active', t === current); });
+      document.querySelector('.to-top').classList.toggle('show', window.scrollY > 600);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    document.querySelector('.to-top').addEventListener('click', function () { window.scrollTo(0, 0); });
+
+    // 4) CSS 코드 색칠 (pre.css)
+    function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+    function ph(s) { return esc(s).replace(/&lt;[^&]*?&gt;/g, function (m) { return '<span class="t-ph">' + m + '</span>'; }); }
+    function decl(raw) {
+      var out = '', last = 0, m;
+      var re = /([A-Za-z-]+)(\s*:\s*)([^;\n]*)(;?)/g;
+      while ((m = re.exec(raw))) {
+        out += ph(raw.slice(last, m.index));
+        out += '<span class="t-prop">' + m[1] + '</span><span class="t-punc">' + esc(m[2]) + '</span>' +
+          '<span class="t-val">' + ph(m[3]) + '</span><span class="t-punc">' + m[4] + '</span>';
+        last = re.lastIndex;
+      }
+      return out + ph(raw.slice(last));
+    }
+    function highlightCSS(src) {
+      var out = '', depth = 0;
+      src.split(/(\/\*[\s\S]*?\*\/)/).forEach(function (seg) {
+        if (seg.indexOf('/*') === 0) { out += '<span class="t-com">' + esc(seg) + '</span>'; return; }
+        var parts = seg.split(/([{}])/);
+        parts.forEach(function (p, i) {
+          if (p === '{') { depth++; out += '<span class="t-punc">{</span>'; }
+          else if (p === '}') { depth = Math.max(0, depth - 1); out += '<span class="t-punc">}</span>'; }
+          else if (depth > 0) out += decl(p);
+          else if (parts[i + 1] === '{') {
+            var cut = p.trimEnd().lastIndexOf('\n') + 1;
+            var head = p.slice(0, cut), sel = p.slice(cut);
+            var lead = sel.match(/^\s*/)[0];
+            out += decl(head) + esc(lead) + '<span class="t-sel">' + ph(sel.slice(lead.length)) + '</span>';
+          }
+          else out += decl(p);
+        });
+      });
+      return out;
+    }
+    window.__hl = highlightCSS;
+    document.querySelectorAll('pre.css').forEach(function (pre) {
+      pre.innerHTML = highlightCSS(pre.textContent);
+    });
+
+    // 5) 복사 버튼
+    document.querySelectorAll('.syntax').forEach(function (box) {
+      var btn = box.querySelector('.copy');
+      var pre = box.querySelector('pre');
+      if (!btn || !pre) return;
+      btn.addEventListener('click', function () {
+        var done = function () { btn.textContent = '복사됨 ✓'; setTimeout(function () { btn.textContent = '복사'; }, 1400); };
+        if (navigator.clipboard) navigator.clipboard.writeText(pre.textContent).then(done, function () {});
+      });
+    });
+
+    // 6) 페이지별 추가 기능
+    if (window.pageInit) window.pageInit();
+  });
+})();
+
+</script>
+<script>
+
+</script>
+</body>
+</html>

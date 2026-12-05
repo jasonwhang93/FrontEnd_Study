@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6장 CSS 필수 속성 다루기 요약 | FrontEnd_Study</title>
+<!--
+  6장 CSS 필수 속성 다루기 학습 요약 페이지
+  - 원본 학습 노트(각 절 파일)의 형식·표·핵심 정리를 한 페이지에 모은 복습용 페이지
+  - 아직 배우지 않은 CSS(Flexbox, Grid, 변수, 반응형)와 자바스크립트도 사용했다
+  - 설치 없이 이 파일 하나만 브라우저로 열면 된다
+-->
+<style>
+/* ==========================================================
+   CSS 학습 요약 페이지 공통 스타일
+   - 4장·5장·6장 요약 페이지가 같은 디자인을 쓰도록 build.py가 각 HTML 안에 넣는다.
+   ========================================================== */
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --surface-2: #faf8f4;
+  --ink: #1f2328;
+  --ink-2: #4a5059;
+  --ink-3: #7b828c;
+  --line: #e6e1d8;
+  --line-2: #efeae2;
+  --accent: #3b5bdb;
+  --accent-soft: #e8edff;
+  --accent-ink: #2c45ad;
+  --code-bg: #1e2230;
+  --code-ink: #e6e9f2;
+  --tok-sel: #ffb86b;
+  --tok-prop: #7ec8ff;
+  --tok-val: #b5e48c;
+  --tok-com: #7f8aa3;
+  --tok-punc: #c9cfdd;
+  --warn: #b45309;
+  --warn-soft: #fff4e5;
+  --ok: #15803d;
+  --ok-soft: #e9f7ee;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(31, 35, 40, .04), 0 8px 24px rgba(31, 35, 40, .06);
+  --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --mono: "JetBrains Mono", "D2Coding", Consolas, monospace;
+}
+
+/* 장마다 강조색만 바꾼다 */
+body.ch4 { --accent: #3b5bdb; --accent-soft: #e8edff; --accent-ink: #2c45ad; }
+body.ch5 { --accent: #0f8b7d; --accent-soft: #e0f4f1; --accent-ink: #0b6b60; }
+body.ch6 { --accent: #e0563b; --accent-soft: #fde9e4; --accent-ink: #b33d25; }
+
+:root[data-theme="dark"] {
+  --bg: #14161b;
+  --surface: #1b1e25;
+  --surface-2: #20242c;
+  --ink: #e8eaee;
+  --ink-2: #b6bcc6;
+  --ink-3: #8a919c;
+  --line: #2c313b;
+  --line-2: #262a33;
+  --code-bg: #0f1117;
+  --warn-soft: #2b2113;
+  --ok-soft: #13261a;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+}
+:root[data-theme="dark"] body.ch4 { --accent: #7c93ff; --accent-soft: #232a45; --accent-ink: #a9b8ff; }
+:root[data-theme="dark"] body.ch5 { --accent: #3cc2b1; --accent-soft: #173330; --accent-ink: #7fe0d3; }
+:root[data-theme="dark"] body.ch6 { --accent: #ff7a5e; --accent-soft: #3a211b; --accent-ink: #ffab98; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+}
+a { color: var(--accent-ink); }
+code, .mono { font-family: var(--mono); font-size: .9em; }
+:not(pre) > code {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  padding: .1em .4em;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+/* ---------- 전체 레이아웃 ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 40px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+.sidebar {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  padding-right: 4px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 700;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 14px;
+}
+.chapter-switch {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 20px;
+}
+.chapter-switch a {
+  text-align: center;
+  padding: 7px 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--surface);
+}
+.chapter-switch a[aria-current="page"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.toc-title {
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: var(--ink-3);
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+.toc { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 1px 0; }
+.toc a {
+  display: block;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: var(--ink-2);
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 1.4;
+  border-left: 2px solid transparent;
+}
+.toc a:hover { background: var(--surface); color: var(--ink); }
+.toc a.active {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 600;
+  border-left-color: var(--accent);
+}
+.toc .sub a { padding-left: 24px; font-size: 13px; }
+.sidebar-tools { display: flex; gap: 8px; margin-top: 20px; }
+.btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  border-radius: 10px;
+  padding: 7px 12px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+.btn.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* ---------- 머리말 ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 36px 36px 30px;
+  box-shadow: var(--shadow);
+  margin-bottom: 28px;
+}
+.hero::after {
+  content: attr(data-num);
+  position: absolute;
+  right: 24px;
+  top: -18px;
+  font-family: var(--mono);
+  font-size: 150px;
+  font-weight: 800;
+  color: var(--accent-soft);
+  line-height: 1;
+  pointer-events: none;
+}
+.crumbs { font-size: 13px; color: var(--ink-3); margin-bottom: 10px; position: relative; z-index: 1; }
+.hero h1 {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 10px;
+  font-size: clamp(26px, 3.4vw, 36px);
+  line-height: 1.3;
+  letter-spacing: -.02em;
+}
+.hero p { position: relative; z-index: 1; margin: 0; color: var(--ink-2); max-width: 62ch; }
+.chips { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+}
+.chip strong { color: var(--ink); }
+
+/* ---------- 한눈에 보기 카드 ---------- */
+.overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 36px;
+}
+.ov-card {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 16px 14px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.ov-card:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: var(--shadow); }
+.ov-card .n { font-family: var(--mono); font-size: 12px; color: var(--accent-ink); font-weight: 700; }
+.ov-card .t { display: block; font-weight: 700; margin: 2px 0 6px; }
+.ov-card .d { font-size: 13px; color: var(--ink-3); line-height: 1.5; }
+
+/* ---------- 절(section) ---------- */
+.sec { margin-bottom: 56px; }
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+.sec-head .num {
+  font-family: var(--mono);
+  font-weight: 800;
+  color: var(--accent);
+  font-size: 22px;
+}
+.sec-head h2 { margin: 0; font-size: 24px; letter-spacing: -.02em; }
+.sec-head .src {
+  margin-left: auto;
+  font-size: 13px;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--ink-3);
+}
+.sec-head .src:hover { color: var(--accent-ink); }
+.lead { color: var(--ink-2); margin: 0 0 18px; }
+h3.sub {
+  font-size: 18px;
+  margin: 30px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+h3.sub .tag {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+/* ---------- 카드·그리드 ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin: 14px 0;
+}
+.grid { display: grid; gap: 14px; margin: 14px 0; }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grid > .card { margin: 0; }
+.card h4 { margin: 0 0 6px; font-size: 16px; }
+.card p { margin: 0; color: var(--ink-2); font-size: 15px; }
+.card .big {
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent-ink);
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* ---------- 꼭 기억할 것 ---------- */
+.remember {
+  background: var(--accent-soft);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  padding: 18px 22px 18px 22px;
+  margin: 18px 0;
+}
+.remember .label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent-ink);
+  letter-spacing: .04em;
+  margin-bottom: 8px;
+}
+.remember ol { margin: 0; padding-left: 0; list-style: none; counter-reset: r; }
+.remember li {
+  counter-increment: r;
+  position: relative;
+  padding-left: 34px;
+  margin: 8px 0;
+}
+.remember li::before {
+  content: counter(r);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- 알림 상자 ---------- */
+.note {
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 14px 0;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  font-size: 15px;
+}
+.note b.h { display: block; margin-bottom: 4px; }
+.note.warn { background: var(--warn-soft); border-color: transparent; }
+.note.warn b.h { color: var(--warn); }
+.note.ok { background: var(--ok-soft); border-color: transparent; }
+.note.ok b.h { color: var(--ok); }
+
+/* ---------- 형식(문법) 블록 ---------- */
+.syntax {
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 14px 0;
+  border: 1px solid var(--line);
+  background: var(--code-bg);
+}
+.syntax-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, .04);
+  border-bottom: 1px solid rgba(255, 255, 255, .06);
+  font-size: 12px;
+  color: #aab2c5;
+  font-weight: 600;
+}
+.syntax-bar .kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.syntax-bar .kind::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.copy {
+  border: 0;
+  background: transparent;
+  color: #aab2c5;
+  font: inherit;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.copy:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+pre {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  color: var(--code-ink);
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.65;
+  tab-size: 2;
+}
+.t-sel { color: var(--tok-sel); }
+.t-prop { color: var(--tok-prop); }
+.t-val { color: var(--tok-val); }
+.t-com { color: var(--tok-com); font-style: italic; }
+.t-punc { color: var(--tok-punc); }
+.t-ph { color: #f5a3c7; }
+
+/* ---------- 속성값 표 ---------- */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  margin: 14px 0;
+}
+table.ref { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.ref caption {
+  caption-side: top;
+  text-align: left;
+  padding: 12px 16px 10px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+}
+table.ref caption .tno {
+  font-family: var(--mono);
+  color: var(--accent-ink);
+  margin-right: 6px;
+}
+table.ref th, table.ref td {
+  padding: 10px 16px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line-2);
+}
+table.ref thead th {
+  font-size: 12px;
+  letter-spacing: .04em;
+  color: var(--ink-3);
+  font-weight: 700;
+  background: var(--surface);
+}
+table.ref tbody tr:last-child td { border-bottom: 0; }
+table.ref tbody tr:hover td { background: var(--surface-2); }
+table.ref td:first-child { white-space: nowrap; }
+table.ref td.score { font-family: var(--mono); font-weight: 700; color: var(--accent-ink); }
+
+/* ---------- 실행 결과 미리보기 ---------- */
+.demo {
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  margin: 14px 0;
+}
+.demo-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-3);
+  padding: 8px 14px;
+  border-bottom: 1px dashed var(--line);
+  letter-spacing: .04em;
+}
+.demo-body { padding: 18px; }
+
+/* ---------- 비교 표(vs) ---------- */
+.vs {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: stretch;
+  margin: 14px 0;
+}
+.vs .mid {
+  align-self: center;
+  font-family: var(--mono);
+  font-weight: 800;
+  color: var(--ink-3);
+}
+.vs .card { margin: 0; }
+
+/* ---------- 확인 문제 ---------- */
+details.quiz {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 18px;
+  margin: 10px 0;
+}
+details.quiz summary { cursor: pointer; font-weight: 600; }
+details.quiz summary::marker { color: var(--accent); }
+details.quiz[open] summary { margin-bottom: 8px; }
+details.quiz .ans {
+  border-top: 1px dashed var(--line);
+  padding-top: 8px;
+  color: var(--ink-2);
+}
+details.quiz .ans b { color: var(--accent-ink); }
+
+/* ---------- 아래쪽 이동 ---------- */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 64px;
+}
+.pager a {
+  display: block;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color .15s ease;
+}
+.pager a:hover { border-color: var(--accent); }
+.pager small { display: block; color: var(--ink-3); font-size: 12px; }
+.pager .next { text-align: right; }
+.foot { margin-top: 40px; color: var(--ink-3); font-size: 13px; text-align: center; }
+
+.to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  font-size: 18px;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 960px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 16px 16px 64px; }
+  .sidebar { position: static; max-height: none; }
+  .toc-wrap { display: none; }
+  .g3, .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .hero { padding: 26px 20px 22px; }
+  .hero::after { font-size: 100px; }
+  .g2, .g3, .g4 { grid-template-columns: minmax(0, 1fr); }
+  .vs { grid-template-columns: 1fr; }
+  .vs .mid { justify-self: center; }
+  .sec-head { flex-wrap: wrap; }
+  .sec-head .src { margin-left: 0; }
+  .pager { grid-template-columns: 1fr; }
+  :not(pre) > code { white-space: normal; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+@media print {
+  .sidebar, .to-top, .pager, .copy { display: none !important; }
+  .layout { display: block; padding: 0; }
+  .sec { break-inside: avoid-page; }
+}
+
+/* ---------- 페이지 전용: 실습 영역 ---------- */
+.anatomy { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px; font-family: var(--mono); font-size: clamp(18px, 2.6vw, 26px); font-weight: 700; padding: 8px 0 4px; }
+.anatomy .part { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.anatomy .part span { padding: 6px 10px; border-radius: 10px; }
+.anatomy .part small { font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--ink-3); }
+.anatomy .a1 span { background: #fff1dd; color: #a85b00; }
+.anatomy .a2 span { background: #e3f2ff; color: #0b5cab; }
+.anatomy .a3 span { background: #e9f7df; color: #3b7a12; }
+.anatomy .a0 span { color: var(--ink-3); padding: 6px 2px; }
+:root[data-theme="dark"] .anatomy .a1 span { background: #3a2a12; color: #ffc27a; }
+:root[data-theme="dark"] .anatomy .a2 span { background: #14293d; color: #8ccaff; }
+:root[data-theme="dark"] .anatomy .a3 span { background: #1c2f14; color: #b5e48c; }
+
+.play { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); margin: 14px 0; }
+.play-stage { padding: 22px; min-height: 220px; display: flex; flex-direction: column; gap: 14px; justify-content: center; background-image: linear-gradient(var(--line-2) 1px, transparent 1px), linear-gradient(90deg, var(--line-2) 1px, transparent 1px); background-size: 20px 20px; overflow: auto; }
+.play-ctrl { padding: 16px 18px; border-left: 1px solid var(--line); background: var(--surface-2); display: flex; flex-direction: column; gap: 10px; }
+.play-ctrl .ttl { font-size: 12px; font-weight: 800; letter-spacing: .06em; color: var(--ink-3); }
+.ctrl { display: grid; gap: 3px; font-size: 13px; color: var(--ink-2); }
+.ctrl .row { display: flex; justify-content: space-between; }
+.ctrl output { font-family: var(--mono); color: var(--accent-ink); font-weight: 700; }
+.ctrl select, .ctrl input[type=text] { font: inherit; font-size: 13px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); width: 100%; }
+.ctrl input[type=range] { width: 100%; accent-color: var(--accent); }
+.play-out { grid-column: 1 / -1; border-top: 1px solid var(--line); background: var(--code-bg); }
+@media (max-width: 760px) { .play { grid-template-columns: 1fr; } .play-ctrl { border-left: 0; border-top: 1px solid var(--line); } }
+
+.presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.presets button { font-family: var(--mono); font-size: 12px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); cursor: pointer; }
+.presets button:hover, .presets button.on { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); }
+
+.lab-dom [data-l] { position: relative; border: 1.5px solid var(--line); border-radius: 10px; padding: 26px 10px 10px; margin: 8px 0 0; background: var(--surface); color: var(--ink-2); font-size: 14px; list-style: none; display: block; text-decoration: none; transition: background-color .15s ease, border-color .15s ease; }
+.lab-dom [data-l]::before { content: attr(data-l); position: absolute; left: 8px; top: 5px; font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--ink-3); }
+.lab-dom ul { padding-left: 10px; }
+.lab-dom .hit { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+.lab-dom .hit::before { color: var(--accent-ink); }
+.lab-msg { font-size: 13px; color: var(--ink-2); }
+.lab-msg b { color: var(--accent-ink); font-family: var(--mono); }
+
+.state-demos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.state-demos .cell { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: var(--surface); font-size: 14px; }
+.state-demos .cell > code { display: inline-block; margin-bottom: 10px; }
+.d-hover { display: inline-block; padding: 8px 14px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--line); transition: background-color .2s ease, color .2s ease; }
+.d-hover:hover { background: var(--accent); color: #fff; }
+.d-hover:active { background: var(--ink); }
+.d-focus { font: inherit; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 8px; width: 100%; background: var(--surface); color: var(--ink); outline: none; }
+.d-focus:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.d-check:checked + label { color: var(--accent-ink); font-weight: 700; text-decoration: line-through; }
+.d-btn { font: inherit; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: #fff; margin-right: 6px; }
+.d-btn:disabled { background: var(--line); border-color: var(--line); color: var(--ink-3); }
+.d-quote::before { content: '“'; color: var(--accent); font-weight: 800; }
+.d-quote::after { content: '” ✔'; color: var(--accent); font-weight: 800; }
+
+.seq { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.seq > * { margin: 0; font-family: var(--mono); font-size: 13px; padding: 8px 14px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--surface); }
+.seq > .x { border-style: dashed; color: var(--ink-3); }
+.seq > .hit { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.spec { display: flex; gap: 8px; flex-wrap: wrap; align-items: stretch; }
+.spec .cell { flex: 1 1 90px; border: 1px solid var(--line); border-radius: 12px; padding: 10px; text-align: center; background: var(--surface); }
+.spec .cell b { display: block; font-family: var(--mono); font-size: 26px; color: var(--accent-ink); }
+.spec .cell small { color: var(--ink-3); font-size: 12px; }
+.spec .cell.total { background: var(--accent); border-color: var(--accent); }
+.spec .cell.total b, .spec .cell.total small { color: #fff; }
+
+.swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.sw { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.sw i { display: block; height: 54px; }
+.sw code { display: block; padding: 8px 10px; background: none; color: var(--ink-2); white-space: normal; }
+.checker { background-image: linear-gradient(45deg, #ccc 25%, transparent 25%, transparent 75%, #ccc 75%), linear-gradient(45deg, #ccc 25%, transparent 25%, transparent 75%, #ccc 75%); background-size: 14px 14px; background-position: 0 0, 7px 7px; }
+
+.bm-margin { background: #f9cc9d; display: inline-block; align-self: center; position: relative; }
+.bm-border { background: #3d4252; }
+.bm-padding { background: #c3deb7; }
+.bm-content { background: #8cb6ea; height: 70px; display: grid; place-items: center; font-family: var(--mono); font-size: 12px; color: #12305a; font-weight: 700; overflow: hidden; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--ink-2); justify-content: center; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.readout { text-align: center; font-size: 14px; color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; align-self: center; }
+.readout b { font-family: var(--mono); color: var(--accent-ink); font-size: 17px; }
+
+.bs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
+.bs-grid div { padding: 14px 8px; text-align: center; font-family: var(--mono); font-size: 13px; border-width: 4px; border-color: var(--accent); background: var(--surface); border-radius: 2px; }
+
+.disp-row { border: 1px dashed var(--line); border-radius: 10px; padding: 10px; background: var(--surface); margin-top: 8px; }
+.disp-row .bx { background: var(--accent-soft); color: var(--accent-ink); border: 1px solid var(--accent); padding: 6px 10px; width: 130px; height: 44px; margin: 6px; font-size: 13px; font-family: var(--mono); }
+
+.bg-box { width: 320px; max-width: 100%; height: 200px; border: 2px solid var(--ink); align-self: center; background-color: var(--surface); }
+.type-sample { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; align-self: stretch; }
+.next-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.next-list div { border: 1px dashed var(--line); border-radius: 12px; padding: 12px 14px; color: var(--ink-3); font-size: 14px; }
+.next-list b { display: block; color: var(--ink-2); font-family: var(--mono); font-size: 13px; }
+
+</style>
+</head>
+<body class="ch6">
+<div class="layout">
+  <aside class="sidebar">
+    <a class="brand" href="#top"><span class="brand-mark">CSS</span><span>학습 요약</span></a>
+    <nav class="chapter-switch" aria-label="장 선택"><a href="ch04-summary.html">4장</a><a href="ch05-summary.html">5장</a><a href="ch06-summary.html" aria-current="page">6장</a></nav>
+    <div class="toc-wrap">
+      <p class="toc-title">이 페이지 목차</p>
+      <ul class="toc" id="toc"></ul>
+    </div>
+    <div class="sidebar-tools">
+      <button class="btn" id="themeBtn" type="button">🌙 어둡게</button>
+      <button class="btn" type="button" onclick="window.print()">🖨 인쇄</button>
+    </div>
+  </aside>
+  <main id="top">
+    <header class="hero" data-num="6">
+      <div class="crumbs">FrontEnd_Study / part2-css / 요약</div>
+      <h1>6장 CSS 필수 속성 다루기</h1>
+      <p>6.1부터 6.4까지 공부한 내용입니다. 형식과 속성값 표를 모두 모았고, 값을 직접 바꿔 보는 실습 영역 네 개를 넣었습니다.</p>
+      <div class="chips"><span class="chip"><strong>공부한 날</strong> 2026-12-02 ~ 12-04</span><span class="chip"><strong>진도</strong> 6.1 ~ 6.4 완료</span><span class="chip"><strong>다음</strong> 6.5 위치 속성</span></div>
+    </header>
+    <nav class="overview" aria-label="한눈에 보기"><a class="ov-card" href="#s61"><span class="n">6.1</span><span class="t">CSS의 특징</span><span class="d">우선순위 · 상속 · 단위 · 색상</span></a><a class="ov-card" href="#s62"><span class="n">6.2</span><span class="t">텍스트 속성</span><span class="d">font · color · 정렬 · 간격</span></a><a class="ov-card" href="#s63"><span class="n">6.3</span><span class="t">박스 모델</span><span class="d">margin · border · padding · display</span></a><a class="ov-card" href="#s64"><span class="n">6.4</span><span class="t">배경 속성</span><span class="d">color · image · size · position</span></a></nav>
+    <section class="sec" id="s61" data-toc="6.1 CSS의 특징 살펴보기"><div class="sec-head"><span class="num">6.1</span><h2>CSS의 특징 살펴보기</h2><a class="src" href="../ch06-css-properties/06-01-css-features.html">원본 노트 열기 ↗</a></div><p class="lead">속성을 배우기 전에 알아야 할 CSS의 다섯 가지 특징입니다.</p><h3 class="sub" id="s611" data-toc="6.1.1 기본 스타일 시트"><span class="tag">6.1.1</span>기본 스타일 시트</h3><div class="card"><p>웹 브라우저에는 <b>기본 스타일 시트</b>가 내장되어 있습니다. CSS를 한 줄도 쓰지 않아도 h1이 크고 굵게, a가 파란색 밑줄로 보이는 이유입니다. 사용자가 정의한 스타일은 기본 스타일 시트보다 우선합니다.</p></div><h3 class="sub" id="s612" data-toc="6.1.2 적용 우선순위와 개별성"><span class="tag">6.1.2</span>적용 우선순위와 개별성</h3><div class="card"><p><b>Cascading(단계적 적용)</b>: 같은 요소에 스타일이 여러 개 지정되어도 결국 하나만 적용됩니다. 어떤 것이 적용될지는 <b>개별성(specificity)</b> 점수로 정합니다.</p></div><div class="table-wrap"><table class="ref"><caption><span class="tno">표 6-1</span>개별성 규칙의 점수</caption><thead><tr><th scope="col">선택자</th><th scope="col">예</th><th scope="col">점수</th></tr></thead><tbody><tr><td>전체 선택자</td><td><code>*</code></td><td class="score">0</td></tr><tr><td>태그 선택자</td><td><code>div</code>, <code>p</code>, <code>h1</code></td><td class="score">1</td></tr><tr><td>가상 요소 선택자</td><td><code>::before</code>, <code>::after</code></td><td class="score">1</td></tr><tr><td>클래스 선택자</td><td><code>.box</code>, <code>.title</code></td><td class="score">10</td></tr><tr><td>가상 클래스 선택자</td><td><code>:hover</code>, <code>:visited</code>, <code>:link</code></td><td class="score">10</td></tr><tr><td>아이디 선택자</td><td><code>#title</code>, <code>#main</code></td><td class="score">100</td></tr><tr><td>인라인 스타일</td><td><code>style="color:red"</code></td><td class="score">1000</td></tr><tr><td><code>!important</code></td><td><code>color:red !important;</code></td><td class="score">10000</td></tr></tbody></table></div><div class="card"><h4>개별성 점수 계산기</h4><p>선택자를 입력하면 종류별 개수와 점수를 계산합니다. (속성 선택자는 클래스와 같은 10점)</p><label class="ctrl" style="margin:12px 0"><input type="text" id="specInput" value="#main .sub p" spellcheck="false"></label><div class="presets" id="specPresets" style="margin-bottom:12px"></div><div class="spec"><div class="cell"><b id="spId">0</b><small>아이디 × 100</small></div><div class="cell"><b id="spCl">0</b><small>클래스·속성·가상 클래스 × 10</small></div><div class="cell"><b id="spTg">0</b><small>태그·가상 요소 × 1</small></div><div class="cell total"><b id="spTotal">0</b><small>합계</small></div></div></div><div class="syntax"><div class="syntax-bar"><span class="kind">점수가 같으면 나중에 쓴 규칙</span><button class="copy" type="button">복사</button></div><pre class="css">p{ color:red; }
+p{ color:blue; }   /* 같은 1점 → 나중에 쓴 blue 적용 */</pre></div><div class="note "><b class="h">실무 팁</b>선택자를 부모부터 자세하게 적을수록 우선순위가 높아진다고 생각하면 편합니다.</div><h3 class="sub" id="s613" data-toc="6.1.3 상속"><span class="tag">6.1.3</span>상속</h3><div class="card"><p>부모 요소의 스타일을 자식 요소가 물려받는 것을 <b>상속</b>이라 합니다. color, font 계열처럼 글자와 관련된 속성은 대부분 상속되지만, <b>모든 속성이 상속되는 것은 아닙니다.</b></p></div><div class="demo"><div class="demo-label">실행 결과 — 부모(div)에만 color를 지정</div><div class="demo-body"><div style="color:var(--accent-ink); border:1px dashed var(--line); padding:10px; border-radius:8px">부모 div (color 지정)<p style="margin:6px 0 0">자식 p — color를 쓰지 않았지만 같은 색 <em>(상속됨)</em>, 테두리는 없음 <em>(border는 상속 안 됨)</em></p></div></div></div><h3 class="sub" id="s614" data-toc="6.1.4 단위"><span class="tag">6.1.4</span>단위</h3><div class="vs"><div class="card"><h4>절대 단위 <code>px</code></h4><p>어떤 환경에서도 같은 크기</p></div><div class="mid">vs</div><div class="card"><h4>상대 단위</h4><p>기준에 따라 크기가 달라짐: <code>%</code> <code>em</code> <code>rem</code> <code>vw</code> <code>vh</code></p></div></div><div class="table-wrap"><table class="ref"><caption><span class="tno">표 6-2</span>단위</caption><thead><tr><th scope="col">단위</th><th scope="col">설명</th><th scope="col">기준</th></tr></thead><tbody><tr><td><code>%</code></td><td>해당 속성의 상위 요소 속성값에 상대적인 크기를 가진다.</td><td>부모의 같은 속성값</td></tr><tr><td><code>em</code></td><td>부모 요소의 텍스트 크기에 상대적인 크기를 가진다.</td><td>부모 font-size (중첩되면 누적)</td></tr><tr><td><code>rem</code></td><td>html 태그의 텍스트 크기에 상대적인 크기를 가진다.</td><td>html font-size (보통 16px, 일정)</td></tr><tr><td><code>vw</code></td><td>뷰포트의 너비를 기준으로 상대적인 크기를 가진다.</td><td>뷰포트 너비의 1/100</td></tr><tr><td><code>vh</code></td><td>뷰포트의 높이를 기준으로 상대적인 크기를 가진다.</td><td>뷰포트 높이의 1/100</td></tr></tbody></table></div><h3 class="sub" id="s615" data-toc="6.1.5 색상 표기법"><span class="tag">6.1.5</span>색상 표기법</h3><div class="syntax"><div class="syntax-bar"><span class="kind">형식</span><button class="copy" type="button">복사</button></div><pre class="css">color: red;                    /* 1. 키워드 표기법 */
+color: rgb(255, 0, 0);         /* 2. RGB 표기법: 0~255 */
+color: rgba(255, 0, 0, 0.5);   /* 2. RGBA: 마지막 값은 투명도 0~1 */
+color: #ff0000;                /* 3. HEX 표기법 */
+color: #f00;                   /* 3. HEX 축약 */</pre></div><div class="swatches"><div class="sw"><i style="background:red"></i><code>red</code></div><div class="sw"><i style="background:rgb(255,0,0)"></i><code>rgb(255, 0, 0)</code></div><div class="sw"><i style="background:#ff0000"></i><code>#ff0000 = #f00</code></div><div class="sw checker"><i style="background:rgba(255,0,0,.5)"></i><code style="background:var(--surface)">rgba(255, 0, 0, .5)</code></div><div class="sw checker"><i style="background:rgba(255,0,0,.2)"></i><code style="background:var(--surface)">rgba(255, 0, 0, .2)</code></div></div><div class="remember"><span class="label">⭐ 꼭 기억할 것</span><ol><li>사용자가 정의한 스타일 &gt; 기본 스타일 시트</li><li>개별성 점수: 전체 0 &lt; 태그·가상 요소 1 &lt; 클래스·속성·가상 클래스 10 &lt; 아이디 100 &lt; 인라인 1000 &lt; !important 10000</li><li>선택자에 쓰인 종류별 개수 × 점수를 더한다. 예) <code>#main .sub p</code> → 100 + 10 + 1 = 111점</li><li>점수가 같으면 <b>나중에 작성한 스타일</b>이 적용된다.</li><li><code>em</code>은 부모 font-size 기준(중첩되면 누적), <code>rem</code>은 html font-size 기준(일정)</li><li>rgba의 a는 0~1 투명도, HEX는 실무에서 가장 많이 쓰고 <code>#ff0000</code> → <code>#f00</code>처럼 줄일 수 있다.</li></ol></div></section><section class="sec" id="s62" data-toc="6.2 텍스트 속성으로 텍스트 꾸미기"><div class="sec-head"><span class="num">6.2</span><h2>텍스트 속성으로 텍스트 꾸미기</h2><a class="src" href="../ch06-css-properties/06-02-text-properties.html">원본 노트 열기 ↗</a></div><p class="lead">글꼴, 크기, 굵기, 색, 정렬, 간격 등 글자와 관련된 속성 10가지입니다.</p><h3 class="sub" id="s62f" data-toc="형식 모음"><span class="tag">형식</span>형식 모음</h3><div class="syntax"><div class="syntax-bar"><span class="kind">형식</span><button class="copy" type="button">복사</button></div><pre class="css">font-family: &lt;글꼴1&gt;, &lt;글꼴2&gt;, ..., &lt;글꼴 유형&gt;;
+font-size: &lt;크기&gt;;
+font-weight: &lt;숫자 표기법&gt;|&lt;키워드 표기법&gt;;
+font-style: &lt;속성값&gt;;
+font-variant: &lt;속성값&gt;;
+color: &lt;색상값&gt;;
+text-align: &lt;속성값&gt;;
+text-decoration: &lt;속성값&gt;;
+letter-spacing: normal|&lt;크기&gt;;
+line-height: normal|&lt;숫자&gt;|&lt;비율&gt;|&lt;크기&gt;;</pre></div><h3 class="sub" id="s62p" data-toc="텍스트 속성 실습"><span class="tag">실습</span>직접 바꿔 보기</h3><div class="play"><div class="play-stage"><div class="type-sample" id="typeSample">CSS로 글자를 꾸며 봅니다. The quick brown fox jumps over the lazy dog. 글꼴, 크기, 굵기, 정렬, 자간과 행간이 어떻게 달라지는지 오른쪽에서 바꿔 보세요.</div></div><div class="play-ctrl"><span class="ttl">텍스트 속성 실습</span><label class="ctrl"><span>font-family</span><select id="tFamily"><option>sans-serif</option><option>serif</option><option>monospace</option><option>cursive</option><option>fantasy</option></select></label><label class="ctrl"><span class="row"><span>font-size</span><output id="tSize-o">16px</output></span><input type="range" id="tSize" min="12" max="36" value="16" step="1" data-unit="px"></label><label class="ctrl"><span>font-weight</span><select id="tWeight"><option>normal</option><option>bold</option><option>100</option><option>300</option><option>500</option><option>900</option></select></label><label class="ctrl"><span>font-style</span><select id="tStyle"><option>normal</option><option>italic</option><option>oblique</option></select></label><label class="ctrl"><span>font-variant</span><select id="tVariant"><option>normal</option><option>small-caps</option></select></label><label class="ctrl"><span>text-align</span><select id="tAlign"><option>left</option><option>center</option><option>right</option><option>justify</option></select></label><label class="ctrl"><span>text-decoration</span><select id="tDeco"><option>none</option><option>underline</option><option>overline</option><option>line-through</option></select></label><label class="ctrl"><span class="row"><span>letter-spacing</span><output id="tSpace-o">0px</output></span><input type="range" id="tSpace" min="-2" max="10" value="0" step="1" data-unit="px"></label><label class="ctrl"><span class="row"><span>line-height</span><output id="tLine-o">1.7</output></span><input type="range" id="tLine" min="0.8" max="3" value="1.7" step="0.1" data-unit=""></label></div><div class="play-out"><pre class="css" id="typeOut"></pre></div></div><h3 class="sub" id="s621" data-toc="6.2.1 font-family"><span class="tag">6.2.1</span>font-family</h3><div class="table-wrap"><table class="ref"><caption><span class="tno">표 6-3</span>글꼴 유형</caption><thead><tr><th scope="col">글꼴 유형</th><th scope="col">설명</th><th scope="col">미리보기</th></tr></thead><tbody><tr><td><code>serif</code></td><td>삐침이 있는 명조 계열의 글꼴</td><td><span style="font-family:serif;font-size:18px">가나다 Abc</span></td></tr><tr><td><code>sans-serif</code></td><td>삐침이 없고 굵기가 일정한 고딕 계열의 글꼴</td><td><span style="font-family:sans-serif;font-size:18px">가나다 Abc</span></td></tr><tr><td><code>monospace</code></td><td>텍스트 폭과 간격이 일정한 글꼴</td><td><span style="font-family:monospace;font-size:18px">가나다 Abc</span></td></tr><tr><td><code>fantasy</code></td><td>화려한 글꼴</td><td><span style="font-family:fantasy;font-size:18px">가나다 Abc</span></td></tr><tr><td><code>cursive</code></td><td>손으로 쓴 것 같은 필기체 계열의 글꼴</td><td><span style="font-family:cursive;font-size:18px">가나다 Abc</span></td></tr></tbody></table></div><div class="syntax"><div class="syntax-bar"><span class="kind">예제</span><button class="copy" type="button">복사</button></div><pre class="css">p{
+  font-family: BatangChe, "Times New Roman", serif;
+}</pre></div><div class="note "><b class="h">규칙</b>쉼표로 여러 글꼴을 나열하면 <b>앞에서부터</b> 사용할 수 있는지 판단합니다. 마지막에는 항상 글꼴 유형을 쓰고, 한글이나 공백이 있는 글꼴명은 큰따옴표로 감쌉니다.</div><h3 class="sub" id="s622" data-toc="6.2.2~3 font-size · font-weight"><span class="tag">6.2.2~3</span>font-size · font-weight</h3><div class="table-wrap"><table class="ref"><caption>font-weight 속성값</caption><thead><tr><th scope="col">표기법</th><th scope="col">속성값</th><th scope="col">설명</th></tr></thead><tbody><tr><td>숫자 표기법</td><td><code>100</code> ~ <code>900</code></td><td>100 단위, 숫자가 클수록 굵다</td></tr><tr><td>키워드 표기법</td><td><code>normal</code></td><td>기본 굵기 (400)</td></tr><tr><td>키워드 표기법</td><td><code>bold</code></td><td>굵게 (700)</td></tr><tr><td>키워드 표기법</td><td><code>lighter</code> / <code>bolder</code></td><td>부모 굵기 기준으로 더 얇게 / 더 굵게</td></tr></tbody></table></div><div class="note "><b class="h">font-size</b>기본 크기는 <b>16px</b>입니다. (hn 태그 제외)</div><h3 class="sub" id="s624" data-toc="6.2.4~5 font-style · font-variant"><span class="tag">6.2.4~5</span>font-style · font-variant</h3><div class="grid g2"><div><div class="table-wrap"><table class="ref"><caption><span class="tno">표 6-4</span>font-style 속성값</caption><thead><tr><th scope="col">속성값</th><th scope="col">설명</th></tr></thead><tbody><tr><td><code>normal</code></td><td>기본 형태로 표시한다.</td></tr><tr><td><code>italic</code></td><td>이탤릭체로 표시한다.</td></tr><tr><td><code>oblique</code></td><td>기울임꼴로 표시한다.</td></tr></tbody></table></div></div><div><div class="table-wrap"><table class="ref"><caption><span class="tno">표 6-5</span>font-variant 속성값</caption><thead><tr><th scope="col">속성값</th><th scope="col">설명</th></tr></thead><tbody><tr><td><code>normal</code></td><td>텍스트를 변환하지 않는다.</td></tr><tr><td><code>small-caps</code></td><td>텍스트를 크기가 작은 대문자로 변환한다.</td></tr></tbody></table></div></div></div><h3 class="sub" id="s627" data-toc="6.2.6~8 color · text-align · text-decoration"><span class="tag">6.2.6~8</span>color · text-align · text-decoration</h3><div class="grid g2"><div><div class="table-wrap"><table class="ref"><caption><span class="tno">표 6-6</span>text-align 속성값</caption><thead><tr><th scope="col">속성값</th><th scope="col">설명</th></tr></thead><tbody><tr><td><code>left</code></td><td>텍스트를 왼쪽 정렬한다.</td></tr><tr><td><code>center</code></td><td>텍스트를 중앙 정렬한다.</td></tr><tr><td><code>right</code></td><td>텍스트를 오른쪽 정렬한다.</td></tr><tr><td><code>justify</code></td><td>텍스트를 양쪽 정렬한다.</td></tr></tbody></table></div></div><div><div class="table-wrap"><table class="ref"><caption><span class="tno">표 6-7</span>text-decoration 속성값</caption><thead><tr><th scope="col">속성값</th><th scope="col">설명</th></tr></thead><tbody><tr><td><code>none</code></td><td>텍스트 장식을 모두 지운다.</td></tr><tr><td><code>line-through</code></td><td><span style="text-decoration:line-through">텍스트 중간을 관통하는 선</span>을 긋는다.</td></tr><tr><td><code>overline</code></td><td><span style="text-decoration:overline">텍스트 위에 선</span>을 긋는다.</td></tr><tr><td><code>underline</code></td><td><span style="text-decoration:underline">텍스트 아래에 선</span>을 긋는다.</td></tr></tbody></table></div></div></div><div class="syntax"><div class="syntax-bar"><span class="kind">자주 쓰는 코드 — 링크 밑줄 지우기</span><button class="copy" type="button">복사</button></div><pre class="css">a{
+  text-decoration: none;
+}</pre></div><h3 class="sub" id="s629" data-toc="6.2.9~10 letter-spacing · line-height"><span class="tag">6.2.9~10</span>letter-spacing · line-height</h3><div class="table-wrap"><table class="ref"><caption><span class="tno">표 6-8</span>line-height 속성값</caption><thead><tr><th scope="col">속성값</th><th scope="col">설명</th><th scope="col">예</th></tr></thead><tbody><tr><td><code>normal</code></td><td>웹 브라우저에서 정한 기본값을 적용한다.</td><td><code>line-height: normal;</code></td></tr><tr><td>숫자</td><td>현재 font-size 값에 입력한 숫자를 곱한 값을 적용한다.</td><td><code>line-height: 1.5;</code></td></tr><tr><td>퍼센트</td><td>현재 font-size 값에 입력한 비율을 곱한 값을 적용한다.</td><td><code>line-height: 200%;</code></td></tr><tr><td>크기</td><td>입력한 크기를 적용한다.</td><td><code>line-height: 24px;</code></td></tr></tbody></table></div><div class="vs"><div class="card"><h4>letter-spacing</h4><p><b>자간</b> — 글자 사이 간격</p></div><div class="mid">·</div><div class="card"><h4>line-height</h4><p><b>행간</b> — 텍스트 한 줄의 높이 (글자 + 위아래 여유 공간)</p></div></div><div class="remember"><span class="label">⭐ 꼭 기억할 것</span><ol><li>font-family는 마지막에 항상 글꼴 유형을 쓴다. 예) <code>font-family: BatangChe, "Times New Roman", serif;</code></li><li>굵기는 실무에서 <code>normal</code>(400)과 <code>bold</code>(700)를 주로 쓴다.</li><li>a 태그 밑줄은 기본 스타일 시트의 underline 때문이고, <code>a{ text-decoration:none; }</code>으로 지운다.</li><li><code>justify</code>는 단어 사이 간격을 임의로 늘려 양 끝을 맞추므로 쓸 때 주의한다.</li><li>line-height는 font-size보다 크게 지정한다. 작으면 줄이 겹친다.</li><li>letter-spacing을 너무 크게 주면 읽기 불편하다.</li></ol></div></section><section class="sec" id="s63" data-toc="6.3 박스 모델을 구성하는 속성 다루기"><div class="sec-head"><span class="num">6.3</span><h2>박스 모델을 구성하는 속성 다루기</h2><a class="src" href="../ch06-css-properties/06-03-box-model.html">원본 노트 열기 ↗</a></div><p class="lead">모든 HTML 요소는 사각형 박스입니다. 바깥부터 margin &gt; border &gt; padding &gt; content.</p><div class="table-wrap"><table class="ref"><caption><span class="tno">표 6-9</span>박스 모델의 구성 요소</caption><thead><tr><th scope="col">구성 요소</th><th scope="col">설명</th><th scope="col">개발자 도구 색</th></tr></thead><tbody><tr><td><code>margin</code></td><td>요소의 외부 여백을 의미한다.</td><td>주황</td></tr><tr><td><code>border</code></td><td>요소의 테두리(경계선)를 의미한다.</td><td>—</td></tr><tr><td><code>padding</code></td><td>요소의 내부 여백을 의미한다.</td><td>초록</td></tr><tr><td><code>content</code></td><td>요소의 내용을 의미한다.</td><td>파랑</td></tr></tbody></table></div><h3 class="sub" id="s63p" data-toc="박스 모델 실습"><span class="tag">실습</span>박스 모델 직접 조절하기</h3><p class="lead">값을 바꾸면서 <b>화면에 보이는 너비</b>가 어떻게 계산되는지 확인하세요. box-sizing을 바꾸면 계산 방식이 달라집니다.</p><div class="play"><div class="play-stage"><div class="bm-margin" id="bmM"><div class="bm-border" id="bmB"><div class="bm-padding" id="bmP"><div class="bm-content" id="bmC">content</div></div></div></div><div class="legend"><span><i style="background:#f9cc9d"></i>margin</span><span><i style="background:#3d4252"></i>border</span><span><i style="background:#c3deb7"></i>padding</span><span><i style="background:#8cb6ea"></i>content</span></div><div class="readout" id="bmRead"></div></div><div class="play-ctrl"><span class="ttl">박스 모델 실습</span><label class="ctrl"><span class="row"><span>width</span><output id="bmW-o">100px</output></span><input type="range" id="bmW" min="60" max="240" value="100" step="1" data-unit="px"></label><label class="ctrl"><span class="row"><span>padding</span><output id="bmPad-o">10px</output></span><input type="range" id="bmPad" min="0" max="40" value="10" step="1" data-unit="px"></label><label class="ctrl"><span class="row"><span>border</span><output id="bmBor-o">1px</output></span><input type="range" id="bmBor" min="0" max="20" value="1" step="1" data-unit="px"></label><label class="ctrl"><span class="row"><span>margin</span><output id="bmMar-o">10px</output></span><input type="range" id="bmMar" min="0" max="40" value="10" step="1" data-unit="px"></label><label class="ctrl"><span>box-sizing</span><select id="bmBox"><option>content-box</option><option>border-box</option></select></label></div><div class="play-out"><pre class="css" id="bmOut"></pre></div></div><h3 class="sub" id="s631" data-toc="6.3.1 margin 영역"><span class="tag">6.3.1</span>margin 영역</h3><div class="syntax"><div class="syntax-bar"><span class="kind">형식</span><button class="copy" type="button">복사</button></div><pre class="css">margin-top: &lt;크기&gt;;
+margin-right: &lt;크기&gt;;
+margin-bottom: &lt;크기&gt;;
+margin-left: &lt;크기&gt;;
+margin: &lt;margin-top&gt; &lt;margin-right&gt; &lt;margin-bottom&gt; &lt;margin-left&gt;;
+margin: &lt;margin-top&gt; &lt;margin-right &amp; margin-left&gt; &lt;margin-bottom&gt;;
+margin: &lt;margin-top &amp; margin-bottom&gt; &lt;margin-right &amp; margin-left&gt;;
+margin: &lt;margin-top &amp; margin-right &amp; margin-bottom &amp; margin-left&gt;;</pre></div><div class="table-wrap"><table class="ref"><caption>margin · padding 값 개수 규칙 (시계 방향: 위 → 오른쪽 → 아래 → 왼쪽)</caption><thead><tr><th scope="col">값 개수</th><th scope="col">예</th><th scope="col">위</th><th scope="col">오른쪽</th><th scope="col">아래</th><th scope="col">왼쪽</th></tr></thead><tbody><tr><td>4개</td><td><code>margin: 10px 20px 30px 40px;</code></td><td>10</td><td>20</td><td>30</td><td>40</td></tr><tr><td>3개</td><td><code>margin: 10px 20px 30px;</code></td><td>10</td><td>20</td><td>30</td><td>20</td></tr><tr><td>2개</td><td><code>margin: 10px 20px;</code></td><td>10</td><td>20</td><td>10</td><td>20</td></tr><tr><td>1개</td><td><code>margin: 10px;</code></td><td>10</td><td>10</td><td>10</td><td>10</td></tr></tbody></table></div><div class="card"><h4>margin 겹침 현상 (margin collapse)</h4><p>형제 요소의 위아래 margin이 만나면 더해지지 않고 <b>더 큰 값 하나만</b> 적용됩니다.</p></div><div class="syntax"><div class="syntax-bar"><span class="kind">예제 — 간격은 50px이 아니라 30px</span><button class="copy" type="button">복사</button></div><pre class="css">.first{
+  margin-bottom: 20px;
+}
+.second{
+  margin-top: 30px;
+}</pre></div><h3 class="sub" id="s632" data-toc="6.3.2 border 영역"><span class="tag">6.3.2</span>border 영역</h3><div class="syntax"><div class="syntax-bar"><span class="kind">형식</span><button class="copy" type="button">복사</button></div><pre class="css">border: &lt;border-width&gt; &lt;border-style&gt; &lt;color&gt;;
+border-width: &lt;크기&gt;;
+border-style: &lt;속성값&gt;;</pre></div><div class="table-wrap"><table class="ref"><caption><span class="tno">표 6-10</span>border-style 속성값</caption><thead><tr><th scope="col">속성값</th><th scope="col">설명</th></tr></thead><tbody><tr><td><code>none</code></td><td>테두리를 그리지 않는다.</td></tr><tr><td><code>hidden</code></td><td>테두리를 화면에서 감춘다.</td></tr><tr><td><code>solid</code></td><td>테두리를 실선으로 그린다.</td></tr><tr><td><code>double</code></td><td>테두리를 이중 실선으로 그린다.</td></tr><tr><td><code>dotted</code></td><td>테두리를 점선으로 그린다.</td></tr><tr><td><code>dashed</code></td><td>테두리를 dotted보다 긴 점선으로 그린다.</td></tr><tr><td><code>groove</code></td><td>테두리가 파인 것처럼 그린다.</td></tr><tr><td><code>ridge</code></td><td>테두리가 튀어나온 것처럼 그린다.</td></tr><tr><td><code>inset</code></td><td>테두리를 요소가 파인 것처럼 그린다.</td></tr><tr><td><code>outset</code></td><td>테두리를 요소가 튀어나온 것처럼 그린다.</td></tr></tbody></table></div><div class="demo"><div class="demo-label">실행 결과 — border-style 10가지 (border-width: 4px)</div><div class="demo-body"><div class="bs-grid"><div style="border-style:none">none</div><div style="border-style:hidden">hidden</div><div style="border-style:solid">solid</div><div style="border-style:double">double</div><div style="border-style:dotted">dotted</div><div style="border-style:dashed">dashed</div><div style="border-style:groove">groove</div><div style="border-style:ridge">ridge</div><div style="border-style:inset">inset</div><div style="border-style:outset">outset</div></div></div></div><div class="syntax"><div class="syntax-bar"><span class="kind">예제</span><button class="copy" type="button">복사</button></div><pre class="css">h1{
+  border: 1px solid #f00;
+}
+h2{
+  border-bottom: 2px dotted black;
+}</pre></div><h3 class="sub" id="s633" data-toc="6.3.3 padding 영역"><span class="tag">6.3.3</span>padding 영역</h3><div class="syntax"><div class="syntax-bar"><span class="kind">형식</span><button class="copy" type="button">복사</button></div><pre class="css">padding-top: &lt;크기&gt;;
+padding-right: &lt;크기&gt;;
+padding-bottom: &lt;크기&gt;;
+padding-left: &lt;크기&gt;;
+padding: &lt;padding-top&gt; &lt;padding-right&gt; &lt;padding-bottom&gt; &lt;padding-left&gt;;
+padding: &lt;padding-top&gt; &lt;padding-right &amp; padding-left&gt; &lt;padding-bottom&gt;;
+padding: &lt;padding-top &amp; padding-bottom&gt; &lt;padding-right &amp; padding-left&gt;;
+padding: &lt;padding-top &amp; padding-right &amp; padding-bottom &amp; padding-left&gt;;</pre></div><div class="note "><b class="h">값 개수 규칙</b>margin과 똑같습니다. padding은 테두리 <b>안쪽</b> 여백입니다.</div><h3 class="sub" id="s634" data-toc="6.3.4 content 영역 — width · height · box-sizing"><span class="tag">6.3.4</span>content 영역 — width · height · box-sizing</h3><div class="syntax"><div class="syntax-bar"><span class="kind">형식</span><button class="copy" type="button">복사</button></div><pre class="css">width: &lt;크기&gt;;
+height: &lt;크기&gt;;
+box-sizing: &lt;속성값&gt;;</pre></div><div class="table-wrap"><table class="ref"><caption><span class="tno">표 6-11</span>box-sizing 속성값</caption><thead><tr><th scope="col">속성값</th><th scope="col">설명</th><th scope="col">width:100px; padding:10px; border:1px; 일 때</th></tr></thead><tbody><tr><td><code>content-box</code></td><td>width, height 속성의 적용 범위를 content 영역으로 제한한다. (기본값)</td><td>화면 너비 <b>122px</b></td></tr><tr><td><code>border-box</code></td><td>width, height 속성의 적용 범위를 border 영역으로 제한한다.</td><td>화면 너비 <b>100px</b></td></tr></tbody></table></div><div class="card"><h4>화면에 보이는 크기</h4><p style="font-family:var(--mono)">content + padding + border &nbsp;<span style="color:var(--ink-3)">(margin 제외)</span><br>100 + 10 + 10 + 1 + 1 = <b>122px</b></p></div><div class="syntax"><div class="syntax-bar"><span class="kind">가로 가운데 정렬</span><button class="copy" type="button">복사</button></div><pre class="css">div{
+  width: 100px;
+  margin: 0 auto;   /* margin-left:auto; margin-right:auto; 와 같다 */
+}</pre></div><h3 class="sub" id="s635" data-toc="6.3.5 박스 모델의 성격과 display"><span class="tag">6.3.5</span>박스 모델의 성격과 display</h3><div class="syntax"><div class="syntax-bar"><span class="kind">형식</span><button class="copy" type="button">복사</button></div><pre class="css">display: block|inline|inline-block;</pre></div><div class="table-wrap"><table class="ref"><caption>블록 vs 인라인 vs 인라인 블록</caption><thead><tr><th scope="col">성격</th><th scope="col">대표 태그</th><th scope="col">너비</th><th scope="col">width · height</th><th scope="col">위아래 margin · padding</th></tr></thead><tbody><tr><td>블록 <code>block</code></td><td>hn, p, div</td><td>항상 가로 한 줄 전체</td><td>✅ 적용</td><td>✅ 적용</td></tr><tr><td>인라인 <code>inline</code></td><td>a, span, strong</td><td>콘텐츠 크기만큼</td><td>❌ 적용 안 됨</td><td>❌ 좌우만 적용</td></tr><tr><td>인라인 블록 <code>inline-block</code></td><td>img</td><td>콘텐츠 크기만큼 (한 줄에 나란히)</td><td>✅ 적용</td><td>✅ 적용</td></tr></tbody></table></div><div class="demo"><div class="demo-label">실행 결과 — 같은 상자 3개에 width:130px; height:44px; 를 주고 display만 바꿈</div><div class="demo-body"><div class="disp-row"><code>display: block</code><br><span class="bx" style="display:block">block</span><span class="bx" style="display:block">block</span><span class="bx" style="display:block">block</span></div><div class="disp-row"><code>display: inline</code><br><span class="bx" style="display:inline">inline</span><span class="bx" style="display:inline">inline</span><span class="bx" style="display:inline">inline</span></div><div class="disp-row"><code>display: inline-block</code><br><span class="bx" style="display:inline-block">inline-block</span><span class="bx" style="display:inline-block">inline-block</span><span class="bx" style="display:inline-block">inline-block</span></div></div></div><div class="remember"><span class="label">⭐ 꼭 기억할 것</span><ol><li>margin·padding 값은 <b>시계 방향</b>: 위 → 오른쪽 → 아래 → 왼쪽. 3개면 왼쪽 = 오른쪽.</li><li>위아래 margin은 겹친다: 20px + 30px → 50px이 아니라 <b>30px</b></li><li>화면에 보이는 크기 = content + padding + border (margin 제외)</li><li><code>box-sizing: border-box;</code>를 쓰면 지정한 width 그대로 보인다.</li><li>가로 가운데 정렬: width를 정하고 <code>margin: 0 auto;</code></li><li>인라인 요소에는 width·height와 위아래 margin·padding이 적용되지 않는다. → <code>display: inline-block;</code></li><li>개발자 도구(F12) 요소 선택 도구로 박스 모델을 확인한다: 주황 margin, 초록 padding, 파랑 content</li></ol></div></section><section class="sec" id="s64" data-toc="6.4 배경 속성으로 요소의 배경 설정하기"><div class="sec-head"><span class="num">6.4</span><h2>배경 속성으로 요소의 배경 설정하기</h2><a class="src" href="../ch06-css-properties/06-04-background.html">원본 노트 열기 ↗</a></div><p class="lead">박스의 padding + content 영역에 색이나 이미지를 넣습니다.</p><h3 class="sub" id="s64f" data-toc="형식 모음"><span class="tag">형식</span>형식 모음</h3><div class="syntax"><div class="syntax-bar"><span class="kind">형식</span><button class="copy" type="button">복사</button></div><pre class="css">background-color: &lt;색상값&gt;;
+background-image: url('이미지 경로');
+background-repeat: &lt;속성값&gt;;
+background-size: auto|cover|contain|&lt;너비 높이&gt;;
+background-position: &lt;x 위치&gt; &lt;y 위치&gt;;
+background-attachment: &lt;속성값&gt;;
+background: &lt;color 속성값&gt; &lt;image 속성값&gt; &lt;repeat 속성값&gt; &lt;position 속성값&gt;/&lt;size 속성값&gt; &lt;attachment 속성값&gt;;</pre></div><div class="grid g2"><div class="note warn"><b class="h">주의 ① 크기가 있어야 보인다</b>배경은 padding + content 영역에 그려집니다. 요소에 <b>width·height가 없으면</b> 배경이 보이지 않습니다. (background-color도 같음)</div><div class="note warn"><b class="h">주의 ② 크기가 다르면 어색하다</b>상자가 이미지보다 <b>작으면 잘리고</b>, <b>크면 반복</b>됩니다.</div></div><h3 class="sub" id="s64p" data-toc="배경 속성 실습"><span class="tag">실습</span>직접 바꿔 보기</h3><div class="play"><div class="play-stage"><div class="bg-box" id="bgBox"></div></div><div class="play-ctrl"><span class="ttl">배경 속성 실습 (상자 320×200, 이미지 160×120)</span><label class="ctrl"><span>background-repeat</span><select id="bgRepeat"><option>repeat</option><option>no-repeat</option><option>repeat-x</option><option>repeat-y</option><option>round</option><option>space</option></select></label><label class="ctrl"><span>background-size</span><select id="bgSize"><option>auto</option><option>cover</option><option>contain</option><option>80px 60px</option><option>100% 100%</option></select></label><label class="ctrl"><span>background-position</span><select id="bgPos"><option>left top</option><option>center</option><option>100%</option><option>right bottom</option><option>center top</option><option>20px 40px</option></select></label><label class="ctrl"><span>background-color</span><select id="bgColor"><option>transparent</option><option>tomato</option><option>#ffe08a</option><option>rgba(59, 91, 219, .25)</option></select></label></div><div class="play-out"><pre class="css" id="bgOut"></pre></div></div><h3 class="sub" id="s643" data-toc="6.4.3 background-repeat"><span class="tag">6.4.3</span>background-repeat</h3><div class="table-wrap"><table class="ref"><caption><span class="tno">표 6-12</span>background-repeat 속성값</caption><thead><tr><th scope="col">속성값</th><th scope="col">설명</th></tr></thead><tbody><tr><td><code>no-repeat</code></td><td>이미지를 반복하지 않는다.</td></tr><tr><td><code>repeat-x</code></td><td>이미지를 가로 방향으로 반복한다.</td></tr><tr><td><code>repeat-y</code></td><td>이미지를 세로 방향으로 반복한다.</td></tr><tr><td><code>repeat</code></td><td>이미지를 가로와 세로 방향으로 반복한다.</td></tr><tr><td><code>round</code></td><td>이미지를 반복하되 이미지가 요소에 딱 맞도록 크기를 자동 조절한다.</td></tr><tr><td><code>space</code></td><td>이미지가 잘리지 않도록 반복한다.</td></tr></tbody></table></div><h3 class="sub" id="s644" data-toc="6.4.4 background-size"><span class="tag">6.4.4</span>background-size</h3><div class="table-wrap"><table class="ref"><caption><span class="tno">표 6-13</span>background-size 속성값</caption><thead><tr><th scope="col">속성값</th><th scope="col">설명</th></tr></thead><tbody><tr><td><code>auto</code></td><td>이미지 크기를 유지한다.</td></tr><tr><td><code>cover</code></td><td>이미지의 가로 세로 비율을 유지하면서 크기를 확대하거나 축소해 요소의 배경에 꽉 채운다.</td></tr><tr><td><code>contain</code></td><td>이미지의 가로 세로 비율을 유지하면서 이미지가 배경 요소 안에 들어가도록 크기를 확대하거나 축소한다.</td></tr><tr><td><code>&lt;너비 높이&gt;</code></td><td>이미지 크기를 직접 지정한다.</td></tr></tbody></table></div><div class="vs"><div class="card"><h4><code>cover</code></h4><p>상자를 <b>꽉 채움</b> → 이미지 일부가 잘릴 수 있음</p></div><div class="mid">vs</div><div class="card"><h4><code>contain</code></h4><p>이미지를 <b>전부 보여 줌</b> → 빈 곳이 생기면 반복(또는 여백)</p></div></div><h3 class="sub" id="s645" data-toc="6.4.5 background-position"><span class="tag">6.4.5</span>background-position</h3><div class="table-wrap"><table class="ref"><caption><span class="tno">표 6-14</span>background-position 속성값</caption><thead><tr><th scope="col">위치</th><th scope="col">속성값</th><th scope="col">설명</th></tr></thead><tbody><tr><td>x</td><td><code>left</code>, <code>center</code>, <code>right</code></td><td>x축(가로) 방향의 위치를 지정한다.</td></tr><tr><td>y</td><td><code>top</code>, <code>center</code>, <code>bottom</code></td><td>y축(세로) 방향의 위치를 지정한다.</td></tr><tr><td>공통</td><td><code>px</code>, <code>rem</code>, <code>em</code>, <code>%</code></td><td>위치를 직접 지정한다.</td></tr></tbody></table></div><div class="note "><b class="h">값을 1개만 쓰면</b>그 값은 x축 값이 되고 y축은 자동으로 <code>center</code>가 됩니다. <code>100%</code>는 x축이면 가장 오른쪽, y축이면 가장 아래쪽입니다.</div><h3 class="sub" id="s646" data-toc="6.4.6 background-attachment"><span class="tag">6.4.6</span>background-attachment</h3><div class="table-wrap"><table class="ref"><caption><span class="tno">표 6-15</span>background-attachment 속성값</caption><thead><tr><th scope="col">속성값</th><th scope="col">설명</th><th scope="col">요소 안 스크롤</th><th scope="col">브라우저 스크롤</th></tr></thead><tbody><tr><td><code>local</code></td><td>삽입된 이미지가 요소와 웹 브라우저에서 모두 스크롤된다.</td><td>함께 움직임</td><td>함께 움직임</td></tr><tr><td><code>scroll</code></td><td>삽입된 이미지가 요소에서는 고정되지만, 웹 브라우저에서는 스크롤된다. (기본값)</td><td>고정</td><td>함께 움직임</td></tr><tr><td><code>fixed</code></td><td>삽입된 이미지가 요소와 웹 브라우저에서 모두 고정된다.</td><td>고정</td><td>고정</td></tr></tbody></table></div><h3 class="sub" id="s647" data-toc="6.4.7 background 단축 속성"><span class="tag">6.4.7</span>background 단축 속성</h3><div class="syntax"><div class="syntax-bar"><span class="kind">개별 속성 → 단축 속성</span><button class="copy" type="button">복사</button></div><pre class="css">/* 개별 속성 */
+div{
+  background-color: red;
+  background-image: url('images/coffee.jpg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  background-attachment: fixed;
+}
+
+/* 단축 속성 */
+div{
+  background: red url('images/coffee.jpg') no-repeat center/100% 100% fixed;
+}</pre></div><div class="note "><b class="h">수코딩의 조언</b>순서는 자유지만 <b>size는 반드시 position 뒤에 슬래시(/)</b>로 붙입니다. 의미를 한눈에 파악하기 어려우니 되도록 개별 속성으로 씁니다.</div><div class="syntax"><div class="syntax-bar"><span class="kind">실무에서 자주 쓰는 조합</span><button class="copy" type="button">복사</button></div><pre class="css">.hero{
+  height: 400px;
+  background-image: url('images/main.jpg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}</pre></div><div class="remember"><span class="label">⭐ 꼭 기억할 것</span><ol><li>배경은 padding + content 영역에 그려진다. 요소에 크기가 있어야 보인다.</li><li>상자가 이미지보다 크면 기본으로 반복되고, 작으면 잘린다. 반복을 막으려면 <code>no-repeat</code></li><li><code>cover</code>는 꽉 채움(잘릴 수 있음), <code>contain</code>은 전체가 보임(빈 곳이 생길 수 있음)</li><li>배경 이미지 기본 조합: <code>no-repeat</code> + <code>cover</code> + <code>center</code></li><li>background-position 값이 1개면 x축, y축은 자동으로 center</li><li>scroll(기본): 요소 안에서는 고정 / local: 모두 함께 움직임 / fixed: 화면에 고정</li><li>이미지 경로는 HTML 파일 위치 기준이다. examples 폴더 안 파일은 <code>../images/</code></li></ol></div></section><section class="sec" id="s6q" data-toc="Q 확인 질문 · 다음 학습"><div class="sec-head"><span class="num">Q</span><h2>확인 질문 · 다음 학습</h2></div><details class="quiz"><summary>Q1. <code>.menu a:hover</code>의 개별성 점수는?</summary><div class="ans"><b>21점</b> — 클래스 10 + 태그 1 + 가상 클래스 10</div></details><details class="quiz"><summary>Q2. html의 font-size가 16px일 때 <code>2rem</code>은?</summary><div class="ans"><b>32px</b> — rem은 html의 font-size 기준입니다.</div></details><details class="quiz"><summary>Q3. <code>padding: 10px 20px 30px;</code>에서 왼쪽 padding은?</summary><div class="ans"><b>20px</b> — 값이 3개면 왼쪽은 오른쪽과 같습니다.</div></details><details class="quiz"><summary>Q4. <code>width:150px; padding:15px; border:5px solid;</code>의 화면 너비는? border-box라면?</summary><div class="ans"><b>190px</b> (150 + 15×2 + 5×2) → border-box면 <b>150px</b></div></details><details class="quiz"><summary>Q5. span에 <code>height:50px;</code>을 줬는데 바뀌지 않습니다. 해결법은?</summary><div class="ans">span은 인라인이라 height가 무시됩니다. → <code>display: inline-block;</code></div></details><details class="quiz"><summary>Q6. <code>background: url(a.jpg) cover center;</code>는 왜 동작하지 않을까요?</summary><div class="ans">size는 position 뒤에 슬래시로 써야 합니다. → <code>url(a.jpg) center/cover</code></div></details><h3 class="sub"><span class="tag">다음</span>앞으로 배울 6장 내용</h3><div class="next-list"><div><b>6.5</b>위치 속성 — position, float, clear</div><div><b>6.6</b>전환 효과 — transition</div><div><b>6.7</b>애니메이션 — @keyframes, animation</div><div><b>6.8</b>변형 효과 — transform</div><div><b>6.9</b>웹 폰트와 아이콘 폰트</div><div><b>6.10</b>1분 퀴즈 · 마무리 · 셀프 체크</div></div></section>
+    <nav class="pager" aria-label="장 이동"><a href="ch05-summary.html"><small>← 이전 장</small>5장 CSS 선택자</a><span></span></nav>
+    <p class="foot">교재: 코딩 자율학습 HTML + CSS + 자바스크립트 · 내 학습 노트를 바탕으로 정리한 복습용 페이지</p>
+  </main>
+</div>
+<button class="to-top" type="button" aria-label="맨 위로">↑</button>
+<script>
+// CSS 학습 요약 페이지 공통 스크립트
+(function () {
+  var root = document.documentElement;
+
+  // 1) 다크 모드: 저장된 값 → 없으면 운영체제 설정
+  var saved = null;
+  try { saved = localStorage.getItem('summary-theme'); } catch (e) {}
+  if (!saved && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) saved = 'dark';
+  if (saved) root.setAttribute('data-theme', saved);
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var themeBtn = document.getElementById('themeBtn');
+    function syncThemeLabel() {
+      if (themeBtn) themeBtn.textContent = root.getAttribute('data-theme') === 'dark' ? '☀️ 밝게' : '🌙 어둡게';
+    }
+    syncThemeLabel();
+    if (themeBtn) themeBtn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('summary-theme', next); } catch (e) {}
+      syncThemeLabel();
+    });
+
+    // 2) 목차 자동 생성 (section.sec 와 h3.sub[id])
+    var toc = document.getElementById('toc');
+    var targets = [];
+    document.querySelectorAll('section.sec').forEach(function (sec) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = '#' + sec.id;
+      a.textContent = sec.getAttribute('data-toc');
+      li.appendChild(a);
+      toc.appendChild(li);
+      targets.push({ el: sec, a: a });
+      sec.querySelectorAll('h3.sub[id]').forEach(function (h) {
+        var li2 = document.createElement('li');
+        li2.className = 'sub';
+        var a2 = document.createElement('a');
+        a2.href = '#' + h.id;
+        a2.textContent = h.getAttribute('data-toc') || h.textContent;
+        li2.appendChild(a2);
+        toc.appendChild(li2);
+        targets.push({ el: h, a: a2 });
+      });
+    });
+
+    // 3) 지금 읽는 위치를 목차에 표시
+    function onScroll() {
+      var current = null;
+      targets.forEach(function (t) {
+        if (t.el.getBoundingClientRect().top < 140) current = t;
+      });
+      targets.forEach(function (t) { t.a.classList.toggle('active', t === current); });
+      document.querySelector('.to-top').classList.toggle('show', window.scrollY > 600);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    document.querySelector('.to-top').addEventListener('click', function () { window.scrollTo(0, 0); });
+
+    // 4) CSS 코드 색칠 (pre.css)
+    function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+    function ph(s) { return esc(s).replace(/&lt;[^&]*?&gt;/g, function (m) { return '<span class="t-ph">' + m + '</span>'; }); }
+    function decl(raw) {
+      var out = '', last = 0, m;
+      var re = /([A-Za-z-]+)(\s*:\s*)([^;\n]*)(;?)/g;
+      while ((m = re.exec(raw))) {
+        out += ph(raw.slice(last, m.index));
+        out += '<span class="t-prop">' + m[1] + '</span><span class="t-punc">' + esc(m[2]) + '</span>' +
+          '<span class="t-val">' + ph(m[3]) + '</span><span class="t-punc">' + m[4] + '</span>';
+        last = re.lastIndex;
+      }
+      return out + ph(raw.slice(last));
+    }
+    function highlightCSS(src) {
+      var out = '', depth = 0;
+      src.split(/(\/\*[\s\S]*?\*\/)/).forEach(function (seg) {
+        if (seg.indexOf('/*') === 0) { out += '<span class="t-com">' + esc(seg) + '</span>'; return; }
+        var parts = seg.split(/([{}])/);
+        parts.forEach(function (p, i) {
+          if (p === '{') { depth++; out += '<span class="t-punc">{</span>'; }
+          else if (p === '}') { depth = Math.max(0, depth - 1); out += '<span class="t-punc">}</span>'; }
+          else if (depth > 0) out += decl(p);
+          else if (parts[i + 1] === '{') {
+            var cut = p.trimEnd().lastIndexOf('\n') + 1;
+            var head = p.slice(0, cut), sel = p.slice(cut);
+            var lead = sel.match(/^\s*/)[0];
+            out += decl(head) + esc(lead) + '<span class="t-sel">' + ph(sel.slice(lead.length)) + '</span>';
+          }
+          else out += decl(p);
+        });
+      });
+      return out;
+    }
+    window.__hl = highlightCSS;
+    document.querySelectorAll('pre.css').forEach(function (pre) {
+      pre.innerHTML = highlightCSS(pre.textContent);
+    });
+
+    // 5) 복사 버튼
+    document.querySelectorAll('.syntax').forEach(function (box) {
+      var btn = box.querySelector('.copy');
+      var pre = box.querySelector('pre');
+      if (!btn || !pre) return;
+      btn.addEventListener('click', function () {
+        var done = function () { btn.textContent = '복사됨 ✓'; setTimeout(function () { btn.textContent = '복사'; }, 1400); };
+        if (navigator.clipboard) navigator.clipboard.writeText(pre.textContent).then(done, function () {});
+      });
+    });
+
+    // 6) 페이지별 추가 기능
+    if (window.pageInit) window.pageInit();
+  });
+})();
+
+</script>
+<script>
+
+window.pageInit = function () {
+  function $(id) { return document.getElementById(id); }
+  function val(id) { return $(id).value; }
+  function paint(pre, code) { pre.textContent = code; pre.innerHTML = window.__hl ? window.__hl(code) : pre.innerHTML; }
+  function bind(ids, fn) {
+    ids.forEach(function (id) {
+      var el = $(id);
+      el.addEventListener('input', function () {
+        var o = $(id + '-o'); if (o) o.textContent = el.value + (el.getAttribute('data-unit') || '');
+        fn();
+      });
+    });
+    fn();
+  }
+
+  // 개별성 계산기
+  function spec(sel) {
+    var s = sel, c = 0, i = 0, t = 0;
+    s = s.replace(/\[[^\]]*\]/g, function () { c++; return ' '; });
+    s = s.replace(/::[\w-]+/g, function () { t++; return ' '; });
+    s = s.replace(/#[\w-]+/g, function () { i++; return ' '; });
+    s = s.replace(/\.[\w-]+/g, function () { c++; return ' '; });
+    s = s.replace(/:[\w-]+(\([^)]*\))?/g, function () { c++; return ' '; });
+    (s.match(/[A-Za-z][\w-]*/g) || []).forEach(function () { t++; });
+    return [i, c, t];
+  }
+  function runSpec() {
+    var r = spec(val('specInput'));
+    $('spId').textContent = r[0]; $('spCl').textContent = r[1]; $('spTg').textContent = r[2];
+    $('spTotal').textContent = r[0] * 100 + r[1] * 10 + r[2];
+  }
+  ['*', 'p', '.box', '#title', 'div p', '#main .sub p', '.menu a:hover', 'ul li:first-child', 'a[target]', 'p::before', 'section#main.box > h1'].forEach(function (p) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = p;
+    b.addEventListener('click', function () { $('specInput').value = p; runSpec(); });
+    $('specPresets').appendChild(b);
+  });
+  $('specInput').addEventListener('input', runSpec); runSpec();
+
+  // 텍스트 속성
+  bind(['tFamily', 'tSize', 'tWeight', 'tStyle', 'tVariant', 'tAlign', 'tDeco', 'tSpace', 'tLine'], function () {
+    var st = $('typeSample').style;
+    st.fontFamily = val('tFamily'); st.fontSize = val('tSize') + 'px'; st.fontWeight = val('tWeight');
+    st.fontStyle = val('tStyle'); st.fontVariant = val('tVariant'); st.textAlign = val('tAlign');
+    st.textDecoration = val('tDeco'); st.letterSpacing = val('tSpace') + 'px'; st.lineHeight = val('tLine');
+    paint($('typeOut'), 'p{\n  font-family: ' + val('tFamily') + ';\n  font-size: ' + val('tSize') + 'px;\n  font-weight: ' + val('tWeight') +
+      ';\n  font-style: ' + val('tStyle') + ';\n  font-variant: ' + val('tVariant') + ';\n  text-align: ' + val('tAlign') +
+      ';\n  text-decoration: ' + val('tDeco') + ';\n  letter-spacing: ' + val('tSpace') + 'px;\n  line-height: ' + val('tLine') + ';\n}');
+  });
+
+  // 박스 모델
+  bind(['bmW', 'bmPad', 'bmBor', 'bmMar', 'bmBox'], function () {
+    var w = +val('bmW'), p = +val('bmPad'), b = +val('bmBor'), m = +val('bmMar'), bb = val('bmBox') === 'border-box';
+    var content = bb ? Math.max(0, w - 2 * p - 2 * b) : w;
+    var shown = content + 2 * p + 2 * b;
+    $('bmM').style.padding = m + 'px'; $('bmB').style.padding = b + 'px'; $('bmP').style.padding = p + 'px';
+    $('bmC').style.width = content + 'px'; $('bmC').textContent = content + 'px';
+    $('bmRead').innerHTML = '화면에 보이는 너비 = ' + content + ' + ' + p + '×2 + ' + b + '×2 = <b>' + shown + 'px</b>' +
+      (bb ? ' &nbsp;(width에 padding·border 포함 → content가 ' + content + 'px로 줄어듦)' : ' &nbsp;(width는 content만)');
+    paint($('bmOut'), 'div{\n  width: ' + w + 'px;\n  padding: ' + p + 'px;\n  border: ' + b + 'px solid black;\n  margin: ' + m + 'px;\n  box-sizing: ' + val('bmBox') + ';\n}');
+  });
+
+  // 배경
+  var cup = 'url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%22120%22%20viewBox%3D%220%200%20160%20120%22%3E%3Crect%20width%3D%22160%22%20height%3D%22120%22%20fill%3D%22%23f3e3cf%22/%3E%3Crect%20x%3D%220%22%20y%3D%2292%22%20width%3D%22160%22%20height%3D%2228%22%20fill%3D%22%23d9b991%22/%3E%3Cellipse%20cx%3D%2274%22%20cy%3D%2294%22%20rx%3D%2246%22%20ry%3D%228%22%20fill%3D%22%23b98f62%22/%3E%3Cpath%20d%3D%22M44%2044h60v26a30%2026%200%200%201-60%200z%22%20fill%3D%22%23fff%22%20stroke%3D%22%236b4a2b%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M104%2050h8a12%2012%200%200%201%200%2024h-10%22%20fill%3D%22none%22%20stroke%3D%22%236b4a2b%22%20stroke-width%3D%223%22/%3E%3Cellipse%20cx%3D%2274%22%20cy%3D%2246%22%20rx%3D%2227%22%20ry%3D%225%22%20fill%3D%22%236b4a2b%22/%3E%3Cpath%20d%3D%22M62%2032c-6-8%206-10%200-18M78%2032c-6-8%206-10%200-18%22%20fill%3D%22none%22%20stroke%3D%22%23b98f62%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Crect%20x%3D%221.5%22%20y%3D%221.5%22%20width%3D%22157%22%20height%3D%22117%22%20fill%3D%22none%22%20stroke%3D%22%236b4a2b%22%20stroke-width%3D%223%22/%3E%3C/svg%3E")';
+  bind(['bgRepeat', 'bgSize', 'bgPos', 'bgColor'], function () {
+    var st = $('bgBox').style;
+    st.backgroundImage = cup; st.backgroundRepeat = val('bgRepeat'); st.backgroundSize = val('bgSize');
+    st.backgroundPosition = val('bgPos'); st.backgroundColor = val('bgColor');
+    paint($('bgOut'), "div{\n  width: 320px;\n  height: 200px;\n  background-color: " + val('bgColor') + ";\n  background-image: url('images/coffee.jpg');\n  background-repeat: " + val('bgRepeat') +
+      ";\n  background-size: " + val('bgSize') + ";\n  background-position: " + val('bgPos') + ";\n}");
+  });
+};
+
+</script>
+</body>
+</html>
