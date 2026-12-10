@@ -8,21 +8,104 @@
         6.2.1 #1 font-family에 글꼴 2개 나열
         교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
         06-02-text-properties.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 06-02-text-properties.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제(두 가로선 사이) → 가로선 → 책 내용(실행 결과 설명)
+        ※ 예제 CSS 가 p 선택자를 쓰기 때문에, 책 내용의 글은 그 규칙에 걸리지 않는 div 태그에 담았다.
     -->
     <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
         p{
             font-family:BatangChe, "Times New Roman";
         }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분 ▼▼▼ */
+        /* 책 내용 영역 : 예제의 p 규칙과 겹치지 않게 글은 div 태그에 담고(상자는 section, 표는 table), class 이름은 모두 note 로 시작했다 */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-sub{
+            margin:15px 0 5px 0;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        .note div{
+            margin:10px 0; /* p 대신 쓴 div 는 위아래 여백이 없어서 문단 사이를 띄움 */
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
     </style>
 </head>
 <body>
-    <!-- 이 페이지가 어느 절의 예제인지 알려 주는 안내 (예제 CSS 규칙에 해당하지 않는 header 태그 사용) -->
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
     <header>
         📘 6.2 텍스트 속성으로 텍스트 꾸미기 &gt; 6.2.1 font-family 속성 &gt; 예제 #1<br>
         (06-02-text-properties.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
     </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 06-02-text-properties.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <div>웹 페이지에서 가장 많이 보는 구성 요소는 텍스트이다.<br>
+            이 절에서는 텍스트와 관련한 스타일 속성을 배워보겠다.</div>
+        <div>font-family 속성을 사용하면 글꼴을 지정할 수 있다.<br>
+            속성값으로는 글꼴명을 적으면 되는데 쉼표(,)로 구분하고 1개 이상의 글꼴을 나열해 지정한다.<br>
+            이때, 한글로 된 글꼴이나 공백이 있는 글꼴명은 큰따옴표(&quot;&quot;)로 항상 감싸야 한다.</div>
+        <div class="note-format">형식 : font-family:&lt;글꼴1&gt;,&lt;글꼴2&gt; ...&lt;글꼴 유형&gt;;</div>
+        <div>예를 들어, 바탕체 글꼴과 타임스 뉴 로먼 글꼴을 적용하고 싶다면 다음과 같이 작성한다.<br>
+            이처럼 여러 글꼴을 쉼표로 구분해 나열하면 맨 앞에 작성한 글꼴부터 적용 가능 여부를 판단한다.</div>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
     <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
     <p>✔ p{font-family:BatangChe, "Times New Roman"} → 바탕체(BatangChe)부터 적용 여부를 판단한다. 영문 font-family 확인</p>
     <div>✘ div에는 규칙이 없음 → 브라우저 기본 글꼴 (비교용). 영문 font-family 확인</div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- 이 예제는 ✔ · ✘ 설명을 예제 글 안에 직접 적었다 (스타일이 적용된 글자를 바로 보려고) -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
 </body>
 </html>

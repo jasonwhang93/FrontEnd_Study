@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.2.8 표 6-7 text-decoration 속성값 활용</title>
+    <!--
+        6.2.8 표 6-7 text-decoration 속성값 활용
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
+        06-02-text-properties.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 06-02-text-properties.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제(두 가로선 사이) → 가로선 → 책 내용(실행 결과 설명)
+        ※ 예제 CSS 가 class 선택자를 쓰기 때문에, 책 내용의 글은 그 규칙에 걸리지 않는 p 태그에 담았다.
+    -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        .none{
+            text-decoration:none;
+        }
+        .line-through{
+            text-decoration:line-through;
+        }
+        .overline{
+            text-decoration:overline;
+        }
+        .underline{
+            text-decoration:underline;
+        }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분 ▼▼▼ */
+        /* 책 내용 영역 : 예제의 class 규칙과 겹치지 않게 글은 p 태그에 담고(상자는 section, 표는 table), class 이름은 모두 note 로 시작했다 */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-sub{
+            margin:15px 0 5px 0;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <header>
+        📘 6.2 텍스트 속성으로 텍스트 꾸미기 &gt; 6.2.8 text-decoration 속성 &gt; 표 6-7 값 활용 예제<br>
+        (06-02-text-properties.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 06-02-text-properties.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>text-decoration 속성은 텍스트를 꾸며 주기 위해 사용한다.<br>
+            여기서 꾸민다는 것은 텍스트에 선을 긋는 것을 말한다.</p>
+        <p class="note-format">형식 : text-decoration:&lt;속성값&gt;;</p>
+        <p>사용할 수 있는 속성값은 다음 표와 같다.</p>
+        <table class="note-table">
+            <caption>표 6-7 text-decoration 속성값</caption>
+            <tr><th>속성값</th><th>설명</th></tr>
+            <tr><td>none</td><td>텍스트 장식을 모두 지운다.</td></tr>
+            <tr><td>line-through</td><td>텍스트 중간을 관통하는 선을 긋는다.</td></tr>
+            <tr><td>overline</td><td>텍스트 위에 선을 긋는다.</td></tr>
+            <tr><td>underline</td><td>텍스트 아래에 선을 긋는다.</td></tr>
+        </table>
+        <p>a 태그를 사용하면 기본으로 텍스트 아래에 선이 그어지던 것을 기억하나요?<br>
+            이는 기본 스타일 시트에 의해 a 태그에 이미 text-decoration 속성값으로 underline을 적용했기 때문이다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <p><a href="#">a 태그 (비교용 : 기본 밑줄)</a></p>
+    <p><a href="#" class="none">none : 밑줄이 지워진 a 태그</a></p>
+    <p class="line-through">line-through : 텍스트 중간을 관통하는 선</p>
+    <p class="overline">overline : 텍스트 위에 선</p>
+    <p class="underline">underline : 텍스트 아래에 선</p>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <p>✔ .none{text-decoration:none} → a 태그에 기본으로 그어지는 밑줄(기본 스타일 시트의 underline)을 지운다 (첫째 줄과 비교)</p>
+        <p>✔ .line-through → 글자 가운데를 지나는 선 (취소선)</p>
+        <p>✔ .overline → 글자 위에 선</p>
+        <p>✔ .underline → 글자 아래에 선</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
+</body>
+</html>

@@ -19,6 +19,59 @@
             그래서 6.1처럼 예제마다 examples 폴더에 작은 HTML 파일을 따로 만들고,
             이 파일에는 각 예제의 코드(주석)와 예제 페이지로 가는 링크를 남겼다.
         */
+
+        /*
+            [그림을 화면에 보여 주기 위한 CSS]
+            주석에 글자로 그려 둔 그림 6-15(텍스트 상세)를 화면에서도 볼 수 있게 만든 것.
+            - 예제의 선택자와 겹치지 않도록 class 이름을 모두 fig 로 시작했다.
+            - 그림판(.fig-stage)에 position:relative, 안의 띠와 글자는 position:absolute 와 left·top 으로 배치했다. (6.5.1)
+            - 가운데 파란 띠는 font-size:48px, 위아래 주황 띠는 여유 공간 20px씩 → 세 띠를 합친 100px 가 line-height
+        */
+        .fig{
+            width:460px;
+            margin:10px 0 20px 0;
+            padding:10px;
+            border:1px solid #999;
+        }
+        .fig-title{
+            margin:0 0 10px 0;
+            font-weight:bold;
+        }
+        .fig-note{
+            margin:10px 0 0 0;
+            font-size:14px;
+        }
+        .fig-stage{
+            position:relative;
+            width:460px;
+            height:140px;
+            background-color:#f3f3f3;
+            font-size:14px;
+        }
+        .fig-text{
+            position:absolute;
+        }
+        .fig15-band{
+            position:absolute;
+            left:20px;
+            width:240px;
+            height:20px;
+            background-color:#f9cc9d;
+            text-align:center;
+            line-height:20px;
+        }
+        .fig15-b{ top:20px; }
+        .fig15-a{
+            top:40px;
+            height:60px;
+            background-color:#8cb6c0;
+            font-size:48px;   /* a높이 : 글자 자체의 크기 */
+            line-height:60px;
+        }
+        .fig15-c{ top:100px; }
+        .fig15-t1{ left:275px; top:21px; }
+        .fig15-t2{ left:275px; top:60px; }
+        .fig15-t3{ left:275px; top:101px; }
     </style>
 </head>
 <body>
@@ -56,9 +109,9 @@
             [책 내용 정리]
             단, font-family 속성은 반드시 글꼴 유형(generic-family)을 작성하도록 권장한다.
             글꼴 유형은 글꼴의 개념이 아니라 글꼴의 형태를 의미한다.
-            따라서 다른 글꼴처럼 못 불러운다는 개념이 없다.
+            따라서 다른 글꼴처럼 못 불러온다는 개념이 없다.
             이러한 특징 때문에 font-family 속성으로 명시한 글꼴을 불러오지 못할 경우를 대비해 
-            다음과 같이 불려오려고 한 글꼴과 가장 유사한 형태의 글꼴 유형을 마지막에 항상 지정해야 한다.
+            다음과 같이 불러오려고 한 글꼴과 가장 유사한 형태의 글꼴 유형을 마지막에 항상 지정해야 한다.
             그러면 지정한 글꼴을 전부 불러오지 못하더라도 텍스트가 유사한 형태로 보여져서 
             사용자가 웹 사이트에서 느끼는 경험을 최대한 일정하게 유지할 수 있다.
 
@@ -76,13 +129,14 @@
             [책 내용 정리]
             사용할 수 있는 글꼴 유형은 표와 같다.
 
-            표6-3 글꼴 유형(글꼴 유형 | 설명)
+            표 6-3 글꼴 유형(글꼴 유형 | 설명)
             1) serif | 삐침이 있는 명조 계열의 글꼴
             2) sans-serif | 삐침이 없고 굵기가 일정한 고딕 계열의 글꼴
             3) monospace | 텍스트 폭과 간격이 일정한 글꼴
             4) fantasy | 화려한 글꼴
             5) cursive | 손으로 쓴 것 같은 필기체 계열의 글꼴
         -->
+        <p><a href="examples/06-02-1-t3-generic-family.html">▶ 표 6-3 값 활용 예제 열기 : serif · sans-serif · monospace · fantasy · cursive</a></p>
     </section>
 
     <!-- ========== 6.2.2 font-size 속성 ========== -->
@@ -180,13 +234,14 @@
 
             사용하는 속성값은 다음과 같다.
 
-            표6-4 font-style 속성값(속성값 | 설명)
+            표 6-4 font-style 속성값(속성값 | 설명)
             1) normal | 기본 형태로 표시한다.
-            2) italic | 이탈리체로 표시한다.
+            2) italic | 이탤릭체로 표시한다.
             3) oblique | 기울임꼴로 표시한다.
 
             이 중에서 italic과 oblique는 실제로 사용해 보면 크게 차이가 나지 않는다.
         -->
+        <p>표 6-4 값 활용 예제 : normal · italic · oblique → 아래 예제 #1</p>
 
         <!-- [6.2.4 font-style 속성 #1 예제 코드] -->
         <!--
@@ -202,8 +257,8 @@
         <!--
             [책 내용 정리]
             코드를 실행하면 두 속성값 모두 텍스트가 기울어져 표시된다.
-            그러나 엄밀히 말하면 italic은 글꼴에서 지원하는 이텔릭체를 적용한 값이고, 
-            oblique은 단순히 글자를 기울여서 보여 주는 것이다.
+            그러나 엄밀히 말하면 italic은 글꼴에서 지원하는 이탤릭체를 적용한 값이고, 
+            oblique는 단순히 글자를 기울여서 보여 주는 것이다.
             웹 브라우저에서는 크게 차이가 나지 않으므로 이 정도만 알고 넘어가면 된다.
         -->
     </section>
@@ -219,12 +274,13 @@
 
             사용하는 속성값은 다음과 같다.
 
-            표6-5 font-variant 속성값(속성값 | 설명)
+            표 6-5 font-variant 속성값(속성값 | 설명)
             1) normal | 텍스트를 변환하지 않는다.
-            2) small-caps | 텍스트를 크기가 적은 대문자로 변환한다.
+            2) small-caps | 텍스트를 크기가 작은 대문자로 변환한다.
 
             font-variant 속성을 사용해 두 번째 p 태그만 변환해 보자.
         -->
+        <p>표 6-5 값 활용 예제 : normal · small-caps → 아래 예제 #1</p>
 
         <!-- [6.2.5 font-variant 속성 #1 예제 코드] -->
         <!--
@@ -302,7 +358,7 @@
 
             사용하는 속성값은 다음과 같다.
 
-            표6-6 text-align 속성값(속성값|설명)
+            표 6-6 text-align 속성값(속성값|설명)
             1) left | 텍스트를 왼쪽 정렬한다.
             2) center | 텍스트를 중앙 정렬한다.
             3) right | 텍스트를 오른쪽 정렬한다.
@@ -310,6 +366,7 @@
 
             만약 p 태그에 사용된 텍스트를 오른쪽으로 정렬하고 싶다면 다음과 같이 CSS코드를 작성한다.
         -->
+        <p><a href="examples/06-02-7-t6-text-align-values.html">▶ 표 6-6 값 활용 예제 열기 : left · center · right · justify</a></p>
 
         <!-- [6.2.7 text-align 속성 #1 예제 코드] -->
         <!--
@@ -358,7 +415,7 @@
 
             사용할 수 있는 속성값은 다음 표와 같다.
 
-            표6-7 text-decoration 속성값(속성값|설명)
+            표 6-7 text-decoration 속성값(속성값|설명)
             1) none | 텍스트 장식을 모두 지운다.
             2) line-through | 텍스트 중간을 관통하는 선을 긋는다.
             3) overline | 텍스트 위에 선을 긋는다.
@@ -369,6 +426,7 @@
 
             여기서 a 태그의 밑줄을 제거하고 싶으면 text-decoration 속성을 none 값으로 지정하면 된다.
         -->
+        <p><a href="examples/06-02-8-t7-text-decoration-values.html">▶ 표 6-7 값 활용 예제 열기 : none · line-through · overline · underline</a></p>
 
         <!-- [6.2.8 text-decoration 속성 #1 예제 코드] -->
         <!--
@@ -388,7 +446,7 @@
             자간은 글자 사이의 간격을 말하며, 속성값으로 normal 또는 크기를 넣을 수 있다.
             normal을 사용하면 웹 브라우저에서 정한 기본값을 적용한다.
 
-            형식 : letter-spacing:normal<크기>;
+            형식 : letter-spacing:normal|<크기>;
         -->
 
         <!-- [6.2.9 letter-spacing 속성 #1 예제 코드] -->
@@ -415,11 +473,11 @@
             [책 내용 정리]
             line-height 속성은 텍스트 한 줄의 높이를 지정할 때 사용하는 속성이다.
 
-            형식 : line-height:normal<속성값>;
+            형식 : line-height:normal|<속성값>;
 
             속성값으로 normal이나 숫자, 퍼센트, 크기 등을 넣을 수 있다.
 
-            표6-6 line-height 속성값(속성값|설명)
+            표 6-8 line-height 속성값(속성값|설명)
             1) normal | 웹 브라우저에서 정한 기본값을 적용한다.
             2) 숫자 | 현재 font-size 값에 입력한 숫자를 곱한 값을 적용한다.
             3) 퍼센트 | 현재 font-size 값에 입력한 비율을 곱한 값을 적용한다.
@@ -427,6 +485,7 @@
 
             속성값은 다음과 같이 정의할 수 있다.
         -->
+        <p>표 6-8 값 활용 예제 : normal · 숫자 · 퍼센트 · 크기 → 아래 예제 #1</p>
 
         <!-- [6.2.10 line-height 속성 #1 예제 코드] -->
         <!--
@@ -467,6 +526,24 @@
 
         a높이 : font-size
         a높이 + b높이 + c높이 : line-height
+        -->
+
+        <!-- [화면에 보이는 그림 6-15] -->
+        <div class="fig">
+            <p class="fig-title">그림 6-15 텍스트 상세</p>
+            <div class="fig-stage">
+                <div class="fig15-band fig15-b">ascent</div>
+                <div class="fig15-band fig15-a">글자 Ag</div>
+                <div class="fig15-band fig15-c">descent</div>
+                <div class="fig-text fig15-t1">b높이 : 위쪽 여유 공간</div>
+                <div class="fig-text fig15-t2">a높이 : font-size (글자 크기)</div>
+                <div class="fig-text fig15-t3">c높이 : 아래쪽 여유 공간</div>
+            </div>
+            <p class="fig-note">a높이 = font-size / a높이 + b높이 + c높이 = line-height (행간)</p>
+        </div>
+
+        <!--
+            [책 내용 정리] (이어서)
 
         
         우리가 알고 있는 font-size 속성은 말 그대로 글자 자체의 크기를 지정한다.
@@ -517,6 +594,22 @@
             5. line-height는 font-size보다 크게 지정한다. (작으면 줄이 겹침)
                 - 숫자(1.5)는 font-size의 배수, 퍼센트(200%)는 비율, px은 그 크기 그대로
             6. letter-spacing을 너무 크게 주면 읽기 불편하다.
+            7. 글꼴 유형 5가지(표 6-3) : serif(삐침 있는 명조) / sans-serif(삐침 없는 고딕) / monospace(글자 폭이 모두 같음) / fantasy(화려함) / cursive(필기체)
+                - 글꼴 유형은 글꼴 이름이 아니라 "형태"라서 못 불러오는 일이 없다 → 그래서 맨 마지막에 쓴다
+            8. text-align 4가지(표 6-6) : left(기본값) / center / right / justify
+                - 정렬은 요소의 너비 안에서 일어난다 (너비 420px 상자 예제에서 확인)
+            9. text-decoration 4가지(표 6-7) : none(선 지움) / line-through(가운데 선) / overline(위 선) / underline(아래 선)
+            10. line-height = 글자 크기(font-size) + 위쪽 여유 공간 + 아래쪽 여유 공간 (그림 6-15 : a + b + c)
+
+            [그림 · 예제로 다시 보기] (2026-12-10 추가)
+            - 화면에 그려 둔 그림 : 그림 6-15 텍스트 상세
+            - 표 값 활용 예제 : 표 6-3 → examples/06-02-1-t3-generic-family.html
+                                표 6-4 → examples/06-02-4-1-font-style.html (6.2.4 #1)
+                                표 6-5 → examples/06-02-5-1-font-variant.html (6.2.5 #1)
+                                표 6-6 → examples/06-02-7-t6-text-align-values.html
+                                표 6-7 → examples/06-02-8-t7-text-decoration-values.html
+                                표 6-8 → examples/06-02-10-1-line-height-values.html (6.2.10 #1)
+            - 예제 페이지마다 그 예제에 해당하는 책 내용 정리가 함께 보인다 (예제 15개 + 표 값 활용 예제 3개)
         -->
     </section>
 </body>
