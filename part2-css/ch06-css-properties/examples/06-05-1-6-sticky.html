@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.5.1 position 속성 #6 sticky</title>
+    <!--
+        6.5.1 position 속성 #6 sticky
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
+        06-05-position.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 책 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내]                   : 어느 절의 예제인지, ✔/✘ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 06-05-position.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        ※ 위치·float 예제는 "브라우저 왼쪽 위"나 "앞뒤 요소"의 영향을 받기 때문에, 책과 같은 결과가 나오도록
+           예제를 맨 위에 두고 안내와 책 내용은 예제 아래에 적었다.
+    -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        body{
+            margin:0;
+            height:4000px;
+        }
+        .box{
+            width:100px;
+            height:100px;
+        }
+        .red-box{
+            background-color:red;
+        }
+        .green-box{
+            background-color:green;
+            position:sticky;
+            top:0px;
+        }
+        .blue-box{
+            background-color:blue;
+        }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분 ▼▼▼ */
+        /* 책 내용 영역 : 예제 규칙과 겹치지 않게 class 이름을 모두 note 로 시작하고, div 대신 section · p · table 태그를 썼다 */
+        .note-line{
+            clear:both; /* 예제에서 쓴 float가 아래 글에 영향을 주지 않게 한다 (6.5.3) */
+        }
+        .note{
+            clear:both;
+            margin:20px 10px;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <div class="box red-box"></div>
+    <div class="box green-box"></div>
+    <div class="box blue-box"></div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <hr class="note-line">
+    <section class="note">
+        <h3 class="note-title">📘 6.5 위치 속성으로 HTML 요소 배치하기 &gt; 6.5.1 position 속성 &gt; 예제 #6</h3>
+        <p>(06-05-position.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)</p>
+        <p>✔ .green-box{position:sticky; top:0px} → 처음에는 static처럼 기본 흐름대로 놓여 있다</p>
+        <p>✔ 아래로 스크롤해서 초록 상자가 화면 맨 위(top:0, 임계점)에 닿으면 그때부터 fixed처럼 고정된다</p>
+        <p>✘ 빨간·파란 상자 → 스크롤하면 화면 위로 사라진다</p>
+    </section>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용] 시작 — 06-05-position.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <h4>5. sticky</h4>
+        <p>position 속성값이 sticky일 때는 스크롤하는 중에 일정 지점(임계점)이 되면 요소가 fixed 값처럼 작동한다.<br>
+            기존 코드에서 초록색 요소의 position 속성값을 sticky로 바꾸고 좌표 속성은 top 속성값만 0으로 지정한다.</p>
+    </section>
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제의 실행 결과 설명</h3>
+        <p class="note-figure">🖼 그림 6-53 6.5.1 position #6의 실행결과 → 이 예제를 실행한 화면</p>
+        <p>실행결과를 보면 요소들이 static 값일 때처럼 표시된다.<br>
+            그러나 웹 브라우저를 스크롤해 보면 화면에서 사라지는 빨간색과 파란색 요소와 다르게 초록색 요소는 top 속성값이 0인 위치에 고정되어 있다.</p>
+        <p class="note-callout">Note sticky 사용 시 유의사항<br>
+            sticky 값은 W3C에서 초안(working draft) 상태이므로 정식 표준은 아니다.<br>
+            그래서 구형 웹 브라우저에서는 지원하지 않으며 IE 11에서도 지원하지 않는다.<br>
+            하지만 최신 웹 브라우저에서는 아주 유용하게 사용할 수 있어서 소개한다.</p>
+        <p class="note-callout">[보충] 지금은 크롬, 엣지, 사파리, 파이어폭스 최신 버전에서 모두 sticky를 지원한다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용] 끝 ▲▲▲ -->
+</body>
+</html>

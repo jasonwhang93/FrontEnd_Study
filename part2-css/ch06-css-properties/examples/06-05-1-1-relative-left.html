@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.5.1 position 속성 #1 relative + left</title>
+    <!--
+        6.5.1 position 속성 #1 relative + left
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
+        06-05-position.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 책 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내]                   : 어느 절의 예제인지, ✔/✘ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 06-05-position.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        ※ 위치·float 예제는 "브라우저 왼쪽 위"나 "앞뒤 요소"의 영향을 받기 때문에, 책과 같은 결과가 나오도록
+           예제를 맨 위에 두고 안내와 책 내용은 예제 아래에 적었다.
+    -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        .box{
+            width:100px;
+            height:100px;
+        }
+        .red-box{
+            background-color:red;
+        }
+        .green-box{
+            background-color:green;
+            position:relative;
+            left:100px;
+        }
+        .blue-box{
+            background-color:blue;
+        }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분 ▼▼▼ */
+        /* 책 내용 영역 : 예제 규칙과 겹치지 않게 class 이름을 모두 note 로 시작하고, div 대신 section · p · table 태그를 썼다 */
+        .note-line{
+            clear:both; /* 예제에서 쓴 float가 아래 글에 영향을 주지 않게 한다 (6.5.3) */
+        }
+        .note{
+            clear:both;
+            margin:20px 10px;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <div class="box red-box"></div>
+    <div class="box green-box"></div>
+    <div class="box blue-box"></div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <hr class="note-line">
+    <section class="note">
+        <h3 class="note-title">📘 6.5 위치 속성으로 HTML 요소 배치하기 &gt; 6.5.1 position 속성 &gt; 예제 #1</h3>
+        <p>(06-05-position.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)</p>
+        <p>✔ .green-box{position:relative; left:100px} → 초록 상자가 "원래 있던 자리"를 기준으로 왼쪽에서 100px 떨어짐 (오른쪽으로 밀림)</p>
+        <p>✔ 초록 상자가 원래 있던 자리는 그대로 남아 있어서, 파란 상자는 올라오지 않는다</p>
+        <p>✘ 빨간·파란 상자 → position이 없어서(기본값 static) 기본 흐름대로 위에서 아래로 놓인다</p>
+    </section>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용] 시작 — 06-05-position.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>position 속성은 HTML 요소를 기본 흐름에서 벗어나 좌푯값에 따라 배치할 때 사용한다.</p>
+        <p class="note-format">형식 : position:&lt;속성값&gt;;</p>
+        <p>사용할 수 있는 속성값은 다음과 같다.</p>
+        <table class="note-table">
+            <caption>표 6-16 position 속성값</caption>
+            <tr><th>속성값</th><th>설명</th></tr>
+            <tr><td>static</td><td>요소를 기본 흐름에 따라 배치한다.</td></tr>
+            <tr><td>relative</td><td>요소를 기본 흐름에 따라 배치하지만, 좌표 속성을 사용할 수 있다.</td></tr>
+            <tr><td>absolute</td><td>요소를 기본 흐름에서 벗어나 절대적인 좌표 위치에 따라 배치한다.</td></tr>
+            <tr><td>fixed</td><td>요소를 기본 흐름에서 벗어나 절대적인 좌표 위치에 따라 배치한다. 단, 스크롤해도 해당 위치에 고정되어 있다.</td></tr>
+            <tr><td>sticky</td><td>요소를 static 값처럼 기본 흐름에 따라 배치하지만, 지정한 좌표의 임계점에 이르면 fixed값처럼 화면에 고정된다.</td></tr>
+        </table>
+        <p>위치와 관련한 속성값은 매우 중요하므로 자세히 살펴보자.</p>
+        <h4>1. static</h4>
+        <p>position 속성값을 static으로 지정하면 아무런 변화가 없다.<br>
+            좌표 속성을 사용할 수 없으며 위치 속성을 사용하지 않았을 때와 같다.</p>
+        <p class="note-callout">Note : 기본값<br>
+            위치 속성을 사용하지 않을 때와 같다면 왜 이런 값이 존재할까?<br>
+            바로 static과 같은 값이 기본값이기 때문이다.<br>
+            6.1.1 기본 스타일 시트에서 웹 브라우저는 기본 스타일 시트를 가지고 있다고 했다.<br>
+            이때 기본 스타일 시트에 정의된 속성과 값을 기본값이라고 한다.</p>
+        <h4>2. relative</h4>
+        <p>position 속성값을 relative로 지정하면 요소를 좌표 속성에 따라 배치할 수 있다.<br>
+            CSS에서 사용할 수 있는 좌표 속성은 다음과 같다.</p>
+        <table class="note-table">
+            <caption>표 6-17 좌표 속성</caption>
+            <tr><th>속성명</th><th>설명</th></tr>
+            <tr><td>top</td><td>위쪽을 기준으로 좌푯값을 지정한다.</td></tr>
+            <tr><td>right</td><td>오른쪽을 기준으로 좌푯값을 지정한다.</td></tr>
+            <tr><td>bottom</td><td>아래쪽을 기준으로 좌푯값을 지정한다.</td></tr>
+            <tr><td>left</td><td>왼쪽을 기준으로 좌푯값을 지정한다.</td></tr>
+        </table>
+        <p>좌표 속성에 따라 요소를 배치하는 원리를 이해하려면 좌표계를 알아야 한다.<br>
+            좌표계는 요소가 웹 브라우저에 표시될 때 x축, y축, z축에 따라 요소가 배치되는 개념이다.<br>
+            좌표계에는 항상 좌표의 기준이 되는 기준점이 존재하는데,<br>
+            기준점은 각각 x축, y축, z축의 좌푯값을 쉼표로 구분해 순서대로 나열한 (0, 0, 0) 형태로 작성한다.</p>
+        <p class="note-figure">🖼 그림 6-45 CSS의 좌표계 → 06-05-position.html 화면에서 그림으로 볼 수 있다</p>
+        <p>position 속성값이 relative일 때는 기준점이 요소의 왼쪽 위 모서리가 된다.</p>
+        <p class="note-figure">🖼 그림 6-46 relative 값의 기준점 → 06-05-position.html 화면에서 그림으로 볼 수 있다</p>
+        <p>설명만으로는 이해하기 어려우니 예제를 살펴보자.<br>
+            다음 코드는 div 태그 3개를 각각 가로 100px, 세로 100px로 지정하고 배경색도 서로 다르게 지정한다.<br>
+            그리고 class 속성값이 green-box인 요소의 position 속성값을 relative로 하고,<br>
+            좌표 속성 중 left를 사용해 왼쪽을 기준으로 좌푯값을 지정한다.</p>
+    </section>
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제의 실행 결과 설명</h3>
+        <p class="note-figure">🖼 그림 6-47 6.5.1 position #1 의 실행결과 → 이 예제를 실행한 화면</p>
+        <p>실행결과는 그림 6-47과 같이 표시된다.<br>
+            요소의 왼쪽 위 모서리가 기준점이고 여기에 left 속성값 100px을 적용하므로<br>
+            기준점의 좌푯값이 왼쪽을 기준으로 100px 이동되어 요소가 오른쪽으로 밀려나게 된다.</p>
+        <p>앞의 코드에 top 속성을 추가해보자.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용] 끝 ▲▲▲ -->
+</body>
+</html>

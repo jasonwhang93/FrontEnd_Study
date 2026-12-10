@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.5.1 position 속성 #4 absolute + left + top</title>
+    <!--
+        6.5.1 position 속성 #4 absolute + left + top
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
+        06-05-position.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 책 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내]                   : 어느 절의 예제인지, ✔/✘ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 06-05-position.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        ※ 위치·float 예제는 "브라우저 왼쪽 위"나 "앞뒤 요소"의 영향을 받기 때문에, 책과 같은 결과가 나오도록
+           예제를 맨 위에 두고 안내와 책 내용은 예제 아래에 적었다.
+    -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        body{
+            margin:0;
+        }
+        .box{
+            width:100px;
+            height:100px;
+        }
+        .red-box{
+            background-color:red;
+        }
+        .green-box{
+            background-color:green;
+            position:absolute;
+            left:100px;
+            top:100px;
+        }
+        .blue-box{
+            background-color:blue;
+        }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분 ▼▼▼ */
+        /* 책 내용 영역 : 예제 규칙과 겹치지 않게 class 이름을 모두 note 로 시작하고, div 대신 section · p · table 태그를 썼다 */
+        .note-line{
+            clear:both; /* 예제에서 쓴 float가 아래 글에 영향을 주지 않게 한다 (6.5.3) */
+        }
+        .note{
+            clear:both;
+            margin:20px 10px;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <div class="box red-box"></div>
+    <div class="box green-box"></div>
+    <div class="box blue-box"></div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <hr class="note-line">
+    <section class="note">
+        <h3 class="note-title">📘 6.5 위치 속성으로 HTML 요소 배치하기 &gt; 6.5.1 position 속성 &gt; 예제 #4</h3>
+        <p>(06-05-position.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)</p>
+        <p>✔ .green-box{position:absolute; left:100px; top:100px} → 브라우저 왼쪽 위 모서리에서 오른쪽 100px, 아래 100px 위치</p>
+        <p>✔ #3과 똑같아 보이지만 이유가 다르다 : #3은 "원래 위치에서 가로로만", #4는 "브라우저 왼쪽 위 기준 (100, 100)" — 우연히 같은 자리</p>
+        <p>✔ 비교 : relative에 top:100px을 준 #2에서는 초록 상자가 원래 자리에서 100px 더 내려가 파란 상자 옆에 있었다</p>
+    </section>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용] 시작 — 06-05-position.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p class="note-figure">🖼 그림 6-50 6.5.1 position #3의 실행결과 → 이 예제를 실행한 화면</p>
+        <p>relative 값일 때는 요소가 이동하더라도 요소가 원래 위치에 있는 것처럼 유지된다.<br>
+            하지만 absolute 값일 때는 요소를 움직이면 요소가 원래 있던 공간은 빈 공간으로 인식된다.<br>
+            그래서 파란색 요소가 초록색 요소가 원래 있던 위치로 올라온다.</p>
+        <p>그런데 초록색 요소만 보면 이동한 위치가 position 속성값이 relative일 때와 다르지 않다.<br>
+            absolute는 기준점이 웹 브라우저의 왼쪽 위라고 했는데,<br>
+            왜 빨간색 요소 옆으로 가지 않고 relative 때처럼 원래 위치에서 오른쪽으로만 이동했을까?</p>
+        <p>그 이유는 position 속성값이 absolute일 때 top이나 bottom 속성을 지정하지 않으면<br>
+            left나 right 속성은 원래 위치에서 x축(가로) 방향으로만 움직이기 때문이다.<br>
+            그럼 여기에 top 속성을 추가해 어떻게 달라지는지 확인해 보자.</p>
+    </section>
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제의 실행 결과 설명</h3>
+        <p class="note-figure">🖼 그림 6-51 6.5.1 position #4 실행결과 → 이 예제를 실행한 화면</p>
+        <p>실행결과를 보면 이전과 달라진 것이 없어 보인다.<br>
+            그러나 실제로는 top 속성이 사용되어 기준점이 아래로 이동되었다.<br>
+            position 속성값이 relative일 때 top 속성을 적용한 예제에서<br>
+            초록색 요소가 파란색 요소 옆으로 내려간 것과 비교해 보면 차이점을 확실히 알 수 있다.</p>
+        <p class="note-callout">[보충] absolute의 기준점은 정확히는 &quot;position 속성값이 static이 아닌 가장 가까운 부모 요소&quot;의 왼쪽 위 모서리이다.<br>
+            그런 부모가 없을 때 웹 브라우저의 왼쪽 위가 기준이 된다. (책 예제는 그런 부모가 없는 경우)<br>
+            그래서 실무에서는 부모에 position:relative, 자식에 position:absolute 를 함께 쓰는 경우가 많다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용] 끝 ▲▲▲ -->
+</body>
+</html>

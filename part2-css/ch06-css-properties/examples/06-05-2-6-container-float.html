@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.5.2 float 속성 #6 float 적용 후 문제</title>
+    <!--
+        6.5.2 float 속성 #6 float 적용 후 문제
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
+        06-05-position.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 책 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내]                   : 어느 절의 예제인지, ✔/✘ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 06-05-position.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        ※ 위치·float 예제는 "브라우저 왼쪽 위"나 "앞뒤 요소"의 영향을 받기 때문에, 책과 같은 결과가 나오도록
+           예제를 맨 위에 두고 안내와 책 내용은 예제 아래에 적었다.
+    -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        .container{
+            width:400px;
+            padding:1rem;
+            margin:0 auto;
+            border:1px solid black;
+            background-color:#ccc;
+        }
+        .box{
+            width:100px;
+            height:100px;
+            float:left;
+        }
+        .red-box{
+            background-color:red;
+        }
+        .blue-box{
+            background-color:blue;
+        }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분 ▼▼▼ */
+        /* 책 내용 영역 : 예제 규칙과 겹치지 않게 class 이름을 모두 note 로 시작하고, div 대신 section · p · table 태그를 썼다 */
+        .note-line{
+            clear:both; /* 예제에서 쓴 float가 아래 글에 영향을 주지 않게 한다 (6.5.3) */
+        }
+        .note{
+            clear:both;
+            margin:20px 10px;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <div class="container">
+        <div class="box red-box"></div>
+        <div class="box blue-box"></div>
+    </div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <hr class="note-line">
+    <section class="note">
+        <h3 class="note-title">📘 6.5 위치 속성으로 HTML 요소 배치하기 &gt; 6.5.2 float 속성 &gt; 예제 #6</h3>
+        <p>(06-05-position.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)</p>
+        <p>✔ .box{float:left} → 빨강·파랑 상자가 한 줄로 나란히 놓인다</p>
+        <p>✘ 회색 부모(.container) → 자식들이 공중에 떠서 높이를 인식하지 못한다. padding만큼만 남고 상자가 부모 밖으로 삐져나온다</p>
+        <p>→ 해결 방법 : 6.5.3 clear #4 (.container::after) 또는 부모에 overflow</p>
+    </section>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용] 시작 — 06-05-position.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p class="note-figure">🖼 그림 6-65 6.5.2 float #5 실행결과 → 이 예제를 실행한 화면</p>
+        <p>코드를 실행하면 웹 브라우저에 그림과 같이 표시된다.<br>
+            이 상태에서 빨간색 요소와 파란색 요소를 float 속성으로 나란히 배치해보자.</p>
+    </section>
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제의 실행 결과 설명</h3>
+        <p class="note-figure">🖼 그림 6-66 6.5.2 float #6 실행결과 → 이 예제를 실행한 화면</p>
+        <p>예상과 달리 부모 요소가 자식인 빨간색과 파란색 요소의 공간을 제대로 인식하지 못하고 있다.<br>
+            즉, float 속성을 적용하면 해당 자식 요소를 부모 요소가 제대로 인식하지 못한다.<br>
+            바로 이런 현상 때문에 웹 페이지의 레이아웃을 구성할 때 예기치 못한 문제가 발생할 수 있다.<br>
+            이를 해결하는 방법은 두 가지이다.<br>
+            clear 속성을 사용하거나 overflow 속성을 사용하는 것이다.</p>
+        <p class="note-callout">[보충] overflow로 해결하는 방법 : 부모 요소에 overflow:hidden; 을 주면 부모가 float 자식의 높이를 인식한다.<br>
+            (책은 clear만 자세히 다룬다. overflow는 6.4.6 예제에서 overflow:scroll 로 한 번 써 본 속성)</p>
+        <p class="note-callout">[보충] 지금 실무에서는 요소를 나란히 놓을 때 float 대신 7장에서 배울 flex를 주로 쓴다.<br>
+            float는 &quot;글이 이미지 옆으로 흐르게&quot; 하는 본래 용도로 주로 남아 있다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용] 끝 ▲▲▲ -->
+</body>
+</html>

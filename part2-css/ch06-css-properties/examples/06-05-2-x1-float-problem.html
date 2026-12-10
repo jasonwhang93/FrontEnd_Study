@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.5.2 float 속성 보충 float 사용 시 문제점 (그림 6-62 · 6-63)</title>
+    <!--
+        6.5.2 float 속성 보충 float 사용 시 문제점 (그림 6-62 · 6-63)
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
+        06-05-position.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 책 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내]                   : 어느 절의 예제인지, ✔/✘ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 06-05-position.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        ※ 위치·float 예제는 "브라우저 왼쪽 위"나 "앞뒤 요소"의 영향을 받기 때문에, 책과 같은 결과가 나오도록
+           예제를 맨 위에 두고 안내와 책 내용은 예제 아래에 적었다.
+    -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        .box{
+            width:100px;
+            height:100px;
+        }
+        .red-box{
+            background-color:red;
+            float:left;
+        }
+        .green-box{
+            background-color:green;
+        }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분 ▼▼▼ */
+        /* 책 내용 영역 : 예제 규칙과 겹치지 않게 class 이름을 모두 note 로 시작하고, div 대신 section · p · table 태그를 썼다 */
+        .note-line{
+            clear:both; /* 예제에서 쓴 float가 아래 글에 영향을 주지 않게 한다 (6.5.3) */
+        }
+        .note{
+            clear:both;
+            margin:20px 10px;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <div class="box red-box"></div>
+    <div class="box green-box"></div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <hr class="note-line">
+    <section class="note">
+        <h3 class="note-title">📘 6.5 위치 속성으로 HTML 요소 배치하기 &gt; 6.5.2 float 속성 &gt; 보충 예제</h3>
+        <p>(06-05-position.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)</p>
+        <p>(책에는 그림만 있고 코드는 없어서, 그림 6-62 · 6-63의 상황을 직접 만든 보충 예제)</p>
+        <p>✔ .red-box{float:left} → 빨간 상자가 공중에 뜬다</p>
+        <p>✘ 초록 상자가 보이지 않는다 → 사라진 것이 아니라, 빨간 상자가 떠난 자리로 올라와서 빨간 상자 "밑"에 들어가 있다 (크기가 같아서 완전히 가려짐)</p>
+        <p>(F12 → 요소 선택 도구로 빨간 상자 위를 가리키면 초록 상자의 영역이 표시된다)</p>
+    </section>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용] 시작 — 06-05-position.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <h4>3. float 속성 사용 시 문제점</h4>
+        <p>float 속성을 사용할 때 몇 가지 주의할 점이 있다.<br>
+            div 태그로 작성된 빨간색 요소와 초록색 요소가 있다고 해보자.<br>
+            이 상태에서 빨간색 요소의 float 속성값을 left로 지정하면 실행결과가 다음 그림의 오른쪽처럼 바뀐다.</p>
+        <p class="note-figure">🖼 그림 6-62 float 속성 사용 예시 → 06-05-position.html 화면에서 그림으로 볼 수 있다</p>
+        <p>오른쪽 그림을 보면 초록색 요소가 보이지 않는다.<br>
+            초록색 요소는 어디로 사라졌을까?<br>
+            개발자 도구로 보면 초록색 요소는 빨간색 요소 밑에 들어가 있다.</p>
+        <p class="note-figure">🖼 그림 6-63 개발자 도구로 초록색 요소 확인 → 06-05-position.html 화면에서 그림으로 볼 수 있다</p>
+        <p>이런 결과가 나오는 이유는 앞에서 설명했듯이 float 속성이 적용 대상의 원래 위치를 보정하지 않기 때문이다.<br>
+            이러한 특징은 다음과 같은 레이아웃을 만들 때 더 도드라진다.</p>
+        <p class="note-figure">🖼 그림 6-64 만들려는 레이아웃 → 06-05-position.html 화면에서 그림으로 볼 수 있다</p>
+        <p>그림과 같은 레이아웃을 만들기 위해 다음 코드를 작성한다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용] 끝 ▲▲▲ -->
+</body>
+</html>

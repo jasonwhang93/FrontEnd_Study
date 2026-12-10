@@ -7,27 +7,703 @@
     <!--
         6.5 위치 속성으로 HTML 요소 배치하기
         교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
-        공부한 날: 2026-12-02
+        공부한 날: 2026-12-05
     -->
     <style>
         /* 이 파일에서 연습할 CSS를 여기에 작성 */
+        /*
+            [예제를 나눈 방법]
+            (6.5.2 float · 6.5.3 clear의 예제 10개도 같은 이유로 나눴다. div{color:white} 나 .box{float:left} 같은
+             규칙이 다른 예제와 그림의 글자색까지 바꿔 버리기 때문이다.)
+            6.5.1의 예제 8개는 모두 .box, .red-box, .green-box, .blue-box 라는 같은 class 이름을 쓰고
+            body의 margin·height까지 바꾸기 때문에, 한 파일에 모으면 마지막 규칙만 적용되어 결과가 섞인다.
+            그래서 6.1~6.4처럼 예제마다 examples 폴더에 작은 HTML 파일을 따로 만들고,
+            이 파일에는 각 예제의 코드(주석)와 예제 페이지로 가는 링크를 남겼다.
+        */
+
+        /*
+            [그림을 화면에 보여 주기 위한 CSS]
+            주석에 글자로 그려 둔 그림 6-45, 6-46, 6-49와, 제목만 적어 둔 그림 6-60, 6-62·6-63, 6-64를 화면에서도 볼 수 있게 만든 것.
+            - 예제의 class와 겹치지 않도록 class 이름을 모두 fig 로 시작했다.
+            - 그림 자체를 이번에 배운 position으로 그렸다 :
+                그림판(.fig-stage)에 position:relative 를 주고, 그 안의 점·선·글자는 position:absolute 와
+                left·top 좌표로 배치했다. ([보충]에 적은 "부모 relative + 자식 absolute" 조합)
+        */
+        .fig{
+            width:440px;
+            margin:10px 0 20px 0;
+            padding:10px;
+            border:1px solid #999;
+        }
+        .fig-title{
+            margin:0 0 10px 0;
+            font-weight:bold;
+        }
+        .fig-stage{
+            position:relative;       /* 안에 있는 absolute 요소들의 기준이 된다 */
+            width:440px;
+            height:230px;
+            background-color:#f3f3f3;
+            font-size:14px;
+        }
+        .fig-dot{                    /* 기준점을 나타내는 빨간 점 */
+            position:absolute;
+            width:12px;
+            height:12px;
+            background-color:red;
+        }
+        .fig-text{                   /* 그림 안의 설명 글자 */
+            position:absolute;
+        }
+        .fig-red{
+            color:red;
+            font-weight:bold;
+        }
+
+        /* 그림 6-45 CSS의 좌표계 */
+        .fig45-dot{ left:24px; top:34px; }
+        .fig45-origin{ left:20px; top:8px; }
+        .fig45-x{                    /* x축 : 가로선 */
+            position:absolute;
+            left:30px;
+            top:39px;
+            width:300px;
+            border-top:2px solid black;
+        }
+        .fig45-x-text{ left:340px; top:29px; }
+        .fig45-y{                    /* y축 : 세로선 */
+            position:absolute;
+            left:29px;
+            top:40px;
+            height:150px;
+            border-left:2px solid black;
+        }
+        .fig45-y-text{ left:10px; top:198px; }
+        .fig45-z{                    /* z축 : 겹쳐 놓은 상자 3장으로 표현 */
+            position:absolute;
+            width:90px;
+            height:60px;
+            border:1px solid black;
+        }
+        .fig45-z1{ left:130px; top:80px; background-color:#cfe2ff; }
+        .fig45-z2{ left:150px; top:95px; background-color:#9ec5fe; }
+        .fig45-z3{ left:170px; top:110px; background-color:#6ea8fe; }
+        .fig45-z-text{ left:275px; top:100px; }
+
+        /* 그림 6-46 relative 값의 기준점 */
+        .fig46-box{
+            position:absolute;
+            left:140px;
+            top:80px;
+            width:160px;
+            height:100px;
+            background-color:green;
+        }
+        .fig46-dot{ left:134px; top:74px; }
+        .fig46-text{ left:20px; top:44px; }
+        .fig46-text2{ left:150px; top:192px; }
+
+        /* 그림 6-49 absolute 값의 기준점 */
+        .fig49-bar{                  /* 웹 브라우저의 위쪽 막대 */
+            position:absolute;
+            left:0;
+            top:0;
+            width:430px;
+            height:26px;
+            padding-left:10px;
+            background-color:#555;
+            color:white;
+            line-height:26px;
+        }
+        .fig49-dot{ left:0; top:26px; }
+        .fig49-text{ left:18px; top:30px; }
+        .fig49-box{
+            position:absolute;
+            left:140px;
+            top:110px;
+            width:160px;
+            height:100px;
+            background-color:green;
+        }
+        .fig49-text2{ left:20px; top:70px; }
+
+
+        /* 그림 6-60 개발자 도구로 요소 배치 확인 */
+        .fig60-blue{
+            position:absolute;
+            left:20px;
+            top:90px;
+            width:400px;
+            height:30px;
+            background-color:blue;
+        }
+        .fig60-red{
+            position:absolute;
+            left:20px;
+            top:90px;
+            width:70px;
+            height:26px;
+            background-color:red;
+            border:2px dashed white;
+            color:white;
+        }
+        .fig60-blue-text{ left:100px; top:94px; color:white; }
+        .fig60-text{ left:20px; top:20px; }
+        .fig60-text2{ left:20px; top:140px; }
+
+        /* 그림 6-62 · 6-63 float 속성 사용 예시와 개발자 도구 확인 */
+        .fig62-box{
+            position:absolute;
+            width:70px;
+            height:70px;
+        }
+        .fig62-red1{ left:40px; top:44px; background-color:red; }
+        .fig62-green1{ left:40px; top:114px; background-color:green; }
+        .fig62-red2{ left:185px; top:44px; background-color:red; }
+        .fig62-red3{ left:330px; top:44px; background-color:red; }
+        .fig62-green3{                /* 빨간 요소 밑에 들어간 초록 요소의 자리 */
+            left:326px;
+            top:40px;
+            border:4px dashed green;
+        }
+        .fig62-t1{ left:20px; top:10px; }
+        .fig62-t2{ left:160px; top:10px; }
+        .fig62-t3{ left:300px; top:10px; }
+        .fig62-n2{ left:160px; top:124px; }
+        .fig62-n3{ left:300px; top:124px; }
+
+        /* 그림 6-64 만들려는 레이아웃 */
+        .fig64-container{
+            position:absolute;
+            left:20px;
+            top:40px;
+            width:398px;
+            height:130px;
+            border:1px solid black;
+            background-color:#ccc;
+        }
+        .fig64-red{ position:absolute; left:36px; top:56px; width:100px; height:100px; background-color:red; }
+        .fig64-blue{ position:absolute; left:136px; top:56px; width:100px; height:100px; background-color:blue; }
+        .fig64-text{ left:20px; top:10px; }
+        .fig64-text2{ left:20px; top:190px; }
     </style>
 </head>
 <body>
     <h1>6.5 위치 속성으로 HTML 요소 배치하기</h1>
+        <!--
+            [책 내용 정리]
+            CSS에서 제공하는 속성 중에는 HTML 요소를 기본 흐름에서 벗어나서 원하는 곳에 배치할 수 있는 속성이 있다.
+            이 속성들은 요소의 위치에 관여한다고 해서 위치 속성이라고 한다.
+
+            TIP : HTML 태그의 박스 모델 성격에 따라 블록 성격이면 줄 바꿈, 
+            인라인 성격이면 수평으로 요소가 배치되는 것을 기본 흐름에 따라 배치한다고 표현한다.
+        -->   
 
     <!-- ========== 6.5.1 position 속성 ========== -->
     <section>
         <h2>6.5.1 position 속성</h2>
         <!--
             [책 내용 정리]
+            position 속성은 HTML 요소를 기본 흐름에서 벗어나 좌푯값에 따라 배치할 때 사용한다.
+
+            형식 : position:<속성값>;
+
+            사용할 수 있는 속성값은 다음과 같다.
+
+            표6-16 position 속성값(속성값 | 설명)
+            1) static | 요소를 기본 흐름에 따라 배치한다.
+            2) relative | 요소를 기본 흐름에 따라 배치하지만, 좌표 속성을 사용할 수 있다.
+            3) absolute | 요소를 기본 흐름에서 벗어나 절대적인 좌표 위치에 따라 배치한다.
+            4) fixed | 요소를 기본 흐름에서 벗어나 절대적인 좌표 위치에 따라 배치한다. 단, 스크롤해도 해당 위치에 고정되어 있다.
+            5) sticky | 요소를 static 값처럼 기본 흐름에 따라 배치하지만, 지정한 좌표의 임계점에 이르면 fixed값처럼 화면에 고정된다.
+
+            위치와 관련한 속성값은 매우 중요하므로 자세히 살펴보자.
+        -->
+        <p><a href="examples/06-05-1-t16-position-values.html">▶ 표 6-16 값 활용 예제 열기 : static (나머지 값은 예제 #1~#6)</a></p>
+        <p><a href="examples/06-05-1-t17-coordinates.html">▶ 표 6-17 값 활용 예제 열기 : top · right · bottom · left</a></p>
+
+        <!--
+            [책 내용 정리]
+            1. static 
+            position 속성값을 static으로 지정하면 아무런 변화가 없다.
+            좌표 속성을 사용할 수 없으며 위치 속성을 사용하지 않았을 때와 같다.
+
+            Note : 기본값
+            위치 속성을 사용하지 않을 때와 같다면 왜 이런 값이 존재할까?
+            바로 static과 같은 값이 기본값이기 때문이다.
+            6.1.1 기본 스타일 시트에서 웹 브라우저는 기본 스타일 시트를 가지고 있다고 했다.
+            이때 기본 스타일 시트에 정의된 속성과 값을 기본값이라고 한다.
         -->
 
-        <!-- [예제 코드] -->
+        <!--
+            [책 내용 정리]
+            2. relative
+            position 속성값을 relative로 지정하면 요소를 좌표 속성에 따라 배치할 수 있다.
+            CSS에서 사용할 수 있는 좌표 속성은 다음과 같다.
+
+            표6-17 좌표 속성(속성명 | 설명)
+            1) top | 위쪽을 기준으로 좌푯값을 지정한다.
+            2) right | 오른쪽을 기준으로 좌푯값을 지정한다.
+            3) bottom | 아래쪽을 기준으로 좌푯값을 지정한다.
+            4) left | 왼쪽을 기준으로 좌푯값을 지정한다.
+
+            좌표 속성에 따라 요소를 배치하는 원리를 이해하려면 좌표계를 알아야 한다.
+            좌표계는 요소가 웹 브라우저에 표시될 때 x축, y축, z축에 따라 요소가 배치되는 개념이다.
+            좌표계에는 항상 좌표의 기준이 되는 기준점이 존재하는데, 
+            기준점은 각각 x축, y축, z축의 좌푯값을 쉼표로 구분해 순서대로 나열한 (0, 0, 0) 형태로 작성한다.
+
+            그림 6-45 CSS의 좌표계 
+
+            기준점(0, 0, 0) -> x축
+                /      |
+            z축         y축
+        -->
+
+        <!-- [화면에 보이는 그림 6-45] 위의 글자 그림을 화면에서도 볼 수 있게 만든 것 -->
+        <div class="fig">
+            <p class="fig-title">그림 6-45 CSS의 좌표계</p>
+            <div class="fig-stage">
+                <div class="fig-dot fig45-dot"></div>
+                <div class="fig-text fig-red fig45-origin">기준점 (0, 0, 0)</div>
+                <div class="fig45-x"></div>
+                <div class="fig-text fig45-x-text">x축 → (가로)</div>
+                <div class="fig45-y"></div>
+                <div class="fig-text fig45-y-text">y축 ↓ (세로)</div>
+                <div class="fig45-z fig45-z1"></div>
+                <div class="fig45-z fig45-z2"></div>
+                <div class="fig45-z fig45-z3"></div>
+                <div class="fig-text fig45-z-text">z축 ↙ (화면에서 나를 향하는 방향,<br>요소가 겹치는 앞뒤 순서)</div>
+            </div>
+        </div>
+
+        <!--
+            [책 내용 정리] (이어서)
+            position 속성값이 relative일 때는 기준점이 요소의 왼쪽 위 모서리가 된다.
+
+            그림 6-46 relative 값의 기준점
+
+            기준점(0, 0, 0) 왼쪽 위
+                    .--------------.
+                    |              |
+                    |              |
+                    |              |
+                    |              |
+                    .--------------.
+        -->
+
+        <!-- [화면에 보이는 그림 6-46] -->
+        <div class="fig">
+            <p class="fig-title">그림 6-46 relative 값의 기준점</p>
+            <div class="fig-stage">
+                <div class="fig46-box"></div>
+                <div class="fig-dot fig46-dot"></div>
+                <div class="fig-text fig-red fig46-text">기준점 (0, 0, 0) = 요소 자신의 왼쪽 위 모서리</div>
+                <div class="fig-text fig46-text2">position:relative 인 요소</div>
+            </div>
+        </div>
+
+        <!--
+            [책 내용 정리] (이어서)
+            설명만으로는 이해하기 어려우니 예제를 살펴보자.
+            다음 코드는 div 태그 3개를 각각 가로 100px, 세로 100px로 지정하고 배경색도 서로 다르게 지정한다.
+            그리고 class 속성값이 green-box인 요소의 position 속성값을 relative로 하고, 
+            좌표 속성 중 left를 사용해 왼쪽을 기준으로 좌푯값을 지정한다.
+        -->
+
+        <!-- [6.5.1 position 속성 #1 예제 코드] -->
+        <!--
+            .box{
+                width:100px;
+                height:100px;
+            }
+            .red-box{
+                background-color:red;
+            }
+            .green-box{
+                background-color:green;
+                position:relative;
+                left:100px;
+            }
+            .blue-box{
+                background-color:blue;
+            }
+
+            <div class="box red-box"></div>
+            <div class="box green-box"></div>
+            <div class="box blue-box"></div>
+        -->
+        <p><a href="examples/06-05-1-1-relative-left.html">▶ 예제 열기 : 6.5.1 #1 relative로 왼쪽 기준 100px 이동</a></p>
+
+        <!--참고로 여기서 div의 class에 왜 box가 앞에 붙고 뒤에 색깔박스가 붙는지 이해를 못하겠습니다.-->
+        <!--지금까지 class를 사용할 때 하나의 이름만 사용했던거 같은데 2개가 가능한지에 대한 이해를 못하겠습니다.-->
+
+        <!--
+            [답]
+            1) class 속성에는 이름을 여러 개 쓸 수 있다. 이름과 이름 사이를 "공백(띄어쓰기)"으로 구분한다.
+                class="box red-box" → 이 div는 class가 2개 : box 와 red-box
+                (id는 한 요소에 하나만 쓰지만, class는 여러 개를 함께 쓸 수 있다)
+
+            2) 그래서 이 div는 .box 규칙과 .red-box 규칙을 "둘 다" 적용받는다.
+                .box{ width:100px; height:100px; }   → 크기 (세 상자 모두 똑같은 부분)
+                .red-box{ background-color:red; }    → 색 (상자마다 다른 부분)
+
+            3) 왜 이렇게 나눌까? → 같은 내용을 여러 번 쓰지 않으려고.
+                class를 하나씩만 쓰면 크기를 3번 반복해서 적어야 한다.
+                    .red-box{ width:100px; height:100px; background-color:red; }
+                    .green-box{ width:100px; height:100px; background-color:green; }
+                    .blue-box{ width:100px; height:100px; background-color:blue; }
+                공통인 크기를 .box 하나로 빼 두면, 크기를 바꿀 때 .box 한 곳만 고치면 된다.
+                (5.1.4에서 배운 "클래스는 여러 곳에서 재사용할 수 있다"의 실제 활용)
+
+            4) 순서는 상관없다. class="box red-box" 와 class="red-box box" 는 결과가 같다.
+                box를 앞에 쓴 것은 "공통 이름 → 구분하는 이름" 순서로 읽기 쉽게 하려는 습관일 뿐이다.
+
+            5) 이미 한 번 써 본 적이 있다 : 5.5 추가 예제 C의 class="btn primary"
+                그때는 .btn.primary (붙여 쓰기 = 두 class를 모두 가진 요소)로 선택했고,
+                이번에는 .box 와 .red-box 를 각각 따로 선택해서 스타일을 나눠 준 것이다.
+        -->
+
+        <!--
+            [책 내용 정리]
+            
+            그림6-47 6.5.1 position #1 의 실행결과
+
+            실행결과는 그림 6-47과 같이 표시된다.
+            요소의 왼쪽 위 모서리가 기준점이고 여기에 left 속성값 100px을 적용하므로 
+            기준점의 좌푯값이 왼쪽을 기준으로 100px 이동되어 요소가 오른쪽으로 밀려나게 된다.
+
+            앞의 코드에 top 속성을 추가해보자.
+        -->
+
+        <!-- [6.5.1 position 속성 #2 예제 코드] -->
+        <!--
+            .box{
+                width:100px;
+                height:100px;
+            }
+            .red-box{
+                background-color:red;
+            }
+            .green-box{
+                background-color:green;
+                position:relative;
+                left:100px;
+                top:100px;
+            }
+            .blue-box{
+                background-color:blue;
+            }
+
+            <div class="box red-box"></div>
+            <div class="box green-box"></div>
+            <div class="box blue-box"></div>
+        -->
+        <p><a href="examples/06-05-1-2-relative-left-top.html">▶ 예제 열기 : 6.5.1 #2 relative에 top 100px 추가</a></p>
 
         <!--
             [책 내용 정리]
 
+            그림 6-48 6.5.1 position #2 의 실행결과
+
+            이번에는 추가로 기준점이 위쪽을 기준으로 100px 이동해 요소가 아래로 밀려나게 된다.
+            이처럼 position 속성값이 relative로 지정된 요소는 원래 있던 위치(기준점)를 기준으로 좌표 속성에 따라 요소의 위치가 움직이게 된다.
+        -->
+
+        <!--
+            [책 내용 정리]
+            3. absolute
+            position 속성값을 absolute로 지정하면 relative와 마찬가지로 좌표 속성에 따라 요소를 배치할 수 있다.
+            다만, absolute는 요소가 기본 흐름에서 벗어나고(표 6-16) 기준점도 다르다.
+            relative일 때는 기준점이 요소의 왼쪽 위 모서리이지만, absolute일 때는 웹 브라우저의 왼쪽 위 모서리이다.
+
+            그림 6-49 absolute 값의 기준점
+        -->
+
+        <!-- [화면에 보이는 그림 6-49] -->
+        <div class="fig">
+            <p class="fig-title">그림 6-49 absolute 값의 기준점</p>
+            <div class="fig-stage">
+                <div class="fig49-bar">웹 브라우저</div>
+                <div class="fig-dot fig49-dot"></div>
+                <div class="fig-text fig-red fig49-text">기준점 (0, 0, 0) = 웹 브라우저의 왼쪽 위 모서리</div>
+                <div class="fig-text fig49-text2">요소가 어디에 있든 기준점은 브라우저 왼쪽 위</div>
+                <div class="fig49-box"></div>
+            </div>
+        </div>
+
+        <!--
+            [책 내용 정리] (이어서)
+            웹 브라우저는 기본 스타일 시트에 따라 body 태그에 margin 속성이 적용되어 있다.
+            그래서 relative.html 파일의 실행결과를 보면 요소와 웹 브라우저 사이에 여백이 있다.
+            그런데 absolute 값의 기준점은 웹 브라우저의 왼쪽 위 모서리이므로 웹 브라우저에서 표시될 때 기준점이 헷갈리지 않도록
+            body 태그의 margin 속성값을 0으로 지정하겠다.
+            그리고 position 속성값을 relative에서 absolute로 바꾸면 전혀 다르게 동작한다.
+        -->
+
+        <!-- [6.5.1 position 속성 #3 예제 코드] -->
+        <!--
+            body{
+                margin:0;
+            }
+            .box{
+                width:100px;
+                height:100px;
+            }
+            .red-box{
+                background-color:red;
+            }
+            .green-box{
+                background-color:green;
+                position:absolute;
+                left:100px;
+            }
+            .blue-box{
+                background-color:blue;
+            }
+
+            <div class="box red-box"></div>
+            <div class="box green-box"></div>
+            <div class="box blue-box"></div>
+        -->
+        <p><a href="examples/06-05-1-3-absolute-left.html">▶ 예제 열기 : 6.5.1 #3 absolute로 바꾸면 파란 상자가 올라온다</a></p>
+
+        <!--
+            [책 내용 정리]
+            
+            그림 6-50 6.5.1 position #3의 실행결과
+
+            relative 값일 때는 요소가 이동하더라도 요소가 원래 위치에 있는 것처럼 유지된다.
+            하지만 absolute 값일 때는 요소를 움직이면 요소가 원래 있던 공간은 빈 공간으로 인식된다.
+            그래서 파란색 요소가 초록색 요소가 원래 있던 위치로 올라온다.
+
+            그런데 초록색 요소만 보면 이동한 위치가 position 속성값이 relative일 때와 다르지 않다.
+            absolute는 기준점이 웹 브라우저의 왼쪽 위라고 했는데,
+            왜 빨간색 요소 옆으로 가지 않고 relative 때처럼 원래 위치에서 오른쪽으로만 이동했을까?
+
+            그 이유는 position 속성값이 absolute일 때 top이나 bottom 속성을 지정하지 않으면
+            left나 right 속성은 원래 위치에서 x축(가로) 방향으로만 움직이기 때문이다.
+            그럼 여기에 top 속성을 추가해 어떻게 달라지는지 확인해 보자.
+        -->
+
+        <!-- [6.5.1 position 속성 #4 예제 코드] -->
+        <!--
+            body{
+                margin:0;
+            }
+            .box{
+                width:100px;
+                height:100px;
+            }
+            .red-box{
+                background-color:red;
+            }
+            .green-box{
+                background-color:green;
+                position:absolute;
+                left:100px;
+                top:100px;
+            }
+            .blue-box{
+                background-color:blue;
+            }
+
+            <div class="box red-box"></div>
+            <div class="box green-box"></div>
+            <div class="box blue-box"></div>
+        -->
+        <p><a href="examples/06-05-1-4-absolute-left-top.html">▶ 예제 열기 : 6.5.1 #4 absolute에 top 100px 추가</a></p>
+
+        <!--
+            [책 내용 정리]
+
+            그림 6-51 6.5.1 position #4 실행결과
+
+            실행결과를 보면 이전과 달라진 것이 없어 보인다.
+            그러나 실제로는 top 속성이 사용되어 기준점이 아래로 이동되었다.
+            position 속성값이 relative일 때 top 속성을 적용한 예제에서 
+            초록색 요소가 파란색 요소 옆으로 내려간 것과 비교해 보면 차이점을 확실히 알 수 있다.
+
+            [보충] absolute의 기준점은 정확히는 "position 속성값이 static이 아닌 가장 가까운 부모 요소"의 왼쪽 위 모서리이다.
+            그런 부모가 없을 때 웹 브라우저의 왼쪽 위가 기준이 된다. (책 예제는 그런 부모가 없는 경우)
+            그래서 실무에서는 부모에 position:relative, 자식에 position:absolute 를 함께 쓰는 경우가 많다.
+        -->
+
+        <!--
+            [책 내용 정리]
+            4. fixed
+            position 속성값을 fixed로 지정하면 해당 요소는 지정된 위치에 고정된다.
+            실행하면 absolute와 똑같이 작동하는 것처럼 보이지만, 스크롤했을 때 차이가 나타난다.
+            기존 코드에서 position 속성값을 fixed로 적용하고, body 태그의 높이를 크게 지정해 웹 브라우저에서 스크롤할 수 있게 만들어 보자.
+        -->
+
+        <!-- [6.5.1 position 속성 #5 예제 코드] -->
+        <!--
+            body{
+                margin:0;
+                height:4000px;
+            }
+            .box{
+                width:100px;
+                height:100px;
+            }
+            .red-box{
+                background-color:red;
+            }
+            .green-box{
+                background-color:green;
+                position:fixed;
+                left:100px;
+                top:100px;
+            }
+            .blue-box{
+                background-color:blue;
+            }
+
+            <div class="box red-box"></div>
+            <div class="box green-box"></div>
+            <div class="box blue-box"></div>
+        -->
+        <p><a href="examples/06-05-1-5-fixed.html">▶ 예제 열기 : 6.5.1 #5 fixed는 스크롤해도 고정</a></p>
+
+        <!--
+            [책 내용 정리]
+
+            그림 6-52 6.5.1 position #5 실행결과
+
+            코드를 실행해 보면 fixed 값이 설정된 요소는 웹 브라우저를 스크롤하더라도 항상 같은 위치에 있음을 확인할 수 있다.
+        -->
+
+        <!--
+            [책 내용 정리]
+            5. sticky
+            position 속성값이 sticky일 때는 스크롤하는 중에 일정 지점(임계점)이 되면 요소가 fixed 값처럼 작동한다.
+            기존 코드에서 초록색 요소의 position 속성값을 sticky로 바꾸고 좌표 속성은 top 속성값만 0으로 지정한다.
+        -->
+
+        <!-- [6.5.1 position 속성 #6 예제 코드] -->
+        <!--
+            body{
+                margin:0;
+                height:4000px;
+            }
+            .box{
+                width:100px;
+                height:100px;
+            }
+            .red-box{
+                background-color:red;
+            }
+            .green-box{
+                background-color:green;
+                position:sticky;
+                top:0px;
+            }
+            .blue-box{
+                background-color:blue;
+            }
+
+            <div class="box red-box"></div>
+            <div class="box green-box"></div>
+            <div class="box blue-box"></div>
+        -->
+        <p><a href="examples/06-05-1-6-sticky.html">▶ 예제 열기 : 6.5.1 #6 sticky는 임계점에서 고정</a></p>
+
+        <!--
+            [책 내용 정리]
+            
+            그림 6-53 6.5.1 position #6의 실행결과
+
+            실행결과를 보면 요소들이 static 값일 때처럼 표시된다.
+            그러나 웹 브라우저를 스크롤해 보면 화면에서 사라지는 빨간색과 파란색 요소와 다르게 초록색 요소는 top 속성값이 0인 위치에 고정되어 있다.
+
+            Note sticky 사용 시 유의사항
+            sticky 값은 W3C에서 초안(working draft) 상태이므로 정식 표준은 아니다.
+            그래서 구형 웹 브라우저에서는 지원하지 않으며 IE 11에서도 지원하지 않는다.
+            하지만 최신 웹 브라우저에서는 아주 유용하게 사용할 수 있어서 소개한다.
+
+            [보충] 지금은 크롬, 엣지, 사파리, 파이어폭스 최신 버전에서 모두 sticky를 지원한다.
+        -->
+
+        <!--
+            [책 내용 정리]
+            6. z-index 속성
+            z-index 속성을 사용하면 position 속성으로 배치한 요소의 z축 위치를 결정할 수 있다.
+            속성값으로는 하나의 정숫값이 온다.
+
+            형식 : z-index:<정숫값>;
+
+            position 속성이 static 값이 아닐 때는 좌표 속성에 따라 요소를 배치할 수 있다.
+            그런데 이때 요소와 요소가 겹치는 문제가 발생할 수 있다. 이를 예제로 살펴보자.
+            다음 예제에서는 빨간색 요소의 position 속성값을 relative로, 초록색 요소의 position 속성값을 absolute로 적용한다.
+        -->
+
+        <!-- [6.5.1 position 속성 #7 예제 코드] -->
+        <!--
+            .box{
+                width:100px;
+                height:100px;
+            }
+            .red-box{
+                background-color:red;
+                position:relative;
+            }
+            .green-box{
+                background-color:green;
+                position:absolute;
+                left:0;
+                top:0;
+            }
+
+            <div class="box red-box"></div>
+            <div class="box green-box"></div>
+        -->
+        <p><a href="examples/06-05-1-7-overlap.html">▶ 예제 열기 : 6.5.1 #7 position으로 배치한 요소가 겹칠 때</a></p>
+
+        <!--
+            [책 내용 정리]
+
+            그림 6-54 6.5.1 position #7 실행결과
+
+            코드를 실행하면 초록색 요소가 빨간색 요소보다 위에 표시된다.
+            position 속성으로 요소들이 배치되면 나중에 작성된 요소가 앞에 표시되어서 그렇다.
+            이때 요소들의 앞뒤 배치를 바꾸고 싶다면 z축 값을 지정하는 z-index 속성을 사용한다.
+            속성값의 숫자가 클수록 요소가 더 앞쪽에 배치된다.
+            모든 요소는 기본으로 z-index 속성값이 0이므로 0보다 크게 설정하면 된다.
+        -->
+
+        <!-- [6.5.1 position 속성 #8 예제 코드] -->
+        <!--
+            .box{
+                width:100px;
+                height:100px;
+            }
+            .red-box{
+                background-color:red;
+                position:relative;
+                z-index:10;
+            }
+            .green-box{
+                background-color:green;
+                position:absolute;
+                left:0;
+                top:0;
+            }
+
+            <div class="box red-box"></div>
+            <div class="box green-box"></div>
+        -->
+        <p><a href="examples/06-05-1-8-z-index.html">▶ 예제 열기 : 6.5.1 #8 z-index로 빨간 상자를 앞으로</a></p>
+
+        <!--
+            [책 내용 정리]
+
+            그림 6-55 6.5.1 position #8 실행결과
+
+            수코딩의 조언
+            요소를 원하는 위치에 배치하고 싶을 때 position 속성은 아주 효과적이다.
+            그래서 초보자가 코드를 작성할 때 화면의 모든 구성 요소를 position 속성으로 배치하는 경우가 종종 있다.
+            하지만 이는 잘못된 코딩 습관이다.
+            모든 요소는 기본 흐름을 유지하면서 정말 필요한 대상에만 position 속성을 사용해야 한다.
         -->
 
     </section>
@@ -37,13 +713,309 @@
         <h2>6.5.2 float 속성</h2>
         <!--
             [책 내용 정리]
+            요소를 화면에 배치하는 또 다른 방법으로는 float 속성이 있다.
+
+            형식 : float:<속성값>;
+
+            표 6-18 float 속성값(속성값 | 설명)
+            1) none : float 속성을 적용하지 않는다.
+            2) left : 대상 요소를 공중에 띄워 왼쪽에 배치하면서 다음에 오는 요소를 주변에 자연스럽게 배치한다.
+            3) right : 대상 요소를 공중에 띄워 오른쪽에 배치하면서 다음에 오는 요소를 주변에 자연스럽게 배치한다.
+
+            float는 우리말로 '뜨다, 떠가다'인데, 
+            실제로 float 속성은 대상 요소를 공중에 띄워 다음에 오는 요소를 주변에 자연스럽게 배치하기 위한 용도로 사용한다.
+            float 속성은 보통 다음과 같은 상황에서 사용할 수 있다.
         -->
 
-        <!-- [예제 코드] -->
+        <!--
+            [책 내용 정리]
+            1. 이미지 요소와 텍스트 요소 배치하기
+            이미지 요소와 텍스트 요소가 함께 사용될 때 float 속성의 특징을 적용하면 다음과 같은 레이아웃을 만들 수 있다.
+        -->
+
+        <!-- [6.5.2 float 속성 #1 예제 코드] -->
+        <!--
+            img{
+                float:left;
+                margin-right:1rem;
+            }
+
+            <img src="images/coffee.jpg" alt="커피">
+            <p>Lorem ipsum dolor sit amet, ... (글이 이미지 옆으로 흐르는 모습이 보이도록 3~4줄 이상)</p>
+        -->
+        <p><a href="examples/06-05-2-1-float-image.html">▶ 예제 열기 : 6.5.2 #1 이미지에 float:left → 글이 옆으로 흐른다</a></p>
 
         <!--
             [책 내용 정리]
 
+            그림 6-56 6.5.2 float #1 실행결과
+
+            실행결과를 보면 float 속성값을 left로 지정한 이미지 요소는 왼쪽으로 배치되고,
+            다음 요소인 p 태그로 작성한 텍스트는 이미지 요소 주변으로 자연스럽게 배치된다.
+
+            반대로 이미지 요소에 float 속성값을 right로 적용하면 이미지 요소가 오른쪽에 배치되고
+            텍스트 요소는 이미지 요소 주변을 흐르는 형태로 배치된다.
+
+            그림 6-57 이미지 요소에 float 속성값을 right로 지정했을 때 실행결과
+        -->
+        <p><a href="examples/06-05-2-t18-float-values.html">▶ 표 6-18 값 활용 예제 열기 : none · left · right (그림 6-57 이미지에 float:right 포함)</a></p>
+
+        <!--
+            [책 내용 정리]
+            2. 블록 성격 요소를 인라인 성격 요소처럼 배치하기
+            float 속성의 작동 원리를 이용해 블록 성격 요소를 인라인 성격 요소처럼 배치할 수 있다.
+        -->
+
+        <!-- [6.5.2 float 속성 #2 예제 코드] -->
+        <!--
+            div{
+                color:white;
+            }
+            .red-box{
+                background-color:red;
+            }
+            .blue-box{
+                background-color:blue;
+            }
+
+            <div class="red-box">red-box</div>
+            <div class="blue-box">blue-box</div>
+        -->
+        <p><a href="examples/06-05-2-2-block-default.html">▶ 예제 열기 : 6.5.2 #2 float 적용 전 (블록은 한 줄 전체)</a></p>
+
+        <!--
+            [책 내용 정리]
+
+            그림 6-58 6.5.2 float #2 실행결과
+
+            div 태그는 블록 성격이라서 width 속성을 따로 사용하지 않아도 그림처럼 가로 한 줄을 전부 차지한다.
+            이 상태에서 빨간색 요소의 float 속성값을 left로 지정해 보자.
+        -->
+
+        <!-- [6.5.2 float 속성 #3 예제 코드] -->
+        <!--
+            div{
+                color:white;
+            }
+            .red-box{
+                background-color:red;
+                float:left;
+            }
+            .blue-box{
+                background-color:blue;
+            }
+
+            <div class="red-box">red-box</div>
+            <div class="blue-box">blue-box</div>
+        -->
+        <p><a href="examples/06-05-2-3-float-one.html">▶ 예제 열기 : 6.5.2 #3 빨간 요소에만 float:left</a></p>
+
+        <!--
+            [책 내용 정리]
+
+            그림 6-59 6.5.2 float #3 실행결과
+            
+            화면으로는 빨간색 요소와 파란색 요소가 나란히 배치된 것처럼 보이지만,
+            개발자 도구로 확인해 보면 파란색 요소 일부가 빨간색 요소 밑에 깔려 있다.
+
+            그림 6-60 개발자 도구로 요소 배치 확인
+        -->
+
+        <!-- [화면에 보이는 그림 6-60] -->
+        <div class="fig">
+            <p class="fig-title">그림 6-60 개발자 도구로 요소 배치 확인</p>
+            <div class="fig-stage">
+                <div class="fig-text fig60-text">파란 요소는 한 줄 전체를 차지한다<br>(빨간 요소 밑에도 파란 배경이 깔려 있다)</div>
+                <div class="fig60-blue"></div>
+                <div class="fig60-red">red-box</div>
+                <div class="fig-text fig60-blue-text">blue-box</div>
+                <div class="fig-text fig-red fig60-text2">흰 점선 = 공중에 뜬 빨간 요소<br>파란 요소의 "글자"만 옆으로 밀려났다</div>
+            </div>
+        </div>
+
+        <!--
+            [책 내용 정리] (이어서)
+            이렇게 작동하는 것은 float 속성이 적용 대상을 공중에 띄워 배치하기 때문에 대상이 있던 위치를 빈 공간으로 인식해서 그렇다.
+            그래서 파란색 요소는 마치 빨간색 요소가 없는 것처럼 인식하고 해당 공간을 파란색 요소의 배경이 차지한다.
+            다만, 다음에 오는 요소를 대상 요소 주변에 흐르듯이 배치한다는 float 속성의 특징 때문에 
+            blue-box라는 글씨는 빨간색 요소의 옆으로 배치될 뿐이다.
+
+            그리고 float 속성이 적용된 대상은 별도로 width 속성이 지정되지 않으면 요소가 가지고 있는 콘텐츠만큼 너비가 자동으로 조정된다.
+            그래서 빨간색 요소는 원래 가로 한 줄을 다 차지하는 너비였지만, red-box 텍스트가 차지한 너비만큼으로 줄어들었다.
+
+            이 특징을 이용해 블록 성격 요소를 한 줄로 배치할 수 있다.
+            파란색 요소에도 float 속성을 적용해 빨간색 요소와 마찬가지로 공중에 띄우면 된다.
+            즉, float 속성이 적용된 대상끼리는 서로의 위치를 제대로 인식할 수 있다.
+        -->
+
+        <!-- [6.5.2 float 속성 #4 예제 코드] -->
+        <!--
+            div{
+                color:white;
+            }
+            .red-box{
+                background-color:red;
+                float:left;
+            }
+            .blue-box{
+                background-color:blue;
+                float:left;
+            }
+
+            <div class="red-box">red-box</div>
+            <div class="blue-box">blue-box</div>
+        -->
+        <p><a href="examples/06-05-2-4-float-both.html">▶ 예제 열기 : 6.5.2 #4 두 요소 모두 float:left → 한 줄로 나란히</a></p>
+
+        <!--
+            [책 내용 정리]
+
+            그림 6-61 6.5.2 float #4 실행결과
+
+            두 요소는 텍스트가 차지한 크기만큼 너비가 조정되어 한 줄로 나란히 배치된다.
+            이렇게 float 속성으로 블록 성격 요소를 인라인 성격 요소처럼 한 줄로 배치할 수 있다.
+        -->
+
+        <!--
+            [책 내용 정리]
+            3. float 속성 사용 시 문제점
+
+            float 속성을 사용할 때 몇 가지 주의할 점이 있다.
+            div 태그로 작성된 빨간색 요소와 초록색 요소가 있다고 해보자.
+            이 상태에서 빨간색 요소의 float 속성값을 left로 지정하면 실행결과가 다음 그림의 오른쪽처럼 바뀐다.
+
+            그림 6-62 float 속성 사용 예시
+
+            오른쪽 그림을 보면 초록색 요소가 보이지 않는다.
+            초록색 요소는 어디로 사라졌을까?
+            개발자 도구로 보면 초록색 요소는 빨간색 요소 밑에 들어가 있다.
+
+            그림 6-63 개발자 도구로 초록색 요소 확인
+        -->
+
+        <!-- [화면에 보이는 그림 6-62 · 6-63] -->
+        <div class="fig">
+            <p class="fig-title">그림 6-62 float 속성 사용 예시 · 그림 6-63 개발자 도구로 초록색 요소 확인</p>
+            <div class="fig-stage">
+                <div class="fig-text fig62-t1">① float 적용 전</div>
+                <div class="fig62-box fig62-red1"></div>
+                <div class="fig62-box fig62-green1"></div>
+                <div class="fig-text fig62-t2">② 빨강에 float:left</div>
+                <div class="fig62-box fig62-red2"></div>
+                <div class="fig-text fig62-n2">초록 요소가<br>보이지 않는다</div>
+                <div class="fig-text fig62-t3">③ 개발자 도구로 보면</div>
+                <div class="fig62-box fig62-red3"></div>
+                <div class="fig62-box fig62-green3"></div>
+                <div class="fig-text fig-red fig62-n3">초록 점선 = 빨간 요소<br>밑에 들어간 초록 요소</div>
+            </div>
+        </div>
+        <p><a href="examples/06-05-2-x1-float-problem.html">▶ 보충 예제 열기 : 그림 6-62 · 6-63 빨간 요소에 float:left → 초록 요소가 밑으로 들어간다</a></p>
+
+        <!--
+            [책 내용 정리] (이어서)
+            이런 결과가 나오는 이유는 앞에서 설명했듯이 float 속성이 적용 대상의 원래 위치를 보정하지 않기 때문이다.
+            이러한 특징은 다음과 같은 레이아웃을 만들 때 더 도드라진다.
+
+            그림 6-64 만들려는 레이아웃
+        -->
+
+        <!-- [화면에 보이는 그림 6-64] -->
+        <div class="fig">
+            <p class="fig-title">그림 6-64 만들려는 레이아웃</p>
+            <div class="fig-stage">
+                <div class="fig-text fig64-text">회색 부모(.container) 안에 빨강·파랑 상자를 나란히</div>
+                <div class="fig64-container"></div>
+                <div class="fig64-red"></div>
+                <div class="fig64-blue"></div>
+                <div class="fig-text fig64-text2">부모가 두 상자를 감싸고 있어야 한다</div>
+            </div>
+        </div>
+
+        <!--
+            [책 내용 정리] (이어서)
+            그림과 같은 레이아웃을 만들기 위해 다음 코드를 작성한다.
+        -->
+
+        <!-- [6.5.2 float 속성 #5 예제 코드] -->
+        <!--
+            .container{
+                width:400px;
+                padding:1rem;
+                margin:0 auto;
+                border:1px solid black;
+                background-color:#ccc;
+            }
+            .box{
+                width:100px;
+                height:100px;
+            }
+            .red-box{
+                background-color:red;
+            }
+            .blue-box{
+                background-color:blue;
+            }
+
+            <div class="container">
+                <div class="box red-box"></div>
+                <div class="box blue-box"></div>
+            </div>
+        -->
+        <p><a href="examples/06-05-2-5-container-default.html">▶ 예제 열기 : 6.5.2 #5 부모 안의 두 상자 (float 적용 전)</a></p>
+
+        <!--
+            [책 내용 정리]
+
+            그림 6-65 6.5.2 float #5 실행결과
+
+            코드를 실행하면 웹 브라우저에 그림과 같이 표시된다.
+            이 상태에서 빨간색 요소와 파란색 요소를 float 속성으로 나란히 배치해보자.
+        -->
+
+        <!-- [6.5.2 float 속성 #6 예제 코드] -->
+        <!--
+            .container{
+                width:400px;
+                padding:1rem;
+                margin:0 auto;
+                border:1px solid black;
+                background-color:#ccc;
+            }
+            .box{
+                width:100px;
+                height:100px;
+                float:left;
+            }
+            .red-box{
+                background-color:red;
+            }
+            .blue-box{
+                background-color:blue;
+            }
+
+            <div class="container">
+                <div class="box red-box"></div>
+                <div class="box blue-box"></div>
+            </div>
+        -->
+        <p><a href="examples/06-05-2-6-container-float.html">▶ 예제 열기 : 6.5.2 #6 상자에 float:left → 부모가 자식을 인식하지 못한다</a></p>
+
+        <!--
+            [책 내용 정리]
+
+            그림 6-66 6.5.2 float #6 실행결과
+
+            예상과 달리 부모 요소가 자식인 빨간색과 파란색 요소의 공간을 제대로 인식하지 못하고 있다.
+            즉, float 속성을 적용하면 해당 자식 요소를 부모 요소가 제대로 인식하지 못한다.
+            바로 이런 현상 때문에 웹 페이지의 레이아웃을 구성할 때 예기치 못한 문제가 발생할 수 있다.
+            이를 해결하는 방법은 두 가지이다.
+            clear 속성을 사용하거나 overflow 속성을 사용하는 것이다.
+
+            [보충] overflow로 해결하는 방법 : 부모 요소에 overflow:hidden; 을 주면 부모가 float 자식의 높이를 인식한다.
+            (책은 clear만 자세히 다룬다. overflow는 6.4.6 예제에서 overflow:scroll 로 한 번 써 본 속성)
+
+            [보충] 지금 실무에서는 요소를 나란히 놓을 때 float 대신 7장에서 배울 flex를 주로 쓴다.
+            float는 "글이 이미지 옆으로 흐르게" 하는 본래 용도로 주로 남아 있다.
         -->
 
     </section>
@@ -53,15 +1025,191 @@
         <h2>6.5.3 clear 속성</h2>
         <!--
             [책 내용 정리]
-        -->
+            clear 속성은 float 속성을 해제할 때 사용하는 속성이다.
+            앞에서 알아본 float 속성에서 문제가 발생하는 원인은 float 속성이 대상 요소의 다음 요소에 영향을 주기 때문이다.
+            따라서 영향을 주지 않도록 float 속성을 해제해야 한다.
 
-        <!-- [예제 코드] -->
+            형식 : clear:<속성값>;
+
+            사용하는 속성값은 다음과 같다.
+
+            표6-19 clear 속성값(속성값 | 설명)
+            1) left : float 속성의 left 값을 해제한다.
+            2) right : float 속성의 right 값을 해제한다.
+            3) both : float 속성의 left와 right 값을 모두 해제한다.
+
+            clear 속성은 float 속성이 마지막으로 적용된 요소 다음에 사용한다.
+            예제 코드를 보면서 사용 방법을 알아보자.
+        -->
+        <p><a href="examples/06-05-3-t19-clear-values.html">▶ 표 6-19 값 활용 예제 열기 : left · right · both</a></p>
+
+        <!-- [6.5.3 clear 속성 #1 예제 코드] -->
+        <!--
+            .box{
+                width:100px;
+                height:100px;
+            }
+            .red-box{
+                background-color:red;
+                float:left;
+            }
+            .green-box{
+                background-color:green;
+                float:left;
+            }
+            .blue-box{
+                background-color:blue;
+            }
+
+            <div class="box red-box"></div>
+            <div class="box green-box"></div>
+            <div class="box blue-box"></div>
+        -->
+        <p><a href="examples/06-05-3-1-clear-problem.html">▶ 예제 열기 : 6.5.3 #1 파란 요소가 빨간 요소 밑으로 들어간다</a></p>
 
         <!--
             [책 내용 정리]
 
+            그림 6-67 6.5.3 clear #1 실행결과
+
+            코드에서 파란색 요소만 float 속성을 적용하지 않았다.
+            실행결과를 개발자 도구로 살펴보면 그림처럼 표시된다.
+            파란색 요소가 사라진 것이 아니라 빨간색 요소 밑에 있다.
+            float 속성이 적용된 요소는 자신의 원래 위치를 보장받지 못하기 때문이다.
+
+            파란색 요소를 정상적으로 보이게 하려면 파란색 요소 바로 전에 있는 초록색 요소에 적용된 float 속성을 해제해야 한다.
+            다음 코드처럼 파란색 요소에 clear 속성을 추가한다.
+            이때 초록색 요소의 float 속성값이 left이니 clear 속성에도 left 값을 적용한다.
         -->
 
+        <!-- [6.5.3 clear 속성 #2 예제 코드] -->
+        <!--
+            .box{
+                width:100px;
+                height:100px;
+            }
+            .red-box{
+                background-color:red;
+                float:left;
+            }
+            .green-box{
+                background-color:green;
+                float:left;
+            }
+            .blue-box{
+                background-color:blue;
+                clear:left;
+            }
+
+            <div class="box red-box"></div>
+            <div class="box green-box"></div>
+            <div class="box blue-box"></div>
+        -->
+        <p><a href="examples/06-05-3-2-clear-left.html">▶ 예제 열기 : 6.5.3 #2 파란 요소에 clear:left</a></p>
+
+        <!--
+            [책 내용 정리]
+
+            그림 6-68 6.5.3 clear #2 실행결과
+
+            이제 파란색 요소는 다른 요소의 float 속성에 영향을 받지 않아 정상적으로 표시된다.
+
+            만약 그림 6-64처럼 자식 요소가 부모 요소에 감싸져 있는 형태라면 ::after 가상 요소 선택자로 clear 속성을 적용할 수도 있다.
+        -->
+
+        <!-- [6.5.3 clear 속성 #3 예제 코드] -->
+        <!--
+            .parent::after{
+                content:""; /* 빈 콘텐츠를 만든다. */
+                display:block; /* 박스 모델 성격을 블록 성격으로 변경한다. */
+                clear:left; /* clear 속성으로 float 속성의 left 값을 해제한다. */
+            }
+        -->
+        <p><a href="examples/06-05-3-3-clear-after.html">▶ 예제 열기 : 6.5.3 #3 부모::after 로 clear 적용하는 형식</a></p>
+
+        <!--
+            [책 내용 정리]
+
+            이 방식으로 float-ex1.html 파일(6.5.2 float #5)의 문제를 해결해 보자.
+        -->
+
+        <!-- [6.5.3 clear 속성 #4 예제 코드] -->
+        <!--
+            .container{
+                width:400px;
+                padding:1rem;
+                margin:0 auto;
+                border:1px solid black;
+                background-color:#ccc;
+            }
+            .container::after{
+                content:"";
+                display:block;
+                clear:both;
+            }
+            .box{
+                width:100px;
+                height:100px;
+                float:left;
+            }
+            .red-box{
+                background-color:red;
+            }
+            .blue-box{
+                background-color:blue;
+            }
+
+            <div class="container">
+                <div class="box red-box"></div>
+                <div class="box blue-box"></div>
+            </div>
+        -->
+        <p><a href="examples/06-05-3-4-clear-container.html">▶ 예제 열기 : 6.5.3 #4 .container::after 로 부모가 자식을 인식하게</a></p>
+        
+        <!--
+            [책 내용 정리]
+
+            그림 6-69 6.5.3 clear #4 실행결과 
+
+            코드를 실행해 보면 부모 요소가 자식 요소를 제대로 인식한다.
+        -->
+    </section>
+    <!-- ========== 6.5 핵심 정리 ========== -->
+    <section>
+        <h2>📌 6.5 핵심 정리</h2>
+        <!--
+            [핵심 키워드]
+            - 위치 속성 : 요소를 기본 흐름(블록은 줄 바꿈, 인라인은 수평 배치)에서 벗어나 원하는 곳에 배치하는 속성
+            - position : 좌푯값에 따라 배치 (static, relative, absolute, fixed, sticky)
+            - 좌표 속성 : top, right, bottom, left — "그쪽 기준에서 떨어지는 거리"
+            - 기준점 : relative는 요소 자신의 왼쪽 위, absolute는 웹 브라우저의 왼쪽 위
+            - z-index : 겹친 요소의 앞뒤 순서, 정숫값이 클수록 앞 (기본 0)
+            - float : 요소를 공중에 띄워 왼쪽·오른쪽에 배치하고 다음 요소를 주변에 흐르게 함 (none, left, right)
+            - clear : float 속성을 해제 (left, right, both)
+
+            [이것만 기억하기]
+            1. position 속성값 5가지
+                - static : 기본값, 좌표 속성을 쓸 수 없다
+                - relative : 원래 자리 기준으로 이동, 원래 자리는 그대로 남는다
+                - absolute : 기본 흐름에서 빠진다 → 뒤 요소가 그 자리로 올라온다, 기준은 브라우저 왼쪽 위
+                - fixed : absolute와 같지만 스크롤해도 화면에 고정
+                - sticky : 평소엔 static처럼, 임계점(top:0 등)에 닿으면 fixed처럼 고정
+            2. absolute의 정확한 기준 = position이 static이 아닌 가장 가까운 부모 (없으면 브라우저)
+                → 실무에서는 부모에 relative, 자식에 absolute 를 함께 쓴다
+            3. absolute에서 top·bottom 없이 left만 쓰면 원래 위치에서 가로로만 움직인다
+            4. position으로 배치한 요소가 겹치면 나중에 작성한 요소가 앞 → 순서를 바꾸려면 z-index
+                예) .red-box{ position:relative; z-index:10; }
+            5. 모든 요소를 position으로 배치하지 않는다. 기본 흐름을 유지하고 꼭 필요한 요소에만 쓴다 (수코딩의 조언)
+            6. float의 특징 3가지
+                - 다음에 오는 요소의 "내용(글자)"이 float 요소 주변으로 흐른다
+                - width가 없으면 콘텐츠만큼 너비가 줄어든다
+                - 원래 자리를 빈 공간으로 인식시킨다 → 다음 요소가 밑으로 들어가고, 부모는 자식의 높이를 인식하지 못한다
+            7. float 문제 해결 = clear
+                - 다음 요소에 clear:left / right / both
+                - 부모로 감싼 형태 : 부모::after{ content:""; display:block; clear:both; }
+                - (보충) 부모에 overflow:hidden; 을 주는 방법도 있다
+            8. class는 띄어 써서 여러 개 쓸 수 있다 : class="box red-box" → 공통(.box 크기)과 구분(.red-box 색)을 나눠서 반복을 줄인다
+        -->
     </section>
 </body>
 </html>
