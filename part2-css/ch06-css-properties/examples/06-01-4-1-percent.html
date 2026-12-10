@@ -8,8 +8,16 @@
         6.1.4 #1 % 단위
         교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
         06-01-css-features.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 06-01-css-features.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제(두 가로선 사이) → 가로선 → 책 내용(실행 결과 설명)
+        ※ 예제 CSS 가 class 선택자를 쓰기 때문에, 책 내용의 글은 그 규칙에 걸리지 않는 p 태그에 담았다.
     -->
     <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
         .parent{
             font-size:16px;
         }
@@ -19,19 +27,109 @@
         .child-to-child{
             font-size:80%; /* 12.8px(부모 font-size 크기) * 0.8 = 10.24px */
         }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분 ▼▼▼ */
+        /* 책 내용 영역 : 예제의 class 규칙과 겹치지 않게 글은 p 태그에 담고(상자는 section, 표는 table), class 이름은 모두 note 로 시작했다 */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-sub{
+            margin:15px 0 5px 0;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
     </style>
 </head>
 <body>
-    <!-- 이 페이지가 어느 절의 예제인지 알려 주는 안내 (예제 CSS 규칙에 해당하지 않는 header 태그 사용) -->
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
     <header>
         📘 6.1 CSS의 특징 살펴보기 &gt; 6.1.4 단위 &gt; 예제 #1<br>
         (06-01-css-features.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
     </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 06-01-css-features.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>CSS 속성에는 다양한 단위의 값을 사용할 수 있는데, 단위는 절대 단위와 상대 단위로 나뉜다.<br>
+            절대 단위는 어떤 환경이라도 동일한 크기로 보이는 단위를 말하고,<br>
+            상대 단위는 부모 요소 또는 웹 브라우저의 창 크기에 따라 상대적으로 결정되는 단위를 말한다.<br>
+            앞으로 자주 사용하게 될 CSS 단위를 살펴보자.</p>
+        <h4 class="note-sub">1. 절대 단위</h4>
+        <p>절대 단위는 px(pixel) 한 가지로, 모니터의 화면을 구성하는 사각형 1개의 크기를 의미한다.<br>
+            CSS에서 사용할 수 있는 크기 단위 중 가장 기본이다.<br>
+            웹 브라우저에서 다른 단위로 값을 지정하더라도 결국 px 단위로 환산되어 계산된다.</p>
+        <h4 class="note-sub">2. 상대 단위</h4>
+        <p>CSS에서 자주 사용하는 상대 단위는 다음과 같다.</p>
+        <table class="note-table">
+            <caption>표 6-2 단위</caption>
+            <tr><th>단위</th><th>설명</th></tr>
+            <tr><td>%</td><td>해당 속성의 상위 요소 속성값에 상대적인 크기를 가진다.</td></tr>
+            <tr><td>em</td><td>부모 요소의 텍스트 크기에 상대적인 크기를 가진다.</td></tr>
+            <tr><td>rem</td><td>html 태그의 텍스트 크기에 상대적인 크기를 가진다.</td></tr>
+            <tr><td>vw</td><td>뷰포트의 너비를 기준으로 상대적인 크기를 가진다.</td></tr>
+            <tr><td>vh</td><td>뷰포트의 높이를 기준으로 상대적인 크기를 가진다.</td></tr>
+        </table>
+        <p>각 단위의 사용법은 font-size 속성을 예시로 설명한다.<br>
+            font-size 속성은 텍스트 크기를 지정하는 속성이다.</p>
+        <h4 class="note-sub">1) %</h4>
+        <p>% 단위는 부모 요소의 속성값에 따라 상대적인 크기를 가진다.<br>
+            그래서 어떤 속성을 사용했는지에 따라 기준이 다르게 잡힌다.<br>
+            만약 다음과 같이 자식 요소의 font-size 속성값을 80%라고 지정했다면<br>
+            자식 요소는 부모 요소 font-size 속성값의 80%에 해당하는 크기로 설정된다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
     <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
     <div class="parent">parent : 16px
         <div class="child">child : 부모 16px × 80% = 12.8px
             <div class="child-to-child">child-to-child : 부모 12.8px × 80% = 10.24px (부모를 기준으로 계속 작아짐)</div>
         </div>
     </div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- 이 예제는 ✔ · ✘ 설명을 예제 글 안에 직접 적었다 (스타일이 적용된 글자를 바로 보려고) -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
 </body>
 </html>

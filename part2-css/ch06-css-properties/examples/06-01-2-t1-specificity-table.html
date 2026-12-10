@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.1.2 표 6-1 개별성 규칙의 점수 활용</title>
+    <!--
+        6.1.2 표 6-1 개별성 규칙의 점수 활용
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
+        06-01-css-features.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 06-01-css-features.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제(두 가로선 사이) → 가로선 → 책 내용(실행 결과 설명)
+        ※ 예제 CSS 가 p 선택자를 쓰기 때문에, 책 내용의 글은 그 규칙에 걸리지 않는 div 태그에 담았다.
+    -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        p{color:green;}            /* 태그 선택자 : 1점 */
+        [title]{color:teal;}       /* 속성 선택자 : 10점 */
+        .cls{color:blue;}          /* 클래스 선택자 : 10점 */
+        p:hover{color:deeppink;}   /* 태그 1점 + 가상 클래스 10점 = 11점 */
+        #idsel{color:red;}         /* 아이디 선택자 : 100점 */
+        p::before{content:"▶ ";}   /* 태그 1점 + 가상 요소 1점 = 2점 (색 겨루기에는 쓰지 않음) */
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분 ▼▼▼ */
+        /* 책 내용 영역 : 예제의 p 규칙과 겹치지 않게 글은 div 태그에 담고(상자는 section, 표는 table), class 이름은 모두 note 로 시작했다 */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-sub{
+            margin:15px 0 5px 0;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        .note div{
+            margin:10px 0; /* p 대신 쓴 div 는 위아래 여백이 없어서 문단 사이를 띄움 */
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <header>
+        📘 6.1 CSS의 특징 살펴보기 &gt; 6.1.2 적용 우선순위와 개별성 &gt; 표 6-1 값 활용 예제<br>
+        (06-01-css-features.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 06-01-css-features.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <div>앞에서 살펴본 예제 코드도 사용자가 정의한 스타일이 기본 스타일 시트에 정의된 속성보다 우선순위가 높고,<br>
+            마지막에 작성한 스타일 속성이 셋 중에서 우선순위가 높아 적용된 것으로 보인다.<br>
+            그러나 사실은 모두 개별성 규칙에 따른 점수에 의해 계산된 결과이다.<br>
+            개별성 규칙에 대한 점수는 다음 표와 같다.</div>
+        <table class="note-table">
+            <caption>표 6-1 개별성 규칙의 점수</caption>
+            <tr><th>선택자</th><th>예</th><th>점수</th></tr>
+            <tr><td>전체 선택자</td><td>*</td><td>0</td></tr>
+            <tr><td>태그 선택자</td><td>div, p, h1</td><td>1</td></tr>
+            <tr><td>가상 요소 선택자</td><td>::before, ::after</td><td>1</td></tr>
+            <tr><td>클래스 선택자</td><td>.box, .title</td><td>10</td></tr>
+            <tr><td>가상 클래스 선택자</td><td>:hover, :visited, :link</td><td>10</td></tr>
+            <tr><td>(보충) 속성 선택자</td><td>[href], [target=&quot;_blank&quot;]</td><td>10 — 그림 6-4의 &quot;10점: 클래스, 속성, 가상 클래스&quot; 기준</td></tr>
+            <tr><td>아이디 선택자</td><td>#title, #main</td><td>100</td></tr>
+            <tr><td>인라인 스타일</td><td>style=&quot;color:red&quot;</td><td>1000</td></tr>
+        </table>
+        <div>점수를 어떻게 계산하는지를 시각적으로 표현하면 다음과 같다.<br>
+            이는 사용된 선택자 종류를 파악해 점수를 계산하는 방식인데, 그림처럼 선택자를 분류해서 개수를 세고 점수를 곱해 합을 구하면 된다.</div>
+        <div class="note-figure">🖼 그림 6-4 개별성 규칙에 따른 점수 계산 → 06-01-css-features.html 화면에서 그림으로 볼 수 있다</div>
+        <div>1000점 인라인 , 100점 아이디 , 10점 클래스,속성,가상 클래스 , 1점 태그,가상요소</div>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <p>① p (1점) → green</p>
+    <p title="속성">② [title] (10점) &gt; p (1점) → teal</p>
+    <p class="cls">③ .cls (10점) &gt; p (1점) → blue</p>
+    <p class="cls" id="idsel">④ #idsel (100점) &gt; .cls (10점) → red</p>
+    <p class="cls" id="idsel" style="color:orange">⑤ 인라인 style (1000점) &gt; #idsel (100점) → orange</p>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <div>같은 p 태그에 선택자를 하나씩 더 붙여서, 점수가 높은 규칙의 색이 적용되는 것을 차례로 보여 준다 (CSS 를 쓴 순서와 상관없이 점수가 높은 쪽이 이긴다)</div>
+        <div>✔ ① 태그 선택자 p = 1점 → green</div>
+        <div>✔ ② 속성 선택자 [title] = 10점 → 1점인 p 를 이겨서 teal</div>
+        <div>✔ ③ 클래스 선택자 .cls = 10점 → 1점인 p 를 이겨서 blue</div>
+        <div>✔ ④ 아이디 선택자 #idsel = 100점 → 10점인 .cls 를 이겨서 red</div>
+        <div>✔ ⑤ 인라인 스타일 = 1000점 → 100점인 #idsel 을 이겨서 orange</div>
+        <div>✔ 가상 클래스 : 마우스를 올리면 p:hover = 11점 → ①(1점) · ②(10점) · ③(10점)은 분홍(deeppink)으로 바뀌고, ④(100점) · ⑤(1000점)는 바뀌지 않는다</div>
+        <div>✔ 가상 요소 : p::before = 2점. 줄 앞의 ▶ 는 이 선택자가 만든 것 (요소가 아니라 가상 요소를 고르는 선택자라 색 겨루기에는 넣지 않았다)</div>
+        <div>✘ 전체 선택자 * = 0점 : 어떤 선택자에도 진다. *{color:gray} 를 쓰면 이 페이지의 책 내용 글까지 모두 바뀌기 때문에 예제에는 넣지 않았다</div>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
+</body>
+</html>

@@ -19,6 +19,96 @@
             그래서 책처럼 예제마다 examples 폴더에 작은 HTML 파일을 따로 만들고,
             이 파일에는 각 예제의 CSS 코드(주석)와 예제 페이지로 가는 링크를 남겼다.
         */
+
+        /*
+            [그림을 화면에 보여 주기 위한 CSS]
+            주석에 글자로 적어 둔 그림 6-4(개별성 점수 계산), 그림 6-7(rgb·rgba 형식), 그림 6-9(HEX 표기법)를 화면에서도 볼 수 있게 만든 것.
+            - 예제의 선택자와 겹치지 않도록 class 이름을 모두 fig 로 시작했다.
+            - 그림판(.fig-stage)에 position:relative, 안의 상자와 글자는 position:absolute 와 left·top 으로 배치했다. (6.5.1)
+        */
+        .fig{
+            width:460px;
+            margin:10px 0 20px 0;
+            padding:10px;
+            border:1px solid #999;
+        }
+        .fig-title{
+            margin:0 0 10px 0;
+            font-weight:bold;
+        }
+        .fig-note{
+            margin:10px 0 0 0;
+            font-size:14px;
+        }
+        .fig-stage{
+            position:relative;
+            width:460px;
+            background-color:#f3f3f3;
+            font-size:14px;
+        }
+        .fig-text{
+            position:absolute;
+        }
+        .fig-box{
+            position:absolute;
+            border:1px solid black;
+            background-color:white;
+            text-align:center;
+        }
+
+        /* 그림 6-4 개별성 규칙에 따른 점수 계산 : 점수 상자 4개 + 개수 칸 4개 */
+        .fig4-stage{ height:155px; }
+        .fig4-score{
+            top:15px;
+            width:98px;
+            height:58px;
+            font-size:13px;
+        }
+        .fig4-count{
+            top:80px;
+            width:98px;
+            height:28px;
+            line-height:28px;
+            font-weight:bold;
+        }
+        .fig4-p1{ left:15px; }
+        .fig4-p2{ left:125px; }
+        .fig4-p3{ left:235px; }
+        .fig4-p4{ left:345px; }
+        .fig4-t1{ left:15px; top:124px; }
+
+        /* 그림 6-7 · 6-9 색상 표기법 : 색 칩 */
+        .fig7-stage{ height:110px; }
+        .fig-chip{
+            position:absolute;
+            top:40px;
+            width:90px;
+            height:40px;
+            color:white;
+            text-align:center;
+            line-height:40px;
+        }
+        .fig-red{ background-color:#ff0000; }
+        .fig-green{ background-color:#008800; }
+        .fig-blue{ background-color:#0000ff; }
+        .fig-alpha{ background-color:#888888; }
+        .fig7-p1{ left:15px; }
+        .fig7-p2{ left:115px; }
+        .fig7-p3{ left:215px; }
+        .fig7-p4{ left:335px; }
+        .fig7-t1{ left:15px; top:12px; }
+        .fig7-t2{ left:15px; top:85px; }
+        .fig7-t3{ left:335px; top:85px; }
+        .fig9-sharp{
+            left:15px;
+            top:40px;
+            font-size:30px;
+            line-height:40px;
+        }
+        .fig9-p1{ left:45px; }
+        .fig9-p2{ left:145px; }
+        .fig9-p3{ left:245px; }
+        .fig9-t2{ left:45px; top:85px; }
     </style>
 </head>
 <body>
@@ -130,6 +220,28 @@
             그림 6-4 개별성 규칙에 따른 점수 계산
             1000점 인라인 , 100점 아이디 , 10점 클래스,속성,가상 클래스 , 1점 태그,가상요소
                 0               0                   0                      0
+        -->
+
+        <!-- [화면에 보이는 그림 6-4] -->
+        <div class="fig">
+            <p class="fig-title">그림 6-4 개별성 규칙에 따른 점수 계산</p>
+            <div class="fig-stage fig4-stage">
+                <div class="fig-box fig4-score fig4-p1">1000점<br>인라인</div>
+                <div class="fig-box fig4-score fig4-p2">100점<br>아이디</div>
+                <div class="fig-box fig4-score fig4-p3">10점<br>클래스 · 속성<br>가상 클래스</div>
+                <div class="fig-box fig4-score fig4-p4">1점<br>태그<br>가상 요소</div>
+                <div class="fig-box fig4-count fig4-p1">0</div>
+                <div class="fig-box fig4-count fig4-p2">1</div>
+                <div class="fig-box fig4-count fig4-p3">1</div>
+                <div class="fig-box fig4-count fig4-p4">1</div>
+                <div class="fig-text fig4-t1">예) #main .sub p → 0, 1, 1, 1 → 100 + 10 + 1 = 111점</div>
+            </div>
+            <p class="fig-note">선택자에 쓰인 종류별 개수를 아래 칸에 적고, 위 칸의 점수를 곱해서 모두 더한다.</p>
+        </div>
+        <p><a href="examples/06-01-2-t1-specificity-table.html">▶ 표 6-1 값 활용 예제 열기 : 태그 · 속성 · 클래스 · 가상 클래스 · 아이디 · 인라인 점수 겨루기</a></p>
+
+        <!--
+            [책 내용 정리] (이어서)
 
             예제를 보면서 개별성 규칙에 따라 어떻게 점수를 계산하는지 자세히 살펴보자.
             다음 코드는 서로 다른 선택자 방식으로 h1 태그에 color 속성을 적용하고 있다.
@@ -273,6 +385,7 @@
             각 단위의 사용법은 font-size 속성을 예시로 설명한다.
             font-size 속성은 텍스트 크기를 지정하는 속성이다.
         -->
+        <p>표 6-2 값 활용 예제 : % → 아래 예제 #1 / em → #2 / rem → #3 / vw → #4 / vh → #5</p>
 
         <!--
             [책 내용 정리]
@@ -396,6 +509,25 @@
             그림 6-7 RGB 색상 표기법의 rgb와 rgba 형식
             rgb(red, green, blue)
             rgba(red, green, blue, alpha)
+        -->
+
+        <!-- [화면에 보이는 그림 6-7] -->
+        <div class="fig">
+            <p class="fig-title">그림 6-7 RGB 색상 표기법의 rgb와 rgba 형식</p>
+            <div class="fig-stage fig7-stage">
+                <div class="fig-text fig7-t1">rgb(red, green, blue) / rgba(red, green, blue, alpha)</div>
+                <div class="fig-chip fig-red fig7-p1">red</div>
+                <div class="fig-chip fig-green fig7-p2">green</div>
+                <div class="fig-chip fig-blue fig7-p3">blue</div>
+                <div class="fig-chip fig-alpha fig7-p4">alpha</div>
+                <div class="fig-text fig7-t2">각각 0 ~ 255</div>
+                <div class="fig-text fig7-t3">0 ~ 1 (투명도)</div>
+            </div>
+            <p class="fig-note">예) rgb(255,0,0) = 빨강 / rgba(0,255,0,.5) = 반투명한 초록</p>
+        </div>
+
+        <!--
+            [책 내용 정리] (이어서)
 
             rgb나 rgba 형식은 RGB 값을 256개 숫자(0~255)로 표기한다.
             가장 낮은 값은 0이고 높은 색 값은 255이다.
@@ -428,6 +560,24 @@
 
             그림 6-9 HEX 표기법
             #RRGGBB
+        -->
+
+        <!-- [화면에 보이는 그림 6-9] -->
+        <div class="fig">
+            <p class="fig-title">그림 6-9 HEX 표기법</p>
+            <div class="fig-stage fig7-stage">
+                <div class="fig-text fig7-t1">#RRGGBB : 빨강 · 초록 · 파랑을 16진수 두 자리씩</div>
+                <div class="fig-text fig9-sharp">#</div>
+                <div class="fig-chip fig-red fig9-p1">RR</div>
+                <div class="fig-chip fig-green fig9-p2">GG</div>
+                <div class="fig-chip fig-blue fig9-p3">BB</div>
+                <div class="fig-text fig9-t2">각각 00 ~ ff (10진수로 0 ~ 255)</div>
+            </div>
+            <p class="fig-note">예) #ff0000 = 빨강 = #f00 (두 자리가 같으면 한 자리로 줄여 쓸 수 있다)</p>
+        </div>
+
+        <!--
+            [책 내용 정리] (이어서)
 
             HEX 표기법은 앞에 #을 붙이는 것이 특징이다.
             00이 가장 낮은 값이고 ff가 가장 높은 값이어서 #ff0000은 빨간색, #00ff00은 초록색, #0000ff는 파란색을 의미한다.
@@ -466,6 +616,19 @@
                 - rem : html 태그의 font-size 기준 (보통 16px, 중첩돼도 일정)
                 - vw / vh : 뷰포트 너비 / 높이의 1/100
             6. 색상 : rgba의 a(알파)는 0~1 투명도(.5처럼 0 생략 가능), HEX는 실무에서 가장 많이 쓰고 #ff0000 → #f00처럼 줄여 쓸 수 있다.
+            7. 점수 계산 순서(그림 6-4) : 선택자에 쓰인 종류별 개수를 (인라인, 아이디, 클래스·속성·가상 클래스, 태그·가상 요소) 칸에 적는다 → 점수를 곱해 더한다
+                예) #main .sub p → 0, 1, 1, 1 → 111점 / a:hover → 0, 0, 1, 1 → 11점
+            8. 점수가 다르면 CSS 를 쓴 순서와 상관없이 점수가 높은 쪽이 이긴다 (순서는 점수가 같을 때만 따진다)
+                예) .cls{color:blue;} 가 위에, p{color:green;} 이 아래에 있어도 → blue (표 6-1 값 활용 예제)
+            9. 전체 선택자 * 는 0점이지만 모든 요소에 직접 적용된다 → 페이지 전체가 바뀌므로 조심해서 쓴다
+            10. 색상 값의 범위 : rgb 는 각각 0 ~ 255, HEX 는 각각 00 ~ ff (같은 범위를 10진수와 16진수로 적은 것)
+                예) rgb(255,0,0) = #ff0000 = #f00 = red
+
+            [그림 · 예제로 다시 보기] (2026-12-10 추가)
+            - 화면에 그려 둔 그림 : 그림 6-4 개별성 점수 계산 / 그림 6-7 rgb·rgba 형식 / 그림 6-9 HEX 표기법
+            - 표 값 활용 예제 : 표 6-1 → examples/06-01-2-t1-specificity-table.html
+                                표 6-2 → examples/06-01-4-1-percent.html ~ 06-01-4-5-vh.html (6.1.4 #1 ~ #5)
+            - 예제 페이지마다 그 예제에 해당하는 책 내용 정리가 함께 보인다 (예제 12개 + 표 값 활용 예제 1개)
         -->
     </section>
 </body>

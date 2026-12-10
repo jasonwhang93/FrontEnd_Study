@@ -8,23 +8,113 @@
         6.1.3 #1 상속
         교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
         06-01-css-features.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 06-01-css-features.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제(두 가로선 사이) → 가로선 → 책 내용(실행 결과 설명)
+        ※ 예제 CSS 가 div 선택자를 쓰기 때문에, 책 내용의 글은 그 규칙에 걸리지 않는 p 태그에 담았다.
     -->
     <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
         /* 책 예제 그대로 (06/01/inherit.html) */
         div{
             color:red;
         }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분 ▼▼▼ */
+        /* 책 내용 영역 : 예제의 div 규칙과 겹치지 않게 글은 p 태그에 담고(상자는 section, 표는 table), class 이름은 모두 note 로 시작했다 */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-sub{
+            margin:15px 0 5px 0;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
     </style>
 </head>
 <body>
-    <!-- 이 페이지가 어느 절의 예제인지 알려 주는 안내 (예제 CSS 규칙에 해당하지 않는 header 태그 사용) -->
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
     <header>
         📘 6.1 CSS의 특징 살펴보기 &gt; 6.1.3 상속 &gt; 예제 #1<br>
         (06-01-css-features.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
     </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 06-01-css-features.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>또 다른 CSS 주요 특징으로 상속(inherit)이 있다.<br>
+            상속은 부모 요소에 적용된 스타일을 자식 요소가 그대로 물려받아 적용되는 현상을 말한다.<br>
+            상속이 어떤 건지 다음 예제 코드로 알아보자.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
     <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
     <div>
         <p>✔ inherit ← p에는 color가 없지만 부모 div의 color:red 를 물려받아(상속) 빨강</p>
     </div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- 이 예제는 ✔ · ✘ 설명을 예제 글 안에 직접 적었다 (스타일이 적용된 글자를 바로 보려고) -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제의 실행 결과 설명</h3>
+        <p>텍스트에 빨간색이 적용된다.<br>
+            텍스트를 직접 감싸는 p 태그에 적용한 스타일이 아닌데도 텍스트에 스타일이 적용된 이유가 무엇일까?<br>
+            이러한 현상이 바로 CSS의 상속이라는 특징이다.</p>
+        <p>p 태그에는 color 속성이 없지만, p 태그의 부모인 div 태그는 color 속성이 있다.<br>
+            이럴 때 자식인 p 태그는 부모인 div 태그의 스타일을 그대로 물려받는다.<br>
+            그래서 그림과 같은 결과가 나오게 된다.</p>
+        <p>이처럼 CSS 속성은 상속된다.<br>
+            여기서 하나 더 알아 둘 건 모든 속성이 전부 상속되지는 않는다는 점이다.<br>
+            상속되는 속성이 있고 안 되는 속성이 있지만, 이를 구분해서 외울 필요는 없다.<br>
+            단지 CSS 속성은 상속됨을 아는 것이 중요하다.</p>
+        <p class="note-callout">TIP : 상속되는 속성과 안 되는 속성이 궁금하다면 https://www.w3.org/TR/CSS2/propidx 사이트를 참고하자.<br>
+            해당 사이트에서 Inherited? 열의 값이 yes인 속성만 상속된다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
 </body>
 </html>

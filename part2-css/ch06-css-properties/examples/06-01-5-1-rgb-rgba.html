@@ -8,24 +8,138 @@
         6.1.5 #1 rgb와 rgba 색상 표기법
         교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
         06-01-css-features.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 06-01-css-features.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제(두 가로선 사이) → 가로선 → 책 내용(실행 결과 설명)
+        ※ 예제 CSS 가 h1, h2 선택자를 쓰기 때문에, 책 내용의 글은 그 규칙에 걸리지 않는 p 태그에 담았다.
     -->
     <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
         h1{
             color:rgb(255,0,0);      /* red만 최곳값 255 → 빨강 */
         }
         h2{
             color:rgba(0,255,0,.5);  /* green만 최곳값 255, 알파 .5 → 반투명 초록 */
         }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분 ▼▼▼ */
+        /* 책 내용 영역 : 예제의 h1, h2 규칙과 겹치지 않게 글은 p 태그에 담고(상자는 section, 표는 table), class 이름은 모두 note 로 시작했다 */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-sub{
+            margin:15px 0 5px 0;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
     </style>
 </head>
 <body>
-    <!-- 이 페이지가 어느 절의 예제인지 알려 주는 안내 (예제 CSS 규칙에 해당하지 않는 header 태그 사용) -->
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
     <header>
         📘 6.1 CSS의 특징 살펴보기 &gt; 6.1.5 색상 표기법 &gt; 예제 #1<br>
         (06-01-css-features.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
     </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 06-01-css-features.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>CSS 스타일 속성 중에서 색상을 값으로 사용하는 속성이 여러 개 있다.<br>
+            앞에서 예로 든 color 속성도 색상을 값으로 사용하는 속성 중 하나이다.<br>
+            CSS에서 색상을 표기하는 방법은 여러 가지가 있는데 자세히 살펴보자.</p>
+        <h4 class="note-sub">1. 키워드 표기법</h4>
+        <p>키워드 표기법은 색상의 영문명을 속성값으로 사용하는 방법이다.<br>
+            이 책에서 지금까지 빈번히 등장한 color 속성의 red도 색상의 영문명을 속성값으로 사용한 키워드 표기법이다.<br>
+            그런데 실무에서 사용하는 일이 의외로 적다.</p>
+        <p>CSS에서 사용할 수 있는 색상 키워드의 종류는 150여 개 이상이다.<br>
+            우리가 생각할 수 있는 색은 전부 지원한다고 봐도 무방하다.<br>
+            다행히도 VSCode에서 속성값 자동 완성 기능으로 사용 가능한 키워드 색상을 보여 주기 때문에 색상을 모두 외울 필요는 없다.</p>
+        <p class="note-callout">TIP : CSS에서 사용 가능한 키워드 색상을 모두 보고 싶으면 W3C에서 정리한<br>
+            https://www.w3.org/wiki/CSS/Properties/color/keywords 를 참고하자.</p>
+        <h4 class="note-sub">2. RGB 색상 표기법</h4>
+        <p>RGB 색상 표기법에서 RGB는 Red, Green, Blue를 의미하는데,<br>
+            빨간색, 초록색, 파란색을 이용해 특정 색을 표현하는 방법이다.<br>
+            여기에 추가로 색의 투명도를 의미하는 알파(alpha)값을 사용할 수도 있다.</p>
+        <p class="note-figure">🖼 그림 6-7 RGB 색상 표기법의 rgb와 rgba 형식 → 06-01-css-features.html 화면에서 그림으로 볼 수 있다</p>
+        <p>rgb(red, green, blue)<br>
+            rgba(red, green, blue, alpha)</p>
+        <p>rgb나 rgba 형식은 RGB 값을 256개 숫자(0~255)로 표기한다.<br>
+            가장 낮은 값은 0이고 높은 색 값은 255이다.<br>
+            그리고 알파 값은 0.1처럼 0부터 1사이의 소수점으로 표기한다.<br>
+            이때 앞의 정수 부분 0은 생략할 수 있어서 .1로 표기해도 된다.</p>
+        <p>rgb와 rgba 형식을 사용했을 때 색상이 어떻게 표기되는지 확인해 보자.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
     <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
     <h1>✔ rgb(255,0,0) ← red 값만 최곳값이라 빨강</h1>
     <h2>✔ rgba(0,255,0,.5) ← green 값만 최곳값이라 초록 + 알파 .5 로 반투명</h2>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- 이 예제는 ✔ · ✘ 설명을 예제 글 안에 직접 적었다 (스타일이 적용된 글자를 바로 보려고) -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제의 실행 결과 설명</h3>
+        <p>실행결과를 보면 h1 태그는 rgb 표기법 중 red에 해당하는 값이 최곳값이므로 빨간색이 적용된다.<br>
+            h2 태그는 green에 해당하는 값이 최곳값이므로 초록색이 적용되는데,<br>
+            이때 알파 값에 의해 0.5의 투명도를 가지게 된다.</p>
+        <h4 class="note-sub">3. HEX 표기법</h4>
+        <p>HEX 표기법은 Red, Green, Blue에 해당하는 값을 각각 16진수로 변환해 00~ff로 나타내는 표기법이다.<br>
+            16진수 표기법이라고도 하며, 실무에서 가장 많이 사용하는 색상 표기법이다.</p>
+        <p class="note-figure">🖼 그림 6-9 HEX 표기법 → 06-01-css-features.html 화면에서 그림으로 볼 수 있다</p>
+        <p>#RRGGBB</p>
+        <p>HEX 표기법은 앞에 #을 붙이는 것이 특징이다.<br>
+            00이 가장 낮은 값이고 ff가 가장 높은 값이어서 #ff0000은 빨간색, #00ff00은 초록색, #0000ff는 파란색을 의미한다.<br>
+            그리고 R, G, B에 해당하는 16진수가 같다면 줄여서 표기할 수도 있다.<br>
+            예를 들어, #ff0000은 #f00으로 표기할 수도 있고, #335533은 #353으로 표기할 수 있다.</p>
+        <p class="note-callout">수코딩의 조언<br>
+            색상 표기법에는 HSL(Hue 색상, Saturation 채도, Lightness 명도) 표기법도 있다.<br>
+            하지만 실무에서 사용하는 일이 거의 없어 이 책에서는 설명하지 않는다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
 </body>
 </html>
