@@ -8,8 +8,16 @@
         6.3.4 #2 margin auto로 가로 가운데 정렬
         교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
         06-03-box-model.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 06-03-box-model.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제 → 가로선 → ✔ 설명 → 책 내용(실행 결과 설명)
+        ※ 예제 CSS 가 div 선택자를 쓰기 때문에, 책 내용의 글은 그 규칙에 걸리지 않는 p 태그에 담았다.
     -->
     <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
         div{
             width:100px;
             height:100px;
@@ -17,16 +25,86 @@
             margin-left:auto;
             margin-right:auto; /* 또는 margin:0 auto; */
         }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분 ▼▼▼ */
+        /* 책 내용 영역 : 예제의 div 규칙과 겹치지 않게 글은 p 태그에 담고(상자는 section, 표는 table), class 이름은 모두 note 로 시작했다 */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-sub{
+            margin:15px 0 5px 0;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
     </style>
 </head>
 <body>
-    <!-- 이 페이지가 어느 절의 예제인지 알려 주는 안내 (예제 CSS 규칙에 해당하지 않는 header 태그 사용) -->
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
     <header>
         📘 6.3 박스 모델을 구성하는 속성 다루기 &gt; 6.3.4 content 영역 &gt; 예제 #2<br>
         (06-03-box-model.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
     </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 06-03-box-model.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p class="note-callout">TIP : width 속성으로 HTML 요소의 너비를 줄였을 때,<br>
+            다음 코드처럼 margin 속성을 적용하면 수평방향으로 중앙에 HTML 요소가 위치하게 된다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
     <hr>
-    <p>✔ div{width:100px; margin-left:auto; margin-right:auto} → 너비를 줄인 상자가 가로 가운데로 온다</p>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
     <div></div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <p>✔ div{width:100px; margin-left:auto; margin-right:auto} → 너비를 줄인 상자가 가로 가운데로 온다</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
 </body>
 </html>

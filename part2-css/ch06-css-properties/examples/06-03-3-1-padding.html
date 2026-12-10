@@ -8,22 +8,124 @@
         6.3.3 #1 border와 padding
         교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
         06-03-box-model.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 06-03-box-model.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제 → 가로선 → ✔ 설명 → 책 내용(실행 결과 설명)
+        ※ 예제 CSS 가 p 선택자를 쓰기 때문에, 책 내용의 글은 그 규칙에 걸리지 않는 div 태그에 담았다.
     -->
     <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
         p{
             border:1px solid black;
             padding:10px;
         }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분 ▼▼▼ */
+        /* 책 내용 영역 : 예제의 p 규칙과 겹치지 않게 글은 div 태그에 담고(상자는 section, 표는 table), class 이름은 모두 note 로 시작했다 */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-sub{
+            margin:15px 0 5px 0;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        .note div{
+            margin:10px 0; /* p 대신 쓴 div 는 위아래 여백이 없어서 문단 사이를 띄움 */
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
     </style>
 </head>
 <body>
-    <!-- 이 페이지가 어느 절의 예제인지 알려 주는 안내 (예제 CSS 규칙에 해당하지 않는 header 태그 사용) -->
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
     <header>
         📘 6.3 박스 모델을 구성하는 속성 다루기 &gt; 6.3.3 padding 영역 &gt; 예제 #1<br>
         (06-03-box-model.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
     </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 06-03-box-model.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <div>padding 영역은 margin, border 영역보다 안쪽에 있으며 요소의 내부 여백을 담당한다.</div>
+        <div class="note-figure">🖼 그림 6-30 padding 영역 → 06-03-box-model.html 화면에서 그림으로 볼 수 있다</div>
+        <div>padding 영역에서 사용할 수 있는 속성은 margin 영역에서 사용하는 속성과 형식이 매우 비슷하다.</div>
+        <div class="note-format">형식 :<br>
+            padding-top:&lt;크기&gt;;<br>
+            padding-right:&lt;크기&gt;;<br>
+            padding-bottom:&lt;크기&gt;;<br>
+            padding-left:&lt;크기&gt;;<br>
+            padding:[padding-top][padding-right][padding-bottom][padding-left];<br>
+            padding:[padding-top][padding-right][padding-bottom];<br>
+            padding:[padding-top &amp; padding-bottom][padding-right &amp; padding-left];<br>
+            padding:[padding-top &amp; padding-right &amp; padding-bottom &amp; padding-left];</div>
+        <div>속성의 사용 방법이나 속성값의 적용 원리는 margin 영역과 똑같으니 6.3.1 margin 영역을 참고하면 된다.<br>
+            여기서는 예제 하나만 살펴보고 넘어간다.</div>
+        <div>다음 코드는 p 태그에 border 속성과 padding 속성을 적용한다.</div>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
     <hr>
-    <div>✔ p{border:1px solid black; padding:10px} → 테두리와 글자 사이에 10px 안쪽 여백<br>(F12 → 왼쪽 위 화살표(요소 선택 도구)로 요소를 누르면 아래쪽 박스 모델에서 주황색 margin · 초록색 padding · 파란색 content를 확인할 수 있다)</div>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
     <p>padding</p>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <div>✔ p{border:1px solid black; padding:10px} → 테두리와 글자 사이에 10px 안쪽 여백</div>
+        <div>(F12 → 왼쪽 위 화살표(요소 선택 도구)로 요소를 누르면 아래쪽 박스 모델에서 주황색 margin · 초록색 padding · 파란색 content를 확인할 수 있다)</div>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제의 실행 결과 설명</h3>
+        <div class="note-figure">🖼 그림 6-31 실행결과 → 이 예제를 실행한 화면</div>
+        <div>코드를 실행해 개발자 도구로 p 태그를 선택한다.<br>
+            그 상태로 박스 모델을 보면 주황색이 margin, 초록색이 padding, 파란색이 content 영역이다.<br>
+            여기서 초록색의 padding 영역은 박스 모델에서 margin, border 영역보다 안쪽에 있으므로 테두리 안쪽에 여백이 지정됨을 확인할 수 있다.</div>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
 </body>
 </html>

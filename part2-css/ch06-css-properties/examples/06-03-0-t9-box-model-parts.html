@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.3 표 6-9 박스 모델의 구성 요소 활용</title>
+    <!--
+        6.3 표 6-9 박스 모델의 구성 요소 활용
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
+        06-03-box-model.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 06-03-box-model.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제 → 가로선 → ✔ 설명 → 책 내용(실행 결과 설명)
+        ※ 예제 CSS 가 class 선택자를 쓰기 때문에, 책 내용의 글은 그 규칙에 걸리지 않는 p 태그에 담았다.
+    -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        .outside{
+            width:400px;
+            margin-bottom:10px;
+            border:1px dashed gray; /* 바깥 상자의 범위를 보여 주는 점선 */
+            background-color:#f9cc9d; /* 주황 : 안쪽 상자의 margin 이 생기면 이 색이 보인다 */
+        }
+        .box{
+            background-color:#c3d08b; /* 초록 : padding 이 생기면 이 색이 보인다 */
+        }
+        .content{
+            background-color:#8cb6c0; /* 파랑 : content */
+        }
+        .padding{
+            padding:20px;
+        }
+        .border{
+            border:10px solid black;
+        }
+        .margin{
+            margin:20px;
+        }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분 ▼▼▼ */
+        /* 책 내용 영역 : 예제의 class 규칙과 겹치지 않게 글은 p 태그에 담고(상자는 section, 표는 table), class 이름은 모두 note 로 시작했다 */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-sub{
+            margin:15px 0 5px 0;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <header>
+        📘 6.3 박스 모델을 구성하는 속성 다루기 &gt; 박스 모델 &gt; 표 6-9 값 활용 예제<br>
+        (06-03-box-model.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 06-03-box-model.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>HTML 문서에서 사용된 각각의 요소가 어떤 원리로 웹 브라우저에 배치되어 표시되는지 이해하려면 박스 모델(box model)을 알아야 한다.<br>
+            박스 모델은 모든 HTML 요소가 사각형의 박스로 둘러싸여 있다는 개념이다.<br>
+            박스 형태의 요소들을 하나씩 원하는 곳에 배치해 원하는 모양으로 만들어 나가는 것이 결국 웹 페이지를 만드는 본질이다.<br>
+            평범한 물건을 현미경으로 바라보면 평소에는 보지 못한 작은 것까지 보이는 것처럼<br>
+            웹 브라우저에 표시되는 외적인 요소들을 자세히 들여다보면 박스 모델이 있다고 이해하면 된다.</p>
+        <p class="note-figure">🖼 그림 6-17 박스 모델 → 06-03-box-model.html 화면에서 그림으로 볼 수 있다</p>
+        <p>margin(가장 큰 박스) &gt; border &gt; padding &gt; content</p>
+        <p>박스 모델은 크게 다음과 같은 4가지 요소로 구성된다.</p>
+        <table class="note-table">
+            <caption>표 6-9 박스 모델의 구성 요소</caption>
+            <tr><th>구성 요소</th><th>설명</th></tr>
+            <tr><td>margin</td><td>요소의 외부 여백을 의미한다.</td></tr>
+            <tr><td>border</td><td>요소의 테두리(경계선)를 의미한다.</td></tr>
+            <tr><td>padding</td><td>요소의 내부 여백을 의미한다.</td></tr>
+            <tr><td>content</td><td>요소의 내용을 의미한다.</td></tr>
+        </table>
+        <p>그러면 지금까지 태그로 만든 요소들이 박스 모델로 구성됐는지 확인해 보자.<br>
+            예제 코드 하나를 실행해 웹 브라우저에 표시한 뒤에 크롬 브라우저의 개발자 도구(F12)를 열어보자.<br>
+            그러면 개발자 도구가 그림처럼 웹 브라우저의 오른쪽에 생긴다.</p>
+        <p>개발자 도구를 원하는 위치에 열리게 할 수도 있다.<br>
+            그림 6-19처럼 개발자 도구의 오른쪽 위에 보이는 점3개짜리 아이콘을 클릭하면 맨 위에 Dock side라는 메뉴가 보인다.<br>
+            메뉴의 각 아이콘을 클릭하면 왼쪽부터 순서대로 &#x27;창 모드&#x27;, &#x27;왼쪽&#x27;, &#x27;아래쪽&#x27;, &#x27;오른쪽&#x27;으로 개발자 도구의 위치가 바뀐다.</p>
+        <p>그리고 개발자 도구 왼쪽 위를 보면 화살표 모양의 아이콘이 있다.<br>
+            이 아이콘을 클릭하면 웹 브라우저에 표시되는 요소를 선택할 수 있다.</p>
+        <p>요소 선택 도구를 선택한 상태로 자세히 보고 싶은 요소를 클릭하면 해당 요소가 선택되고<br>
+            개발자 도구 아래쪽에서 선택한 요소의 박스 모델을 보여준다.</p>
+        <p>이처럼 개발자 도구를 사용해, HTML 태그로 작성된 요소들이 박스 모델을 가지고 있음을 확인할 수 있다.<br>
+            박스 모델을 적절하게 제어하면 HTML 요소를 원하는 위치에 배치할 수 있다.<br>
+            지금부터 자세히 이를 배워보자.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    ① content 만
+    <div class="outside">
+        <div class="box">
+            <div class="content">content</div>
+        </div>
+    </div>
+    ② content + padding
+    <div class="outside">
+        <div class="box padding">
+            <div class="content">content</div>
+        </div>
+    </div>
+    ③ content + padding + border
+    <div class="outside">
+        <div class="box padding border">
+            <div class="content">content</div>
+        </div>
+    </div>
+    ④ content + padding + border + margin
+    <div class="outside">
+        <div class="box padding border margin">
+            <div class="content">content</div>
+        </div>
+    </div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <p>점선 상자(.outside) 안에 상자(.box)를 넣고, class 를 하나씩 더해 박스 모델의 구성 요소를 차례로 붙였다</p>
+        <p>✔ ① content → 파란색 : 요소의 내용이 들어가는 곳</p>
+        <p>✔ ② .padding{padding:20px} → 초록색 : 내용과 테두리 사이의 내부 여백 (요소의 배경색은 padding 까지 칠해진다)</p>
+        <p>✔ ③ .border{border:10px solid black} → 검은 테두리 : padding 바깥의 경계선</p>
+        <p>✔ ④ .margin{margin:20px} → 주황색 : 테두리 바깥의 외부 여백 (요소의 배경색이 칠해지지 않아서 바깥 상자의 색이 보인다)</p>
+        <p>(F12 → 요소 선택 도구로 ④의 상자를 누르면 주황 margin · 초록 padding · 파랑 content 로 똑같이 보인다)</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
+</body>
+</html>

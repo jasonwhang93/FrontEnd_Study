@@ -8,8 +8,16 @@
         6.3.2 #1 border-width와 border-style 값 10가지
         교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
         06-03-box-model.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 06-03-box-model.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제 → 가로선 → ✔ 설명 → 책 내용(실행 결과 설명)
+        ※ 예제 CSS 가 p 선택자를 쓰기 때문에, 책 내용의 글은 그 규칙에 걸리지 않는 div 태그에 담았다.
     -->
     <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
         p{
             border-width:1px;
         }
@@ -43,16 +51,114 @@
         .outset{
             border-style:outset;
         }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분 ▼▼▼ */
+        /* 책 내용 영역 : 예제의 p 규칙과 겹치지 않게 글은 div 태그에 담고(상자는 section, 표는 table), class 이름은 모두 note 로 시작했다 */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-sub{
+            margin:15px 0 5px 0;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        .note div{
+            margin:10px 0; /* p 대신 쓴 div 는 위아래 여백이 없어서 문단 사이를 띄움 */
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
     </style>
 </head>
 <body>
-    <!-- 이 페이지가 어느 절의 예제인지 알려 주는 안내 (예제 CSS 규칙에 해당하지 않는 header 태그 사용) -->
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
     <header>
         📘 6.3 박스 모델을 구성하는 속성 다루기 &gt; 6.3.2 border 영역 &gt; 예제 #1<br>
         (06-03-box-model.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
     </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 06-03-box-model.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <div>두 번째 영역은 border이다.<br>
+            border 영역은 margin보다 안쪽에 있으며, 요소의 테두리(경계선)를 담당한다.</div>
+        <div>border 영역도 margin 영역과 똑같이 위쪽, 아래쪽, 오른쪽, 왼쪽 방향에 해당하는 속성이 있다.<br>
+            border-top, border-right, border-bottom, border-left 속성인데,<br>
+            역시 모든 방향을 한 번에 똑같은 값으로 적용하고 싶다면 border 속성을 사용하면 된다.<br>
+            다만, border 속성은 margin 속성과 달리 여러 속성값이 복합적으로 사용된다.</div>
+        <div class="note-format">형식 : border:&lt;border-width&gt;&lt;border-style&gt;&lt;color&gt;;</div>
+        <div>border 속성과 border-&lt;방향&gt; 속성 모두 똑같이 border-width, border-style, color 속성값을 사용한다.<br>
+            그러면 각 속성값이 어떤 속성값인지 알아보자.<br>
+            단, color 속성은 텍스트 속성에서 다룬 color 속성과 동일하므로 6.2.6 color 속성을 참고하면 된다.</div>
+        <h4 class="note-sub">1. border-width 속성</h4>
+        <div>border-width 속성은 테두리 굵기를 지정한다.<br>
+            속성값으로는 단위를 포함한 크기를 사용한다.</div>
+        <div class="note-format">형식 : border-width:&lt;크기&gt;;</div>
+        <div>다음과 같이 작성하면 테두리 굵기를 2px로 지정한다.</div>
+        <div class="note-format">border-width:2px;</div>
+        <h4 class="note-sub">2. border-style 속성</h4>
+        <div>border-style 속성은 테두리 모양을 지정한다.</div>
+        <div class="note-format">형식 : border-style:&lt;속성값&gt;;</div>
+        <div>사용할 수 있는 속성값은 다음과 같다.</div>
+        <table class="note-table">
+            <caption>표 6-10 border-style 속성값</caption>
+            <tr><th>속성값</th><th>설명</th></tr>
+            <tr><td>none</td><td>테두리를 그리지 않는다.</td></tr>
+            <tr><td>hidden</td><td>테두리를 화면에서 감춘다.</td></tr>
+            <tr><td>solid</td><td>테두리를 실선으로 그린다.</td></tr>
+            <tr><td>double</td><td>테두리를 이중 실선으로 그린다.</td></tr>
+            <tr><td>dotted</td><td>테두리를 점선으로 그린다.</td></tr>
+            <tr><td>dashed</td><td>테두리를 dotted보다 긴 점선으로 그린다.</td></tr>
+            <tr><td>groove</td><td>테두리가 파인 것처럼 그린다.</td></tr>
+            <tr><td>ridge</td><td>테두리가 튀어나온 것처럼 그린다.</td></tr>
+            <tr><td>inset</td><td>테두리를 요소가 파인 것처럼 그린다.</td></tr>
+            <tr><td>outset</td><td>테두리를 요소가 튀어나온 것처럼 그린다.</td></tr>
+        </table>
+        <div>각 속성값을 적용한 결과는 다음과 같다.</div>
+        <div class="note-figure">🖼 그림 6-27 border-style 속성값에 따른 웹 브라우저 표시(크롬일 때) → 이 예제를 실행한 화면</div>
+        <div>(아래 &quot;6.3.2 #1&quot; 예제 페이지에서 10가지 모양을 직접 확인 = 표 6-10 값 활용 예제)</div>
+        <div class="note-callout">TIP : border-style 속성은 웹 브라우저마다 보이는 모습이 조금씩 차이가 있다.<br>
+            그래서 사용자 경험을 중요시하는 웹 페이지를 제작한다면 웹 브라우저별로 표시되는 모습을 미리 확인하는 것이 좋다.</div>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
     <hr>
-    <div>✔ p{border-width:1px} + 클래스마다 border-style 값을 다르게 → 줄마다 테두리 모양이 다르다 (none, hidden은 테두리가 안 보임)</div>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
     <p class="none">none</p>
     <p class="hidden">hidden</p>
     <p class="solid">solid</p>
@@ -63,5 +169,17 @@
     <p class="ridge">ridge</p>
     <p class="inset">inset</p>
     <p class="outset">outset</p>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <div>✔ p{border-width:1px} + 클래스마다 border-style 값을 다르게 → 줄마다 테두리 모양이 다르다 (none, hidden은 테두리가 안 보임)</div>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
 </body>
 </html>
