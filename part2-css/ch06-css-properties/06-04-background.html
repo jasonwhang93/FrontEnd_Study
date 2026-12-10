@@ -7,7 +7,7 @@
     <!--
         6.4 배경 속성으로 요소의 배경 설정하기
         교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
-        공부한 날: 2026-12-02
+        공부한 날: 2026-12-04
     -->
     <style>
         /* 이 파일에서 연습할 CSS를 여기에 작성 */
@@ -18,6 +18,61 @@
             이 파일에는 각 예제의 코드(주석)와 예제 페이지로 가는 링크를 남겼다.
             이미지: images/coffee.jpg (Claude가 그린 160 × 120 연습용 그림, 책 이미지와 같은 크기)
         */
+
+        /*
+            [그림을 화면에 보여 주기 위한 CSS]
+            제목과 설명만 적어 둔 그림 6-42를 화면에서도 볼 수 있게 만든 것.
+            - 예제의 선택자와 겹치지 않도록 class 이름을 모두 fig 로 시작했다.
+            - 그림판(.fig-stage)에 position:relative, 안의 상자와 글자는 position:absolute 와 left·top 으로 배치했다. (6.5.1)
+            - 세 상자 모두 130 × 80px, 배경 이미지는 images/coffee.jpg (160 × 120px)
+        */
+        .fig{
+            width:460px;
+            margin:10px 0 20px 0;
+            padding:10px;
+            border:1px solid #999;
+        }
+        .fig-title{
+            margin:0 0 10px 0;
+            font-weight:bold;
+        }
+        .fig-stage{
+            position:relative;
+            width:460px;
+            height:190px;
+            background-color:#f3f3f3;
+            font-size:14px;
+        }
+        .fig-text{
+            position:absolute;
+        }
+        .fig42-box{
+            position:absolute;
+            top:40px;
+            width:130px;
+            height:80px;
+            border:1px solid black;
+            background-color:white;
+            background-image:url('images/coffee.jpg');
+        }
+        .fig42-small{
+            left:15px;
+            background-repeat:no-repeat;
+            background-size:80px 60px; /* 배경보다 작은 이미지를 표현하려고 줄임 */
+        }
+        .fig42-cover{
+            left:165px;
+            background-size:cover;
+        }
+        .fig42-contain{
+            left:315px;
+            background-size:contain;
+        }
+        .fig42-t1{ left:15px; top:12px; }
+        .fig42-t2{ left:165px; top:12px; }
+        .fig42-t3{ left:315px; top:12px; }
+        .fig42-n2{ left:165px; top:130px; }
+        .fig42-n3{ left:315px; top:130px; }
     </style>
 </head>
 <body>
@@ -168,6 +223,7 @@
             만약 앞의 코드에서 이미지를 반복하고 싶지 않다면 no-repeat 값을 사용하면 된다.
 
         -->
+        <p><a href="examples/06-04-3-t12-background-repeat-values.html">▶ 표 6-12 값 활용 예제 열기 : no-repeat · repeat-x · repeat-y · repeat · round · space</a></p>
 
         <!-- [6.4.3 background-repeat 속성 #1 예제 코드] -->
         <!--
@@ -208,10 +264,30 @@
             그리고 못 채운 부분은 이미지를 반복해서 채운다.
             다음 그림을 보면 세로는 가득 찼지만, 가로가 덜 차서 가로로 그림을 반복해서 채웠다.
 
-            그림 6-42 속성값 적용시
+            그림 6-42 속성값 적용 시
             1) 요소 배경보다 작은 이미지
             2) cover 적용 시
             3) contain 적용 시
+        -->
+
+        <!-- [화면에 보이는 그림 6-42] -->
+        <div class="fig">
+            <p class="fig-title">그림 6-42 속성값 적용 시</p>
+            <div class="fig-stage">
+                <div class="fig-text fig42-t1">① 배경보다 작은 이미지</div>
+                <div class="fig42-box fig42-small"></div>
+                <div class="fig-text fig42-t2">② cover 적용 시</div>
+                <div class="fig42-box fig42-cover"></div>
+                <div class="fig-text fig42-n2">꽉 채움 →<br>아래쪽이 잘린다</div>
+                <div class="fig-text fig42-t3">③ contain 적용 시</div>
+                <div class="fig42-box fig42-contain"></div>
+                <div class="fig-text fig42-n3">세로가 가득 차면 멈춤<br>→ 가로는 반복</div>
+            </div>
+        </div>
+        <p>표 6-13 값 활용 예제 : auto · cover · contain → 아래 예제 #2 / &lt;너비 높이&gt; → 아래 예제 #1</p>
+
+        <!--
+            [책 내용 정리] (이어서)
 
             또는 다음처럼 너비와 높이를 직접 지정해도 된다. (아래 #1)
             auto · cover · contain 차이는 #2 비교 예제에서 직접 확인
@@ -277,6 +353,7 @@
 
             앞에서 사용한 예제에 background-position 속성값을 추가해보자.
         -->
+        <p><a href="examples/06-04-5-t14-background-position-values.html">▶ 표 6-14 값 활용 예제 열기 : left·center·right × top·center·bottom, px · % 직접 지정</a></p>
 
         <!-- [6.4.5 background-position 속성 #1 예제 코드] -->
         <!--
@@ -327,6 +404,7 @@
             background-attachment 속성값은 작동 방식이 조금 복잡해서 실습하면서 확인해보자.
             예제 파일은 3개지만, background-attachment 속성값이 다른 것만 빼고는 나머지는 같다.
         -->
+        <p>표 6-15 값 활용 예제 : scroll → 아래 예제 #1 / local → 예제 #2 / fixed → 예제 #3</p>
 
         <!-- [6.4.6 background-attachment 속성 #1 예제 코드] -->
         <!--
@@ -414,7 +492,7 @@
             속성값을 나열하는 순서는 정해져 있지 않지만,
             background-size 속성만은 항상 background-position 속성값을 먼저 작성하고 나서 슬래시(/)로 구분한 후 사용해야 한다.
 
-            형식 : background:<color 속성값> <image 속성값> <repeat 속성값> <position 속성값/size 속성값> <attachment 속성값>
+            형식 : background:<color 속성값> <image 속성값> <repeat 속성값> <position 속성값/size 속성값> <attachment 속성값>;
 
             예를 들어, 다음과 같이 여러 속성을 사용하는 코드가 있다.
         -->

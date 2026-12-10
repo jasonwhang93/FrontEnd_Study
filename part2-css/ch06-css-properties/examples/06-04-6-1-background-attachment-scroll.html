@@ -9,8 +9,15 @@
         교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
         06-04-background.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
         이미지: ../images/coffee.jpg (Claude가 그린 160 × 120 연습용 그림, 책 이미지와 크기가 같음)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내]                   : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 06-04-background.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 예제 → ✔ 설명 → 책 내용(실행 결과 설명)
     -->
     <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
         body{
             height:1000px;
         }
@@ -25,18 +32,107 @@
             background-image:url('../images/coffee.jpg');
             background-attachment:scroll;
         }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분 ▼▼▼ */
+        /* 책 내용 영역 : 예제의 div 규칙과 겹치지 않게 div 대신 section · p · table 태그를 쓰고, class 이름은 모두 note 로 시작했다 */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
     </style>
 </head>
 <body>
-    <!-- 이 페이지가 어느 절의 예제인지 알려 주는 안내 (예제 CSS 규칙에 해당하지 않는 header 태그 사용) -->
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
     <header>
         📘 6.4 배경 속성으로 요소의 배경 설정하기 &gt; 6.4.6 background-attachment 속성 &gt; 예제 #1<br>
         (06-04-background.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
     </header>
     <hr>
-    <p>✔ background-attachment:scroll → 상자 안을 스크롤하면 이미지가 따라오지 않고(고정), 브라우저 창을 스크롤하면 상자와 함께 움직인다</p>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 06-04-background.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>background-attachment 속성은 요소에 삽입된 이미지를 스크롤할 때, 이미지의 작동 방식을 결정한다.</p>
+        <p class="note-format">형식 : background-attachment:&lt;속성값&gt;;</p>
+        <p>사용할 수 있는 속성값은 다음과 같다.</p>
+        <table class="note-table">
+            <caption>표 6-15 background-attachment 속성값</caption>
+            <tr><th>속성값</th><th>설명</th></tr>
+            <tr><td>local</td><td>삽입된 이미지가 요소와 웹 브라우저에서 모두 스크롤된다.</td></tr>
+            <tr><td>scroll</td><td>삽입된 이미지가 요소에서는 고정되지만, 웹 브라우저에서는 스크롤된다.</td></tr>
+            <tr><td>fixed</td><td>삽입된 이미지가 요소와 웹 브라우저에서 모두 고정된다.</td></tr>
+        </table>
+        <p>background-attachment 속성값은 작동 방식이 조금 복잡해서 실습하면서 확인해보자.<br>
+            예제 파일은 3개지만, background-attachment 속성값이 다른 것만 빼고는 나머지는 같다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
     <div class="parent">
         <div class="children"></div>
     </div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까</h3>
+        <p>✔ background-attachment:scroll → 상자 안을 스크롤하면 이미지가 따라오지 않고(고정), 브라우저 창을 스크롤하면 상자와 함께 움직인다</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제의 실행 결과 설명</h3>
+        <p>이미지는 class 속성값이 children인 div 태그에 삽입한다.<br>
+            그리고 웹 브라우저와 요소에서 삽입된 이미지가 스크롤되도록 body 태그 요소와 children 클래스를 가진 div 태그 요소의 높이를<br>
+            이미지가 삽입된 parent 클래스를 가진 div 태그 요소보다 크게 정의한다.<br>
+            이 코드를 실행하면 웹 브라우저와 요소가 각각 다음과 같이 표시된다.</p>
+        <p class="note-figure">🖼 그림 6-44 실행결과 → 이 예제를 실행한 화면</p>
+        <p>이미지가 삽입된 요소에도 스크롤 바가 생겼고, 웹 브라우저에도 스크롤 바가 생겼다.<br>
+            그러나 웹 브라우저에서만 이미지가 스크롤되고 요소 안에서는 스크롤해도 이미지가 고정되어 있다.</p>
+        <p>background-attachment 속성값을 local로 바꾸면 요소와 웹 브라우저 모두 스크롤할 경우 이미지도 같이 스크롤된다.<br>
+            그리고 속성값을 fixed로 바꾸면 요소와 웹 브라우저에서 모두 이미지가 고정된다.<br>
+            background-attachment 속성은 실행해 봐야 이해되므로 직접 확인해보자.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
 </body>
 </html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.4.5 표 6-14 background-position 속성값 활용</title>
+    <!--
+        6.4.5 표 6-14 background-position 속성값 활용
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
+        06-04-background.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+        이미지: ../images/coffee.jpg (Claude가 그린 160 × 120 연습용 그림, 책 이미지와 크기가 같음)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내]                   : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 06-04-background.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 예제 → ✔ 설명 → 책 내용(실행 결과 설명)
+    -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        div{
+            display:inline-block; /* 한 줄에 3개씩 나란히 (6.3.5) */
+            width:230px;
+            height:170px;
+            border:1px solid black;
+            background-image:url('../images/coffee.jpg');
+            background-repeat:no-repeat;
+        }
+        .lt{
+            background-position:left top;
+        }
+        .ct{
+            background-position:center top;
+        }
+        .rt{
+            background-position:right top;
+        }
+        .lc{
+            background-position:left center;
+        }
+        .cc{
+            background-position:center center;
+        }
+        .rc{
+            background-position:right center;
+        }
+        .lb{
+            background-position:left bottom;
+        }
+        .cb{
+            background-position:center bottom;
+        }
+        .rb{
+            background-position:right bottom;
+        }
+        .px{
+            background-position:10px 20px;
+        }
+        .percent{
+            background-position:50% 100%;
+        }
+        .one{
+            background-position:100%;
+        }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분 ▼▼▼ */
+        /* 책 내용 영역 : 예제의 div 규칙과 겹치지 않게 div 대신 section · p · table 태그를 쓰고, class 이름은 모두 note 로 시작했다 */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <header>
+        📘 6.4 배경 속성으로 요소의 배경 설정하기 &gt; 6.4.5 background-position 속성 &gt; 표 6-14 값 활용 예제<br>
+        (06-04-background.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <hr>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 06-04-background.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>background-position 속성으로 삽입하려는 이미지의 위치도 결정할 수 있다.</p>
+        <p class="note-format">형식 : background-position:&lt;x 위치&gt; &lt;y 위치&gt;;</p>
+        <p>위치별로 사용할 수 있는 속성값은 다음 표와 같다.</p>
+        <table class="note-table">
+            <caption>표 6-14 background-position 속성값</caption>
+            <tr><th>위치</th><th>속성값</th><th>설명</th></tr>
+            <tr><td>x</td><td>left, center, right</td><td>x축(가로) 방향의 위치를 지정한다.</td></tr>
+            <tr><td>y</td><td>top, center, bottom</td><td>y축(세로) 방향의 위치를 지정한다.</td></tr>
+            <tr><td>공통</td><td>px, rem, em, %</td><td>위치를 직접 지정한다.</td></tr>
+        </table>
+        <p>background-position 속성값은 1개만 사용해도 되고 2개를 사용해도 된다.<br>
+            값을 1개만 사용하면 지정한 값은 x축 값이 되고, y축 값은 기본으로 center가 된다.<br>
+            2개를 사용하면 각각 x축과 y축으로 지정된다.</p>
+        <p>앞에서 사용한 예제에 background-position 속성값을 추가해보자.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <p>left top / center top / right top</p>
+    <div class="lt"></div>
+    <div class="ct"></div>
+    <div class="rt"></div>
+    <p>left center / center center / right center</p>
+    <div class="lc"></div>
+    <div class="cc"></div>
+    <div class="rc"></div>
+    <p>left bottom / center bottom / right bottom</p>
+    <div class="lb"></div>
+    <div class="cb"></div>
+    <div class="rb"></div>
+    <p>10px 20px / 50% 100% / 100% (값 1개)</p>
+    <div class="px"></div>
+    <div class="percent"></div>
+    <div class="one"></div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까</h3>
+        <p>상자 230 × 170px 안에 이미지(160 × 120px)를 한 번만(no-repeat) 넣고 위치만 바꿨다</p>
+        <p>✔ x 위치 left · center · right → 가로 방향 위치 (왼쪽 · 가운데 · 오른쪽 줄)</p>
+        <p>✔ y 위치 top · center · bottom → 세로 방향 위치 (첫째 · 둘째 · 셋째 줄)</p>
+        <p>✔ .px{background-position:10px 20px} → 왼쪽에서 10px, 위에서 20px 떨어진 곳</p>
+        <p>✔ .percent{background-position:50% 100%} → 가로 가운데, 세로 맨 아래 (center bottom과 같다)</p>
+        <p>✔ .one{background-position:100%} → 값이 1개면 x축 값, y축은 자동으로 center (right center와 같다, 6.4.5 #1)</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
+</body>
+</html>

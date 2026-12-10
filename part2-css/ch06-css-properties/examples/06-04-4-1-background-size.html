@@ -9,24 +9,125 @@
         교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
         06-04-background.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
         이미지: ../images/coffee.jpg (Claude가 그린 160 × 120 연습용 그림, 책 이미지와 크기가 같음)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내]                   : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 06-04-background.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 예제 → ✔ 설명 → 책 내용(실행 결과 설명)
     -->
     <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
         div{
             width:80px;  /* 이미지 크기보다 1/2 작게 설정 */
             height:60px; /* 이미지 크기보다 1/2 작게 설정 */
             background-image:url('../images/coffee.jpg');
             background-size:80px 60px; /* 이미지의 너비와 높이를 80px, 60px로 지정 */
         }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분 ▼▼▼ */
+        /* 책 내용 영역 : 예제의 div 규칙과 겹치지 않게 div 대신 section · p · table 태그를 쓰고, class 이름은 모두 note 로 시작했다 */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
     </style>
 </head>
 <body>
-    <!-- 이 페이지가 어느 절의 예제인지 알려 주는 안내 (예제 CSS 규칙에 해당하지 않는 header 태그 사용) -->
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
     <header>
         📘 6.4 배경 속성으로 요소의 배경 설정하기 &gt; 6.4.4 background-size 속성 &gt; 예제 #1<br>
         (06-04-background.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
     </header>
     <hr>
-    <p>✔ background-size:80px 60px → 이미지가 줄어들어 네 모서리가 모두 보인다 (#2.2와 비교)<br>(이 예제 페이지는 examples 폴더 안에 있어서 이미지 경로를 한 단계 위 ../images/coffee.jpg 로 적었다. 이미지 크기는 160 × 120px, 네 모서리에 빨강·파랑·초록·노랑 표시가 있어 잘림과 반복이 잘 보인다)</p>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 06-04-background.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>요소의 배경 크기가 이미지보다 크면 background-repeat 속성으로 해결할 수 있지만,<br>
+            요소의 배경 크기가 이미지보다 작을 때 이미지가 잘려 보이는 문제는 해결할 수 없다.<br>
+            그 대신 이 문제는 background-size 속성으로 이미지 크기를 지정해서 처리할 수 있다.</p>
+        <p class="note-format">형식 : background-size:auto|cover|contain|&lt;너비 높이&gt;;</p>
+        <p>속성값은 auto, cover, contain을 사용하거나 크기를 직접 지정해도 된다.</p>
+        <table class="note-table">
+            <caption>표 6-13 background-size 속성값</caption>
+            <tr><th>속성값</th><th>설명</th></tr>
+            <tr><td>auto</td><td>이미지 크기를 유지한다.</td></tr>
+            <tr><td>cover</td><td>이미지의 가로 세로 비율을 유지하면서 크기를 확대하거나 축소해 요소의 배경에 꽉 채운다.</td></tr>
+            <tr><td>contain</td><td>이미지의 가로 세로 비율을 유지하면서 이미지가 배경 요소 안에 들어가도록 크기를 확대하거나 축소한다.</td></tr>
+            <tr><td>&lt;너비 높이&gt;</td><td>이미지 크기를 직접 지정한다.</td></tr>
+        </table>
+        <p>cover와 contain은 비슷해 보이지만, 서로 다르게 작동하는 속성값이다.<br>
+            다음 그림을 보면 속성값이 cover일 때 아래쪽 이미지가 일부 잘린다.<br>
+            contain일 때도 비율을 유지하면서 이미지가 배경 요소에 꽉 차도록 확대하지만,<br>
+            배경의 가로와 세로 중 한 부분이 가득 차면 그 상태에서 멈춘다.<br>
+            그리고 못 채운 부분은 이미지를 반복해서 채운다.<br>
+            다음 그림을 보면 세로는 가득 찼지만, 가로가 덜 차서 가로로 그림을 반복해서 채웠다.</p>
+        <p class="note-figure">🖼 그림 6-42 속성값 적용 시 → 06-04-background.html 화면에서 그림으로 볼 수 있다</p>
+        <p>1) 요소 배경보다 작은 이미지<br>
+            2) cover 적용 시<br>
+            3) contain 적용 시</p>
+        <p>또는 다음처럼 너비와 높이를 직접 지정해도 된다. (아래 #1)<br>
+            auto · cover · contain 차이는 #2 비교 예제에서 직접 확인</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
     <div></div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까</h3>
+        <p>✔ background-size:80px 60px → 이미지가 줄어들어 네 모서리가 모두 보인다 (#2.2와 비교)</p>
+        <p>(이 예제 페이지는 examples 폴더 안에 있어서 이미지 경로를 한 단계 위 ../images/coffee.jpg 로 적었다. 이미지 크기는 160 × 120px, 네 모서리에 빨강·파랑·초록·노랑 표시가 있어 잘림과 반복이 잘 보인다)</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제의 실행 결과 설명</h3>
+        <p>코드를 실행하면 이미지가 잘려 보이지 않고 배경에 딱 맞게 표시된다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
 </body>
 </html>
