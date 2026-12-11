@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.6.6 표 6-22 전환 효과가 가능한 속성 활용</title>
+    <!--
+        6.6.6 표 6-22 전환 효과가 가능한 속성 활용
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
+        06-06-transition.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 06-06-transition.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제 → 가로선 → ✔ 설명 → 책 내용(실행 결과 설명)
+        ※ 예제 CSS 가 class 선택자를 쓰기 때문에, 책 내용의 글은 그 규칙에 걸리지 않는 p 태그에 담았다.
+    -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        /* 칸 하나 : 마우스를 칸 위에 올리면 그 안의 대상이 바뀐다 (.cell:hover .pNN) */
+        .cell{
+            position:relative;
+            display:inline-block;
+            width:250px;
+            height:150px;
+            margin:0 5px 10px 0;
+            padding:5px;
+            border:1px dashed #999999;
+            vertical-align:top;
+            overflow:hidden;
+        }
+        .name{
+            margin:0 0 8px 0;
+            font-size:14px;
+            font-weight:bold;
+        }
+        /* 대상 상자의 공통 모양 + 전환 시간 1초 */
+        .box{
+            width:150px;
+            height:50px;
+            border:1px solid #333333;
+            background-color:#dddddd;
+            transition-duration:1s;
+        }
+        .p09 td{
+            padding:2px 10px;
+            border:1px solid #333333;
+            background-color:#dddddd;
+        }
+        .zback{
+            position:absolute;
+            left:45px;
+            top:60px;
+            width:90px;
+            height:60px;
+            background-color:blue;
+            color:white;
+            z-index:2;
+        }
+
+        /* 속성 42개 : .pNN 에 transition-property 로 그 속성 하나만 지정하고, hover 때 그 속성값을 바꾼다 */
+        .p01{
+            transition-property:background-color;
+        }
+        .cell:hover .p01{
+            background-color:orange;
+        }
+        .p02{
+            transition-property:background-position;
+            background-image:url('../images/coffee.jpg');
+            background-repeat:no-repeat;
+            background-position:0 0;
+        }
+        .cell:hover .p02{
+            background-position:100% 100%;
+        }
+        .p03{
+            transition-property:border-bottom-color;
+            border-bottom:8px solid black;
+        }
+        .cell:hover .p03{
+            border-bottom-color:red;
+        }
+        .p04{
+            transition-property:border-bottom-width;
+        }
+        .cell:hover .p04{
+            border-bottom-width:20px;
+        }
+        .p05{
+            transition-property:border-left-color;
+            border-left:8px solid black;
+        }
+        .cell:hover .p05{
+            border-left-color:red;
+        }
+        .p06{
+            transition-property:border-left-width;
+        }
+        .cell:hover .p06{
+            border-left-width:30px;
+        }
+        .p07{
+            transition-property:border-right-color;
+            border-right:8px solid black;
+        }
+        .cell:hover .p07{
+            border-right-color:red;
+        }
+        .p08{
+            transition-property:border-right-width;
+        }
+        .cell:hover .p08{
+            border-right-width:30px;
+        }
+        .p09{
+            transition-property:border-spacing;
+            transition-duration:1s;
+            border-spacing:0;
+        }
+        .cell:hover .p09{
+            border-spacing:12px;
+        }
+        .p10{
+            transition-property:border-top-color;
+            border-top:8px solid black;
+        }
+        .cell:hover .p10{
+            border-top-color:red;
+        }
+        .p11{
+            transition-property:border-top-width;
+        }
+        .cell:hover .p11{
+            border-top-width:20px;
+        }
+        .p12{
+            transition-property:bottom;
+            position:relative;
+            margin-top:45px;
+            bottom:0;
+        }
+        .cell:hover .p12{
+            bottom:40px;
+        }
+        .p13{
+            transition-property:clip;
+            position:absolute;
+            clip:rect(0px, 152px, 52px, 0px);
+        }
+        .cell:hover .p13{
+            clip:rect(0px, 60px, 25px, 0px);
+        }
+        .p14{
+            transition-property:color;
+        }
+        .cell:hover .p14{
+            color:red;
+        }
+        .p15{
+            transition-property:font-size;
+            font-size:16px;
+        }
+        .cell:hover .p15{
+            font-size:30px;
+        }
+        .p16{
+            transition-property:font-weight;
+            font-weight:100;
+        }
+        .cell:hover .p16{
+            font-weight:900;
+        }
+        .p17{
+            transition-property:height;
+        }
+        .cell:hover .p17{
+            height:90px;
+        }
+        .p18{
+            transition-property:left;
+            position:relative;
+            left:0;
+        }
+        .cell:hover .p18{
+            left:80px;
+        }
+        .p19{
+            transition-property:letter-spacing;
+            letter-spacing:0;
+        }
+        .cell:hover .p19{
+            letter-spacing:10px;
+        }
+        .p20{
+            transition-property:line-height;
+            line-height:20px;
+        }
+        .cell:hover .p20{
+            line-height:50px;
+        }
+        .p21{
+            transition-property:margin-bottom;
+            margin-bottom:0;
+        }
+        .cell:hover .p21{
+            margin-bottom:30px;
+        }
+        .p22{
+            transition-property:margin-left;
+            margin-left:0;
+        }
+        .cell:hover .p22{
+            margin-left:80px;
+        }
+        .p23{
+            transition-property:margin-top;
+            margin-top:0;
+        }
+        .cell:hover .p23{
+            margin-top:40px;
+        }
+        .p24{
+            transition-property:margin-right;
+            display:inline-block;
+            width:80px;
+            margin-right:0;
+        }
+        .cell:hover .p24{
+            margin-right:60px;
+        }
+        .p25{
+            transition-property:max-width;
+            max-width:150px;
+        }
+        .cell:hover .p25{
+            max-width:60px;
+        }
+        .p26{
+            transition-property:min-width;
+            width:60px;
+            min-width:0;
+        }
+        .cell:hover .p26{
+            min-width:200px;
+        }
+        .p27{
+            transition-property:opacity;
+            opacity:1;
+        }
+        .cell:hover .p27{
+            opacity:0.1;
+        }
+        .p28{
+            transition-property:outline-color;
+            outline:6px solid black;
+        }
+        .cell:hover .p28{
+            outline-color:red;
+        }
+        .p29{
+            transition-property:outline-width;
+            outline:1px solid red;
+        }
+        .cell:hover .p29{
+            outline-width:12px;
+        }
+        .p30{
+            transition-property:padding-bottom;
+            padding-bottom:0;
+        }
+        .cell:hover .p30{
+            padding-bottom:40px;
+        }
+        .p31{
+            transition-property:padding-left;
+            padding-left:0;
+        }
+        .cell:hover .p31{
+            padding-left:60px;
+        }
+        .p32{
+            transition-property:padding-right;
+            padding-right:0;
+        }
+        .cell:hover .p32{
+            padding-right:60px;
+        }
+        .p33{
+            transition-property:padding-top;
+            padding-top:0;
+        }
+        .cell:hover .p33{
+            padding-top:40px;
+        }
+        .p34{
+            transition-property:right;
+            position:relative;
+            margin-left:90px;
+            right:0;
+        }
+        .cell:hover .p34{
+            right:80px;
+        }
+        .p35{
+            transition-property:text-indent;
+            text-indent:0;
+        }
+        .cell:hover .p35{
+            text-indent:70px;
+        }
+        .p36{
+            transition-property:text-shadow;
+            font-weight:bold;
+            text-shadow:0 0 0 #dddddd;
+        }
+        .cell:hover .p36{
+            text-shadow:4px 4px 3px red;
+        }
+        .p37{
+            transition-property:top;
+            position:relative;
+            top:0;
+        }
+        .cell:hover .p37{
+            top:40px;
+        }
+        .p38{
+            transition-property:vertical-align;
+            transition-duration:1s;
+            vertical-align:0px;
+        }
+        .cell:hover .p38{
+            vertical-align:18px;
+        }
+        .p39{
+            transition-property:visibility;
+            transition-duration:1s;
+            visibility:visible;
+        }
+        .cell:hover .p39{
+            visibility:hidden;
+        }
+        .p40{
+            transition-property:width;
+        }
+        .cell:hover .p40{
+            width:240px;
+        }
+        .p41{
+            transition-property:word-spacing;
+            word-spacing:0;
+        }
+        .cell:hover .p41{
+            word-spacing:20px;
+        }
+        .p42{
+            transition-property:z-index;
+            transition-duration:1s;
+            position:absolute;
+            left:10px;
+            top:40px;
+            width:90px;
+            height:60px;
+            background-color:red;
+            color:white;
+            z-index:3;
+        }
+        .cell:hover .p42{
+            z-index:1;
+        }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분 ▼▼▼ */
+        /* 책 내용 영역 : 예제의 class 규칙과 겹치지 않게 글은 p 태그에 담고(상자는 section, 표는 table), class 이름은 모두 note 로 시작했다 */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-sub{
+            margin:15px 0 5px 0;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <header>
+        📘 6.6 전환 효과 속성 적용하기 &gt; 6.6.6 transition 속성으로 한 번에 지정하기 &gt; 표 6-22 값 활용 예제<br>
+        (06-06-transition.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 06-06-transition.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p class="note-callout">Note : 전환 효과가 가능한 속성</p>
+        <p>CSS의 모든 속성이 전환 효과를 사용할 수 있는 것은 아니다.<br>
+            전환 효과는 다음 표에 나와 있는 CSS 속성에서만 사용할 수 있다.</p>
+        <table class="note-table">
+            <caption>표 6-22 전환 효과가 가능한 속성</caption>
+            <tr><th>속성</th><th>속성</th><th>속성</th></tr>
+            <tr><td>background-color</td><td>background-position</td><td>border-bottom-color</td></tr>
+            <tr><td>border-bottom-width</td><td>border-left-color</td><td>border-left-width</td></tr>
+            <tr><td>border-right-color</td><td>border-right-width</td><td>border-spacing</td></tr>
+            <tr><td>border-top-color</td><td>border-top-width</td><td>bottom</td></tr>
+            <tr><td>clip</td><td>color</td><td>font-size</td></tr>
+            <tr><td>font-weight</td><td>height</td><td>left</td></tr>
+            <tr><td>letter-spacing</td><td>line-height</td><td>margin-bottom</td></tr>
+            <tr><td>margin-left</td><td>margin-top</td><td>margin-right</td></tr>
+            <tr><td>max-width</td><td>min-width</td><td>opacity</td></tr>
+            <tr><td>outline-color</td><td>outline-width</td><td>padding-bottom</td></tr>
+            <tr><td>padding-left</td><td>padding-right</td><td>padding-top</td></tr>
+            <tr><td>right</td><td>text-indent</td><td>text-shadow</td></tr>
+            <tr><td>top</td><td>vertical-align</td><td>visibility</td></tr>
+            <tr><td>width</td><td>word-spacing</td><td>z-index</td></tr>
+        </table>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <div class="cell">
+        <p class="name">01 background-color</p>
+        <div class="box p01">전환</div>
+    </div>
+    <div class="cell">
+        <p class="name">02 background-position</p>
+        <div class="box p02">전환</div>
+    </div>
+    <div class="cell">
+        <p class="name">03 border-bottom-color</p>
+        <div class="box p03">전환</div>
+    </div>
+    <div class="cell">
+        <p class="name">04 border-bottom-width</p>
+        <div class="box p04">전환</div>
+    </div>
+    <div class="cell">
+        <p class="name">05 border-left-color</p>
+        <div class="box p05">전환</div>
+    </div>
+    <div class="cell">
+        <p class="name">06 border-left-width</p>
+        <div class="box p06">전환</div>
+    </div>
+    <div class="cell">
+        <p class="name">07 border-right-color</p>
+        <div class="box p07">전환</div>
+    </div>
+    <div class="cell">
+        <p class="name">08 border-right-width</p>
+        <div class="box p08">전환</div>
+    </div>
+    <div class="cell">
+        <p class="name">09 border-spacing</p>
+        <table class="p09">
+            <tr><td>가</td><td>나</td></tr>
+            <tr><td>다</td><td>라</td></tr>
+        </table>
+    </div>
+    <div class="cell">
+        <p class="name">10 border-top-color</p>
+        <div class="box p10">전환</div>
+    </div>
+    <div class="cell">
+        <p class="name">11 border-top-width</p>
+        <div class="box p11">전환</div>
+    </div>
+    <div class="cell">
+        <p class="name">12 bottom</p>
+        <div class="box p12">전환</div>
+    </div>
+    <div class="cell">
+        <p class="name">13 clip</p>
+        <div class="box p13">전환</div>
+    </div>
+    <div class="cell">
+        <p class="name">14 color</p>
+        <div class="box p14">전환</div>
+    </div>
+    <div class="cell">
+        <p class="name">15 font-size</p>
+        <div class="box p15">전환</div>
+    </div>
+    <div class="cell">
+        <p class="name">16 font-weight △</p>
+        <div class="box p16">전환</div>
+    </div>
+    <div class="cell">
+        <p class="name">17 height</p>
+        <div class="box p17">전환</div>
+    </div>
+    <div class="cell">
+        <p class="name">18 left</p>
+        <div class="box p18">전환</div>
+    </div>
+    <div class="cell">
+        <p class="name">19 letter-spacing</p>
+        <div class="box p19">전환 효과</div>
+    </div>
+    <div class="cell">
+        <p class="name">20 line-height</p>
+        <div class="box p20">전환</div>
+    </div>
+    <div class="cell">
+        <p class="name">21 margin-bottom</p>
+        <div class="box p21">전환</div>
+        <div>아래 요소</div>
+    </div>
+    <div class="cell">
+        <p class="name">22 margin-left</p>
+        <div class="box p22">전환</div>
+    </div>
+    <div class="cell">
+        <p class="name">23 margin-top</p>
+        <div class="box p23">전환</div>
+    </div>
+    <div class="cell">
+        <p class="name">24 margin-right</p>
+        <div class="box p24">전환</div><span>옆 요소</span>
+    </div>
+    <div class="cell">
+        <p class="name">25 max-width</p>
+        <div class="box p25">전환</div>
+    </div>
+    <div class="cell">
+        <p class="name">26 min-width</p>
+        <div class="box p26">전환</div>
+    </div>
+    <div class="cell">
+        <p class="name">27 opacity</p>
+        <div class="box p27">전환</div>
+    </div>
+    <div class="cell">
+        <p class="name">28 outline-color</p>
+        <div class="box p28">전환</div>
+    </div>
+    <div class="cell">
+        <p class="name">29 outline-width</p>
+        <div class="box p29">전환</div>
+    </div>
+    <div class="cell">
+        <p class="name">30 padding-bottom</p>
+        <div class="box p30">전환</div>
+    </div>
+    <div class="cell">
+        <p class="name">31 padding-left</p>
+        <div class="box p31">전환</div>
+    </div>
+    <div class="cell">
+        <p class="name">32 padding-right</p>
+        <div class="box p32">전환</div>
+    </div>
+    <div class="cell">
+        <p class="name">33 padding-top</p>
+        <div class="box p33">전환</div>
+    </div>
+    <div class="cell">
+        <p class="name">34 right</p>
+        <div class="box p34">전환</div>
+    </div>
+    <div class="cell">
+        <p class="name">35 text-indent</p>
+        <div class="box p35">전환</div>
+    </div>
+    <div class="cell">
+        <p class="name">36 text-shadow</p>
+        <div class="box p36">전환 효과</div>
+    </div>
+    <div class="cell">
+        <p class="name">37 top</p>
+        <div class="box p37">전환</div>
+    </div>
+    <div class="cell">
+        <p class="name">38 vertical-align</p>
+        <div class="box">기준 글자 <span class="p38">전환</span></div>
+    </div>
+    <div class="cell">
+        <p class="name">39 visibility △</p>
+        <div class="box">기준 글자 <span class="p39">전환</span></div>
+    </div>
+    <div class="cell">
+        <p class="name">40 width</p>
+        <div class="box p40">전환</div>
+    </div>
+    <div class="cell">
+        <p class="name">41 word-spacing</p>
+        <div class="box p41">전환 효과 확인</div>
+    </div>
+    <div class="cell">
+        <p class="name">42 z-index △</p>
+        <div class="zback">파랑 : 2</div>
+        <div class="p42">빨강 : 3 → 1</div>
+    </div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <p>점선 칸 위에 마우스를 올리면 그 칸의 속성값 하나가 1초 동안 바뀐다. 칸마다 transition-property 에 그 속성 하나만 지정했다</p>
+        <p>표 6-22 의 순서대로 01 ~ 42 번. 아직 배우지 않은 속성(clip, opacity, outline, text-shadow, max-width 등)도 표에 있어서 넣었다. 지금은 "이 속성도 서서히 바뀔 수 있구나" 정도만 보면 된다</p>
+        <p>✔ 42개 모두 전환 효과가 걸리는 것을 크롬에서 확인했다. 그중 39개는 중간 과정이 눈에 보인다</p>
+        <p>△ 16 font-weight → 계산값은 100 에서 900 까지 서서히 바뀌지만, 글꼴에 그 굵기가 모두 들어 있지 않으면 몇 단계로 끊겨 보인다</p>
+        <p>△ 39 visibility → 보임 / 숨김 두 가지뿐이라 중간값이 없다. 1초가 끝나는 순간에 사라진다 (지연된 것처럼 보인다)</p>
+        <p>△ 42 z-index → 정수만 쓸 수 있어서 3 → 2 → 1 로 끊겨 바뀐다. 파랑(2)보다 작아지는 순간에 빨강이 뒤로 간다</p>
+        <p>09 border-spacing 은 표(table)의 칸 사이 간격, 13 clip 은 position:absolute 요소에서 보이는 영역을 자르는 속성 (요즘은 잘 쓰지 않는다)</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
+</body>
+</html>

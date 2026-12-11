@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.6.5 #1 transition-timing-function 기본 (5초 전환)</title>
+    <!--
+        6.6.5 #1 transition-timing-function 기본 (5초 전환)
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
+        06-06-transition.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 06-06-transition.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제 → 가로선 → ✔ 설명 → 책 내용(실행 결과 설명)
+        ※ 예제 CSS 가 class 선택자를 쓰기 때문에, 책 내용의 글은 그 규칙에 걸리지 않는 p 태그에 담았다.
+    -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        .container .bar{
+            width:10px;
+            transition-property:width;
+            transition-duration:5s;
+        }
+        .container:hover .bar{
+            width:110px;
+        }
+
+        /* 막대가 보이도록 덧붙인 CSS */
+        .container{
+            padding:10px;
+            border:1px solid black;
+        }
+        .bar{
+            height:20px;
+            background-color:red;
+        }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분 ▼▼▼ */
+        /* 책 내용 영역 : 예제의 class 규칙과 겹치지 않게 글은 p 태그에 담고(상자는 section, 표는 table), class 이름은 모두 note 로 시작했다 */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-sub{
+            margin:15px 0 5px 0;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <header>
+        📘 6.6 전환 효과 속성 적용하기 &gt; 6.6.5 transition-timing-function 속성 &gt; 예제 #1<br>
+        (06-06-transition.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 06-06-transition.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>transition-timing-function 속성은 전환 효과의 진행 속도를 지정한다.<br>
+            속성값으로는 정해진 키워드와 cubic-bezier()함수를 사용할 수 있다.</p>
+        <table class="note-table">
+            <caption>표 6-21 transition-timing-function 속성값</caption>
+            <tr><th>속성값</th><th>설명</th></tr>
+            <tr><td>linear</td><td>처음 속도와 마지막 속도가 일정하다.</td></tr>
+            <tr><td>ease</td><td>처음에는 속도가 점점 빨라지다가 중간부터 점점 느려진다.</td></tr>
+            <tr><td>ease-in</td><td>처음에는 속도가 느리지만 완료할 때까지 점점 빨라진다.</td></tr>
+            <tr><td>ease-out</td><td>처음에는 속도가 빠르지만 완료될 때까지 점점 느려진다.</td></tr>
+            <tr><td>ease-in-out</td><td>처음에는 속도가 느리지만 점점 빨라지다가 다시 점점 느려진다.</td></tr>
+            <tr><td>cubic-bezier(p1, p2, p3, p4)</td><td>사용자가 정의한 속도로 진행한다.</td></tr>
+        </table>
+        <p>예를 들어, 다음과 같이 전환 효과가 5초 동안 발생하도록 지정했다고 하자.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <div class="container">
+        <div class="bar"></div>
+    </div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <p>마우스를 테두리 상자 위에 올리고 5초 동안 지켜보세요</p>
+        <p>✔ .container:hover .bar → 상자에 마우스를 올리면 그 안의 막대 너비가 10px 에서 110px 로 5초 동안 늘어난다</p>
+        <p>✔ 5초 동안 100px 이 늘어나니 이론상 1초에 20px 씩이지만, 실제로는 처음에 빨리 늘어나다가 끝에서 느려진다 → transition-timing-function 을 쓰지 않으면 기본값 ease 가 적용되기 때문</p>
+        <p>이 속도를 정하는 것이 transition-timing-function (다음 예제 #2)</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제의 실행 결과 설명</h3>
+        <p>bar 클래스가 있는 태그의 너비가 처음에는 10px인데, 5초 뒤에는 110px이 된다.<br>
+            그러면 5초 동안 100px이 증가(110px-10px)하므로 이론상 1초에 20px씩 증가하면 된다.<br>
+            이때, 증가하는 값의 속도를 transition-timing-function 속성이 제어한다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
+</body>
+</html>

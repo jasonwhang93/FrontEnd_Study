@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.6.5 #2 transition-timing-function 속성값 비교</title>
+    <!--
+        6.6.5 #2 transition-timing-function 속성값 비교
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
+        06-06-transition.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 06-06-transition.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제 → 가로선 → ✔ 설명 → 책 내용(실행 결과 설명)
+        ※ 예제 CSS 가 class 선택자를 쓰기 때문에, 책 내용의 글은 그 규칙에 걸리지 않는 p 태그에 담았다.
+    -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        .container .bar{
+            width:10px;
+            transition-property:width;
+            transition-duration:5s;
+        }
+        .container:hover .bar{
+            width:110px;
+        }
+        .bar:nth-child(1){
+            transition-timing-function:linear;
+        }
+        .bar:nth-child(2){
+            transition-timing-function:ease;
+        }
+        .bar:nth-child(3){
+            transition-timing-function:ease-in;
+        }
+        .bar:nth-child(4){
+            transition-timing-function:ease-out;
+        }
+        .bar:nth-child(5){
+            transition-timing-function:ease-in-out;
+        }
+
+        /* 막대가 보이고, 왼쪽에 이름표가 붙도록 덧붙인 CSS */
+        .labels{
+            float:left;        /* 이름표를 왼쪽에 띄움 (6.5.2) */
+            width:110px;
+            margin-top:11px;    /* 테두리 1px + padding 10px 만큼 내려서 막대와 줄 맞춤 */
+        }
+        .labels div{
+            height:20px;
+            line-height:20px;
+            margin-bottom:10px;
+        }
+        .container{
+            margin-left:120px;  /* 이름표 자리만큼 비움 */
+            padding:10px;
+            border:1px solid black;
+        }
+        .bar{
+            height:20px;
+            background-color:red;
+            margin-bottom:10px;
+        }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분 ▼▼▼ */
+        /* 책 내용 영역 : 예제의 class 규칙과 겹치지 않게 글은 p 태그에 담고(상자는 section, 표는 table), class 이름은 모두 note 로 시작했다 */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-sub{
+            margin:15px 0 5px 0;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <header>
+        📘 6.6 전환 효과 속성 적용하기 &gt; 6.6.5 transition-timing-function 속성 &gt; 예제 #2<br>
+        (06-06-transition.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 06-06-transition.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>다음 코드는 같은 시간 동안 같은 값으로 발생하는 전환 효과가 서로 다른 속도로 진행되도록 제어한다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <div class="labels">
+        <div>linear</div>
+        <div>ease</div>
+        <div>ease-in</div>
+        <div>ease-out</div>
+        <div>ease-in-out</div>
+    </div>
+    <div class="container">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+    </div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <p>마우스를 테두리 상자 위에 올리고 5초 동안 지켜보세요 (그림 6-71 은 진행 중인 화면)</p>
+        <p>✔ .bar:nth-child(1) linear → 처음부터 끝까지 같은 속도</p>
+        <p>✔ .bar:nth-child(2) ease → 처음에 빨라지다가 중간부터 느려진다 (기본값)</p>
+        <p>✔ .bar:nth-child(3) ease-in → 느리게 출발해서 점점 빨라진다 (중간에는 가장 뒤처진다)</p>
+        <p>✔ .bar:nth-child(4) ease-out → 빠르게 출발해서 점점 느려진다</p>
+        <p>✔ .bar:nth-child(5) ease-in-out → 느리게 출발 → 빨라짐 → 다시 느려짐</p>
+        <p>✔ 다섯 막대 모두 5초 뒤 110px 에 "동시에" 도착한다. 걸리는 시간은 같고 가는 동안의 속도만 다르다</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제의 실행 결과 설명</h3>
+        <p class="note-figure">🖼 그림 6-71 6.6.5 transition-timing-function #2 실행결과(전환 효과가 진행 중인 화면) → 06-06-transition.html 화면에서 그림으로 볼 수 있다 (진행 중인 한 순간)</p>
+        <p>완료 시점은 똑같은데 완료까지 전환 효과의 속도가 다르다.</p>
+        <p>기본으로 제공하는 속성값의 속도 방식이 마음에 들지 않는다면 cubic-bezier() 함수로 직접 지정할 수도 있다.<br>
+            다만, 전환 속도를 직접 정리하면 복잡하므로 크롬의 개발자 도구나 별도의 외부 사이트에서 계산하는 것이 편하다.</p>
+        <h4 class="note-sub">1. 크롬 개발자 도구에서 속도 조절하기</h4>
+        <p>크롬의 개발자 도구에서 transition-timing-function 속성이 적용된 요소를 선택하면 그림과 같이 나온다.<br>
+            그림에서 보라색 아이콘을 클릭하면, 사용자가 직접 곡선을 조정할 수 있는 화면이 나온다.</p>
+        <p class="note-figure">🖼 그림 6-72 개발자 도구에서 함수 속도 조절하기 → 화면 캡처 그림 (06-06-transition.html 의 속도 곡선 그림 참고)</p>
+        <p>여기서 전환 효과가 완료될 때까지의 속도를 정할 수 있다.<br>
+            곡선의 두 점을 움직일 때마다 화면 위에 결과가 미리 보인다.<br>
+            원하는 효과대로 곡선을 조정하고 나면 곡선 아래 cubic-bezier() 값이 보이는데, 이 값을 복사해 속성값으로 넣으면 된다.</p>
+        <p class="note-figure">🖼 그림 6-73 곡선 조정 후 → 화면 캡처 그림 (06-06-transition.html 의 속도 곡선 그림 참고)</p>
+        <h4 class="note-sub">2. 외부 사이트 이용하기</h4>
+        <p>cubic-bezier() 값을 구해 주는 사이트도 있다.<br>
+            https://cubic-bezier.com/ 에 접속하면 다음과 같은 화면이 보이는데, 여기서 곡선을 조정하면 cubic-bezier() 값을 확인할 수 있다.</p>
+        <p class="note-figure">🖼 그림 6-74 cubic-bezier() 값을 구해 주는 사이트 화면 → 화면 캡처 그림 (https://cubic-bezier.com/ 에서 직접 확인)</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
+</body>
+</html>

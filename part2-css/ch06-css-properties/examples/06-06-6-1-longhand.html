@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.6.6 #1 전환 효과 속성 4개로 작성</title>
+    <!--
+        6.6.6 #1 전환 효과 속성 4개로 작성
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
+        06-06-transition.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 06-06-transition.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제 → 가로선 → ✔ 설명 → 책 내용(실행 결과 설명)
+        ※ 예제 CSS 가 class 선택자를 쓰기 때문에, 책 내용의 글은 그 규칙에 걸리지 않는 p 태그에 담았다.
+    -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        .container .bar{
+            width:10px;
+            transition-property:width;
+            transition-duration:1s;
+            transition-timing-function:ease-in;
+            transition-delay:1s;
+        }
+
+        /* 앞 예제(6.6.5)의 hover 규칙과 막대 모양 : 전환을 눈으로 보려고 덧붙인 CSS */
+        .container:hover .bar{
+            width:110px;
+        }
+        .container{
+            padding:10px;
+            border:1px solid black;
+        }
+        .bar{
+            height:20px;
+            background-color:red;
+        }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분 ▼▼▼ */
+        /* 책 내용 영역 : 예제의 class 규칙과 겹치지 않게 글은 p 태그에 담고(상자는 section, 표는 table), class 이름은 모두 note 로 시작했다 */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-sub{
+            margin:15px 0 5px 0;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <header>
+        📘 6.6 전환 효과 속성 적용하기 &gt; 6.6.6 transition 속성으로 한 번에 지정하기 &gt; 예제 #1<br>
+        (06-06-transition.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 06-06-transition.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>앞에서 배운 모든 전환 효과 속성은 단축 속성인 transition 속성으로 한 번에 작성할 수 있다.</p>
+        <p class="note-format">형식 : transition:&lt;property&gt;, &lt;duration&gt;, &lt;timing-function&gt;, &lt;delay&gt;;</p>
+        <p class="note-callout">[보충] 책의 형식 줄은 위처럼 쉼표로 적혀 있지만(2026-12-11 책 확인), 실제 코드에서는 값 사이를 띄어쓰기로 구분해야 한다.<br>
+            예) transition:width 1s ease-in 1s;<br>
+            transition 에서 쉼표는 6.6.2 처럼 &quot;전환을 여러 개 나열&quot;할 때 쓰는 기호이다.<br>
+            예) transition:background-color 1s, width 2s;  → 배경색은 1초, 너비는 2초<br>
+            쉼표로 쓰면 어떻게 되는지는 아래 예제 #2 페이지의 ② 비교용 상자에서 확인</p>
+        <p>다음과 같이 전환 효과를 작성한 코드가 있다고 하자.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <div class="container">
+        <div class="bar"></div>
+    </div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <p>마우스를 테두리 상자 위에 올리고 2초 이상 기다려 보세요</p>
+        <p>✔ transition-delay:1s → 1초 동안은 그대로</p>
+        <p>✔ transition-property:width + transition-duration:1s + transition-timing-function:ease-in → 그 뒤 1초 동안 너비가 느리게 출발해서 점점 빨라지며 110px 까지 늘어난다</p>
+        <p>다음 예제 #2 는 이 네 줄을 한 줄로 줄인 것 (결과는 똑같다)</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
+</body>
+</html>
