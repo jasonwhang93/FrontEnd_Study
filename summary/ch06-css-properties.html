@@ -2386,6 +2386,45 @@ transition-property:all;                              /* #3 모든 속성 */</pr
             </article>
         </section>
 
+        <!-- ===================== 확인 질문 ===================== -->
+        <section class="part">
+            <h2 id="check"><span class="no">Q</span>확인 질문</h2>
+            <p class="part-lead">6.1 ~ 6.6에서 배운 것을 확인하는 질문 10개. 스스로 답해 본 뒤 질문을 눌러 답을 확인한다.</p>
+            <article class="card">
+                <h3>눌러서 답 확인하기</h3>
+                <details class="quiz"><summary>Q1. <code>.menu a:hover</code>의 개별성 점수는?</summary>
+                    <div><p><b>21점</b> — 클래스 10 + 태그 1 + 가상 클래스 10</p></div>
+                </details>
+                <details class="quiz"><summary>Q2. html의 font-size가 16px일 때 <code>2rem</code>은?</summary>
+                    <div><p><b>32px</b> — rem은 html의 font-size 기준이다.</p></div>
+                </details>
+                <details class="quiz"><summary>Q3. <code>padding:10px 20px 30px;</code>에서 왼쪽 padding은?</summary>
+                    <div><p><b>20px</b> — 값이 3개면 왼쪽은 오른쪽과 같다.</p></div>
+                </details>
+                <details class="quiz"><summary>Q4. <code>width:150px; padding:15px; border:5px solid;</code>의 화면 너비는? border-box라면?</summary>
+                    <div><p><b>190px</b> (150 + 15×2 + 5×2) → border-box면 <b>150px</b></p></div>
+                </details>
+                <details class="quiz"><summary>Q5. span에 <code>height:50px;</code>을 줬는데 바뀌지 않는다. 해결 방법은?</summary>
+                    <div><p>span은 인라인이라 height가 무시된다. → <code>display:inline-block;</code></p></div>
+                </details>
+                <details class="quiz"><summary>Q6. <code>background:url(a.jpg) cover center;</code>는 왜 동작하지 않을까?</summary>
+                    <div><p>size는 position 뒤에 슬래시로 써야 한다. → <code>url(a.jpg) center/cover</code></p></div>
+                </details>
+                <details class="quiz"><summary>Q7. relative와 absolute 중 원래 자리가 남는 것은?</summary>
+                    <div><p><b>relative</b> — absolute는 기본 흐름에서 빠져서 뒤 요소가 그 자리로 올라온다.</p></div>
+                </details>
+                <details class="quiz"><summary>Q8. 자식 둘에 float를 줬더니 부모의 배경이 사라졌다. 이유와 해결 방법은?</summary>
+                    <div><p>부모가 float 자식의 높이를 인식하지 못한다. → <code>부모::after{ content:&quot;&quot;; display:block; clear:both; }</code></p></div>
+                </details>
+                <details class="quiz"><summary>Q9. <code>transition-property:width;</code>만 썼는데 너비가 바로 바뀐다. 이유는?</summary>
+                    <div><p>지속 시간이 없다(기본 0초). → <code>transition-duration:1s;</code>를 함께 쓴다.</p></div>
+                </details>
+                <details class="quiz"><summary>Q10. <code>transition:width, 1s, ease-in, 1s;</code>는 무엇이 잘못됐을까?</summary>
+                    <div><p>값 사이는 띄어쓰기로 구분한다. 쉼표는 전환을 여러 개 나열하는 기호다. → <code>transition:width 1s ease-in 1s;</code></p></div>
+                </details>
+            </article>
+        </section>
+
         <!-- ===================== 학습 예정 ===================== -->
         <section class="part pending">
             <h2 id="next"><span class="no">NEXT</span>아직 공부하지 않은 절</h2>
