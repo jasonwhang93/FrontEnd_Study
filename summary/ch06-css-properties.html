@@ -16,13 +16,13 @@
         <header class="hero" data-no="06">
             <div class="eyebrow">Part 2 · CSS — Chapter 06</div>
             <h1>CSS 필수 속성 다루기</h1>
-            <p>5장에서 "무엇을 고를지"를 배웠다면, 6장은 "어떻게 꾸밀지"다. 선언부에 쓰는 속성과 값을 배운다. 지금은 6.1 ~ 6.6까지 정리했고, 나머지 절은 공부하는 대로 이 페이지에 이어 붙인다.</p>
+            <p>5장에서 "무엇을 고를지"를 배웠다면, 6장은 "어떻게 꾸밀지"다. 선언부에 쓰는 속성과 값을 배운다. 지금은 6.1 ~ 6.7까지 정리했고, 나머지 절은 공부하는 대로 이 페이지에 이어 붙인다.</p>
             <div class="hero-meta">
-                <span>📅 2026-12-02 ~ 12-11</span>
+                <span>📅 2026-12-02 ~ 12-14</span>
                 <span>📂 part2-css/ch06-css-properties</span>
-                <span>⏳ 9개 절 중 6개 완료 (6.1 ~ 6.6)</span>
+                <span>⏳ 9개 절 중 7개 완료 (6.1 ~ 6.7)</span>
             </div>
-            <div class="hero-bar" title="진행률 6/9"><i style="width:67%"></i></div>
+            <div class="hero-bar" title="진행률 7/9"><i style="width:78%"></i></div>
         </header>
 
         <!-- ===================== 6장 도입 ===================== -->
@@ -2386,10 +2386,477 @@ transition-property:all;                              /* #3 모든 속성 */</pr
             </article>
         </section>
 
+        <!-- ===================== 6.7 ===================== -->
+        <section class="part">
+            <h2 id="s67"><span class="no">6.7</span>애니메이션 속성으로 전환 효과 제어하기</h2>
+            <p class="part-lead">애니메이션(animation) 속성은 전환 효과 속성과 함께 CSS3에서 추가됐고, <b>전환 효과 속성보다 더 정확하고 부드럽게</b> 전환 효과를 제어한다. 주요 문법 구성은 애니메이션을 적용할 스타일 속성과 <b>키 프레임(@keyframes)</b>이다. 아래 예제는 결과 화면의 <b>↻ 다시 실행</b>을 누르면 처음부터 다시 볼 수 있다.</p>
+            <div class="src-links">
+                <a href="../part2-css/ch06-css-properties/06-07-animation.html">📄 내 공부 파일 06-07-animation.html</a>
+            </div>
+
+            <article class="card">
+                <h3>애니메이션 속성 한눈에 보기</h3>
+                <div class="tbl-wrap"><table>
+                    <thead><tr><th>속성</th><th>하는 일</th><th>형식 · 값</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>@keyframes</code></td><td>시점별 스타일을 정의 (키 프레임)</td><td class="wrap"><code>@keyframes 이름{ 0%{ } 100%{ } }</code></td></tr>
+                        <tr><td><code>animation-name</code></td><td>적용할 키 프레임명</td><td class="wrap"><code>animation-name:&lt;키 프레임명&gt;;</code></td></tr>
+                        <tr><td><code>animation-duration</code></td><td>지속 시간</td><td class="wrap"><code>animation-duration:&lt;지속 시간&gt;;</code></td></tr>
+                        <tr><td><code>animation-delay</code></td><td>시작 전에 기다리는 시간</td><td class="wrap"><code>animation-delay:&lt;지연 시간&gt;;</code></td></tr>
+                        <tr><td><code>animation-fill-mode</code></td><td>실행 전과 후의 스타일</td><td class="wrap">none · forwards · backwards · both</td></tr>
+                        <tr><td><code>animation-iteration-count</code></td><td>반복 횟수</td><td class="wrap"><code>animation-iteration-count:&lt;횟수&gt;;</code></td></tr>
+                        <tr><td><code>animation-play-state</code></td><td>재생 상태</td><td class="wrap">running · paused</td></tr>
+                        <tr><td><code>animation-direction</code></td><td>진행 방향</td><td class="wrap"><code>animation-direction:&lt;속성값&gt;;</code></td></tr>
+                        <tr><td><code>animation-timing-function</code></td><td>진행 속도</td><td class="wrap">transition-timing-function과 같은 값</td></tr>
+                        <tr><td><code>animation</code></td><td>한 번에 지정</td><td class="wrap">띄어쓰기로 구분</td></tr>
+                    </tbody>
+                </table></div>
+                <div class="callout mine"><b>✍️ 전환(6.6)과 애니메이션(6.7)의 차이</b>
+                    <ul>
+                        <li><b>전환</b> : <code>:hover</code>처럼 값이 바뀌는 계기가 있어야 시작한다. 시작 값과 끝 값 두 상태뿐이다.</li>
+                        <li><b>애니메이션</b> : 페이지를 열면 스스로 시작한다. 중간 시점, 반복, 방향, 일시 정지까지 제어한다.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3 id="s671"><span class="no">6.7.1</span>키 프레임 정의하기</h3>
+                <p>애니메이션은 정지된 이미지를 연속적으로 보여 줘서 움직이는 것처럼 보이게 한다. 애니메이션 속성은 전환 효과 속성과 다르게 <b>키 프레임(@keyframes)을 정의해서 실행</b>해야 한다.</p>
+                <p>키 프레임은 애니메이션이 진행되는 과정에서 <b>특정 시점에 발생해야 하는 여러 작업을 정의하는 문법</b>이다. 따라서 시작과 종료에 해당하는 최소 2개 시점의 스타일이 정의되어야 한다.</p>
+                <div class="syntax">@keyframes&lt;키 프레임명&gt;{
+    0%{/* CSS 코드 */}
+    n%{/* CSS 코드 */}
+    100%{/* CSS 코드 */}
+}</div>
+                <div class="callout observe"><b>🔎 보충</b>
+                    <p>실제 코드에서는 @keyframes와 키 프레임명 사이를 띄어 쓴다. 예) <code>@keyframes bgchange{ ... }</code></p>
+                </div>
+                <ul>
+                    <li>특정 시점은 0%, 100%처럼 <b>시간에 대한 퍼센트</b>로 지정한다.</li>
+                    <li>시작 0%와 종료 100%는 <b>from</b>과 <b>to</b> 키워드로 바꿔 쓸 수 있다.</li>
+                    <li>중간에 얼마든지 시점을 정해 스타일을 정의할 수 있다.</li>
+                </ul>
+<pre class="block" data-lang="css">/* #1 시작과 종료 */
+@keyframes bgchange{
+    0%{background-color:red;}
+    100%{background-color:green;}
+}
+
+/* #2 from · to 키워드 (#1 과 같은 뜻) */
+@keyframes bgchange{
+    from{background-color:red;}
+    to{background-color:green;}
+}</pre>
+                <div class="demo" data-title="6.7.1 #3 · 중간 시점 추가 (0% · 25% · 50% · 100%)" data-ex="06-07-1-3-keyframes-steps" data-replay>
+<script type="text/plain" class="css">
+@keyframes bgchange{
+    0%{background-color:red;}
+    25%{background-color:orange;}
+    50%{background-color:yellow;}
+    100%{background-color:green;}
+}
+
+/* 키 프레임을 눈으로 보려고 덧붙인 CSS : 상자에 키 프레임을 연결 (6.7.2 · 6.7.3 에서 배운다) */
+.box{
+    width:100px;
+    height:100px;
+    background-color:red;
+    animation-name:bgchange;
+    animation-duration:5s;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="box"></div>
+</script>
+                    <div class="demo-note">✔ 0% 빨강 → 25% 주황 → 50% 노랑 → 100% 초록. 5초짜리 애니메이션이면 0초 · 1.25초 · 2.5초 · 5초 시점<br>✔ 시점과 시점 사이의 색은 웹 브라우저가 자연스럽게 이어 준다<br>✔ 노랑(50%)에서 초록(100%)까지가 전체의 절반이라 이 구간이 가장 천천히 바뀐다</div>
+                </div>
+                <div class="keyline">
+                    <span class="k k-red">0%<small>0초</small></span><span class="k k-orange">25%<small>1.25초</small></span><span class="k k-yellow">50%<small>2.5초</small></span><span class="k k-green">100%<small>5초</small></span>
+                </div>
+                <p class="muted">5초짜리 애니메이션일 때 각 시점의 시간. 시점과 시점 사이의 색은 웹 브라우저가 자연스럽게 이어 준다.</p>
+            </article>
+
+            <article class="card">
+                <h3 id="s672"><span class="no">6.7.2</span>animation-name 속성</h3>
+                <p>특정 요소에서 적용할 <b>키 프레임명</b>을 지정한다.</p>
+                <div class="syntax">animation-name:&lt;키 프레임명&gt;;</div>
+                <div class="demo" data-title="6.7.2 #1 · 키 프레임명 지정 (① 은 내가 만든 코드)" data-ex="06-07-2-1-animation-name" data-replay>
+<script type="text/plain" class="css">
+.anim-name-box{
+    width:200px;
+    height:100px;
+    background-color:red;
+    animation-name:bgchange;           /* 적용할 키 프레임명 */
+}
+@keyframes bgchange{
+    0%{background-color:red;}
+    25%{background-color:orange;}
+    50%{background-color:yellow;}
+    100%{background-color:green;}
+}
+
+/* ② 비교용 상자 : 지속 시간을 더함 */
+.more{
+    animation-duration:5s;
+}
+</script>
+<script type="text/plain" class="html">
+<p>① 내가 만든 코드 그대로</p>
+<div class="anim-name-box"></div>
+<p>② 비교용 : animation-duration:5s 를 더한 상자</p>
+<div class="anim-name-box more"></div>
+</script>
+                    <div class="demo-note">✘ ① animation-name 으로 키 프레임을 지정했지만 지속 시간이 없다(기본 0초) → 움직이지 않고 빨강 그대로<br>✔ ② animation-duration:5s 를 더하니 bgchange 키 프레임대로 색이 바뀐다 → 6.7.3 TIP 의 &quot;3가지 중 하나라도 빠지면 적용되지 않는다&quot;</div>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3 id="s673"><span class="no">6.7.3</span>animation-duration 속성</h3>
+                <p>애니메이션을 <b>지속할 시간</b>을 설정한다. 초(s)나 밀리초(ms) 단위로 쓴다.</p>
+                <div class="syntax">animation-duration:&lt;지속 시간&gt;;</div>
+                <div class="demo" data-title="6.7.3 #1 · 5초 동안 배경색 변경" data-ex="06-07-3-1-animation-duration" data-replay>
+<script type="text/plain" class="css">
+div{
+    width:100px;
+    height:100px;
+    background-color:red;
+    animation-name:bgchange;
+    animation-duration:5s;
+}
+@keyframes bgchange{
+    0%{background-color:red;}
+    25%{background-color:orange;}
+    50%{background-color:yellow;}
+    100%{background-color:green;}
+}
+</script>
+<script type="text/plain" class="html">
+<div></div>
+</script>
+                    <div class="demo-note">✔ animation-duration:5s → 5초 동안 빨강 → 주황 → 노랑 → 초록 순으로 바뀐다<br>✔ 5초가 지나면 다시 처음의 빨강으로 돌아간다. 애니메이션은 한 번 실행하고 나면 실행되기 전 상태로 돌아가기 때문 (초록에서 빨강으로 갑자기 바뀐다)</div>
+                </div>
+                <p>애니메이션은 5초 동안 실행됐다가 다시 초기색인 빨강으로 돌아간다. <b>애니메이션은 한 번 실행하고 나면 실행되기 전 상태로 돌아가기</b> 때문이다.</p>
+                <div class="callout note"><b>💡 TIP</b>
+                    <p>애니메이션은 <b>키 프레임, animation-name, animation-duration</b>만 있으면 전환 효과를 적용할 수 있다. 그러나 3가지 중 하나라도 빠지면 적용되지 않는다. 3가지를 기본으로 나머지 속성을 추가하면 더 세부적으로 제어할 수 있다.</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3 id="s674"><span class="no">6.7.4</span>animation-delay 속성</h3>
+                <p>애니메이션 실행을 <b>지연</b>한다. 초나 밀리초 단위의 시간을 넣는다.</p>
+                <div class="syntax">animation-delay:&lt;지연 시간&gt;;</div>
+                <div class="demo" data-title="6.7.4 #1 · 3초 뒤에 실행" data-ex="06-07-4-1-animation-delay" data-replay>
+<script type="text/plain" class="css">
+.anim-delay-box{
+    width:200px;
+    height:100px;
+    background-color:red;
+    animation-name:bgchange;
+    animation-duration:5s;
+    animation-delay:3s;
+}
+@keyframes bgchange{
+    0%{background-color:red;}
+    25%{background-color:orange;}
+    50%{background-color:yellow;}
+    100%{background-color:green;}
+}
+</script>
+<script type="text/plain" class="html">
+<div class="anim-delay-box"></div>
+</script>
+                    <div class="demo-note">✔ animation-delay:3s → 페이지를 열고 3초 동안은 빨강 그대로 기다린다<br>✔ 3초 뒤부터 5초 동안 색이 바뀌고, 끝나면 다시 빨강으로 돌아간다 (모두 8초)</div>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3 id="s675"><span class="no">6.7.5</span>animation-fill-mode 속성</h3>
+                <p>애니메이션이 끝나도 원래 상태로 돌아가지 않고 종료된 시점의 상태를 유지하길 원할 때 쓴다. 애니메이션이 <b>실행되기 전과 후의 스타일</b>을 지정한다.</p>
+                <div class="tbl-wrap"><table>
+                    <caption>표 6-23 animation-fill-mode 속성값</caption>
+                    <thead><tr><th>속성값</th><th>상태</th><th>설명</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>none</code></td><td>실행 전</td><td class="wrap">시작 지점(0%, from)의 스타일을 적용하지 않고 대기한다.</td></tr>
+                        <tr><td><code>none</code></td><td>실행 후</td><td class="wrap">실행되기 전의 스타일 적용 상태로 돌아간다.</td></tr>
+                        <tr><td><code>forwards</code></td><td>실행 전</td><td class="wrap">시작 지점(0%, from)의 스타일을 적용하지 않고 대기한다.</td></tr>
+                        <tr><td><code>forwards</code></td><td>실행 후</td><td class="wrap">키 프레임에 정의된 종료 시점(100%, to)의 스타일을 적용하고 대기한다.</td></tr>
+                        <tr><td><code>backwards</code></td><td>실행 전</td><td class="wrap">키 프레임에 정의된 시작 지점(0%, from)의 스타일을 적용하고 대기한다.</td></tr>
+                        <tr><td><code>backwards</code></td><td>실행 후</td><td class="wrap">실행되기 전의 스타일 적용 상태로 돌아간다.</td></tr>
+                        <tr><td><code>both</code></td><td>실행 전</td><td class="wrap">키 프레임에 정의된 시작 지점(0%, from)의 스타일을 적용하고 대기한다.</td></tr>
+                        <tr><td><code>both</code></td><td>실행 후</td><td class="wrap">키 프레임에 정의된 종료 시점(100%, to)의 스타일을 적용하고 대기한다.</td></tr>
+                    </tbody>
+                </table></div>
+                <p>대부분 애니메이션이 종료된 후에 상태 유지를 목적으로 사용하기 때문에 <b>forwards를 가장 많이 사용</b>한다.</p>
+                <div class="demo" data-title="6.7.5 #1 · 끝난 뒤 상태 유지 (forwards)" data-ex="06-07-5-1-fill-mode-forwards" data-replay>
+<script type="text/plain" class="css">
+div{
+    width:100px;
+    height:100px;
+    background-color:red;
+    animation-name:bgchange;
+    animation-duration:5s;
+    animation-fill-mode:forwards;
+}
+@keyframes bgchange{
+    0%{background-color:red;}
+    25%{background-color:orange;}
+    50%{background-color:yellow;}
+    100%{background-color:green;}
+}
+</script>
+<script type="text/plain" class="html">
+<div></div>
+</script>
+                    <div class="demo-note">✔ animation-fill-mode:forwards → 5초 뒤 애니메이션이 끝나도 빨강으로 돌아가지 않고 종료 시점(100%)의 초록이 유지된다</div>
+                </div>
+                <div class="demo" data-title="표 6-23 값 활용 · none / forwards / backwards / both (지연 3초)" data-ex="06-07-5-t23-fill-mode-values" data-replay>
+<script type="text/plain" class="css">
+@keyframes fill{
+    from{background-color:red;}
+    to{background-color:green;}
+}
+.box{
+    width:160px;
+    height:50px;
+    margin-bottom:10px;
+    background-color:gray;   /* 원래 스타일 : 회색 */
+    color:white;
+    animation-name:fill;
+    animation-duration:3s;
+    animation-delay:3s;
+}
+.none{
+    animation-fill-mode:none;
+}
+.forwards{
+    animation-fill-mode:forwards;
+}
+.backwards{
+    animation-fill-mode:backwards;
+}
+.both{
+    animation-fill-mode:both;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="box none">none</div>
+<div class="box forwards">forwards</div>
+<div class="box backwards">backwards</div>
+<div class="box both">both</div>
+</script>
+                    <div class="demo-note">처음 3초(실행 전) : none · forwards 는 회색, backwards · both 는 빨강(from)<br>끝난 뒤(실행 후) : forwards · both 만 초록(to) 유지, none · backwards 는 회색으로 돌아감<br>실행 전의 차이는 animation-delay 가 있을 때만 보인다</div>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3 id="s676"><span class="no">6.7.6</span>animation-iteration-count 속성</h3>
+                <p>애니메이션은 기본으로 1회 실행하고 종료된다. 이 속성으로 <b>실행 횟수</b>를 조절한다. 무한으로 반복하는 <code>infinite</code> 값도 쓸 수 있다.</p>
+                <div class="syntax">animation-iteration-count:&lt;횟수&gt;;</div>
+                <div class="demo" data-title="6.7.6 #2 · 무한 반복 (infinite)" data-ex="06-07-6-2-iteration-infinite" data-replay>
+<script type="text/plain" class="css">
+div{
+    width:100px;
+    height:100px;
+    background-color:red;
+    animation-name:bgchange;          /* 움직이려면 필요한 두 줄 (6.7.3 TIP) */
+    animation-duration:5s;
+    animation-iteration-count:infinite;
+}
+@keyframes bgchange{
+    0%{background-color:red;}
+    25%{background-color:orange;}
+    50%{background-color:yellow;}
+    100%{background-color:green;}
+}
+</script>
+<script type="text/plain" class="html">
+<div></div>
+</script>
+                    <div class="demo-note">✔ animation-iteration-count:infinite → 끝없이 반복한다. 새로 고침을 하지 않아도 계속 볼 수 있다</div>
+                </div>
+                <p>3회 반복은 <code>animation-iteration-count:3;</code> (<a href="../part2-css/ch06-css-properties/examples/06-07-6-1-iteration-count.html">#1 예제</a>). 정리할 때는 이 한 줄만 적었는데, name과 duration이 함께 있어야 움직인다.</p>
+            </article>
+
+            <article class="card">
+                <h3 id="s677"><span class="no">6.7.7</span>animation-play-state 속성</h3>
+                <p>애니메이션의 <b>재생 상태</b>를 지정한다.</p>
+                <div class="tbl-wrap"><table>
+                    <caption>표 6-24 animation-play-state 속성값</caption>
+                    <thead><tr><th>속성값</th><th>설명</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>paused</code></td><td>애니메이션의 실행을 일시 정지한다.</td></tr>
+                        <tr><td><code>running</code></td><td>애니메이션을 실행한다.</td></tr>
+                    </tbody>
+                </table></div>
+                <p>전환 효과 속성과 다르게 애니메이션은 <b>실행 도중에 일시 정지하거나 다시 재생</b>할 수 있다. 버튼으로 이렇게 하려면 HTML과 CSS만으로는 안 되고 자바스크립트를 함께 써야 한다.</p>
+                <p>책 예제는 start · paused 버튼으로 상자를 움직인다 → <a href="../part2-css/ch06-css-properties/examples/06-07-7-1-play-state.html">6.7.7 #1 예제 열기 (버튼 + 자바스크립트)</a>. 아래는 <code>:hover</code>를 써서 CSS만으로 멈추는 값 활용 예제다.</p>
+                <div class="demo" data-title="표 6-24 값 활용 · running / paused / 마우스를 올리면 정지" data-ex="06-07-7-t24-play-state-values" data-replay>
+<script type="text/plain" class="css">
+@keyframes move{
+    from{
+        left:0;
+    }
+    to{
+        left:300px;
+    }
+}
+.box{
+    position:relative;
+    width:100px;
+    height:50px;
+    margin-bottom:10px;
+    background-color:red;
+    color:white;
+    animation-name:move;
+    animation-duration:4s;
+    animation-iteration-count:infinite;
+}
+.running{
+    animation-play-state:running;
+}
+.paused{
+    animation-play-state:paused;
+}
+.track:hover .box{
+    animation-play-state:paused;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="box running">running</div>
+<div class="box paused">paused</div>
+<div class="track">
+    <div class="box running">마우스를 올리면 정지</div>
+</div>
+</script>
+                    <div class="demo-note">✔ .running : 실행 (기본값)<br>✔ .paused : 애니메이션이 지정되어 있지만 처음 자리에서 움직이지 않는다<br>✔ .track:hover .box : 셋째 줄에 마우스를 올리면 그 자리에서 멈추고, 내리면 이어서 움직인다</div>
+                </div>
+                <div class="callout mine"><b>✍️ 정리하면서 틀렸던 것</b>
+                    <p>script에 <code>"runnning"</code>(n 3개)으로 적어서 start 버튼이 동작하지 않았다. CSS 값의 오타는 오류 없이 무시되어서 찾기 어렵다.</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3 id="s678"><span class="no">6.7.8</span>animation-direction 속성</h3>
+                <p>애니메이션의 <b>진행 방향</b>을 지정한다.</p>
+                <div class="syntax">animation-direction:&lt;속성값&gt;;</div>
+                <div class="tbl-wrap"><table>
+                    <caption>표 6-25 animation-direction 속성값</caption>
+                    <thead><tr><th>속성값</th><th>설명</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>normal</code></td><td class="wrap">애니메이션의 진행 방향을 키 프레임에 정의된 시간 순서대로 진행한다. (from → to)</td></tr>
+                        <tr><td><code>reverse</code></td><td class="wrap">애니메이션의 진행 방향을 키 프레임에 정의된 시간 순서의 역으로 진행한다. (to → from)</td></tr>
+                        <tr><td><code>alternate</code></td><td class="wrap">애니메이션이 1회 이상 실행될 경우 홀수 번째는 normal로, 짝수 번째는 reverse로 진행한다.</td></tr>
+                        <tr><td><code>alternate-reverse</code></td><td class="wrap">애니메이션이 1회 이상 실행될 경우 홀수 번째는 reverse로, 짝수 번째는 normal로 진행한다.</td></tr>
+                    </tbody>
+                </table></div>
+                <p>애니메이션은 키 프레임에 정의한 순서대로 진행된다. 키 프레임을 건드리지 못할 때 진행 방향만 바꾸고 싶다면 이 속성을 쓴다. 책 예제는 6.7.7 예제에 <code>animation-direction:reverse;</code> 한 줄을 더한 것이다 → <a href="../part2-css/ch06-css-properties/examples/06-07-8-1-direction-reverse.html">6.7.8 #1 예제 열기</a></p>
+                <div class="demo" data-title="표 6-25 값 활용 · normal / reverse / alternate / alternate-reverse" data-ex="06-07-8-t25-direction-values" data-replay>
+<script type="text/plain" class="css">
+@keyframes move{
+    from{
+        left:0;
+    }
+    to{
+        left:300px;
+    }
+}
+.box{
+    position:relative;
+    width:150px;
+    height:40px;
+    margin-bottom:10px;
+    background-color:red;
+    color:white;
+    animation-name:move;
+    animation-duration:3s;
+    animation-iteration-count:infinite;
+}
+.normal{
+    animation-direction:normal;
+}
+.reverse{
+    animation-direction:reverse;
+}
+.alternate{
+    animation-direction:alternate;
+}
+.alternate-reverse{
+    animation-direction:alternate-reverse;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="box normal">normal</div>
+<div class="box reverse">reverse</div>
+<div class="box alternate">alternate</div>
+<div class="box alternate-reverse">alternate-reverse</div>
+</script>
+                    <div class="demo-note">✔ normal : 매번 왼쪽(from)에서 오른쪽(to)으로<br>✔ reverse : 매번 오른쪽(to)에서 왼쪽(from)으로<br>✔ alternate : 왼쪽에서 출발해 왔다 갔다<br>✔ alternate-reverse : 오른쪽에서 출발해 왔다 갔다</div>
+                </div>
+                <div class="callout note"><b>📝 Note · animation-timing-function 속성</b>
+                    <p>애니메이션의 속도를 지정할 때 쓴다. 작동 방식이 transition-timing-function(6.6.5)과 똑같아서 책은 설명을 생략한다. <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-timing-function" target="_blank" rel="noopener">MDN animation-timing-function</a> 참고.</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3 id="s679"><span class="no">6.7.9</span>animation 속성으로 한 번에 지정하기</h3>
+                <p>앞에서 살펴본 모든 애니메이션 속성은 <b>단축 속성 animation</b>으로 한 번에 작성할 수 있다. 전부 적을 필요는 없고 적용하고 싶은 속성만 적으면 된다.</p>
+                <div class="syntax">animation:&lt;name&gt; &lt;duration&gt; &lt;timing-function&gt; &lt;delay&gt; &lt;iteration-count&gt; &lt;direction&gt; &lt;fill-mode&gt; &lt;play-state&gt;;</div>
+                <div class="demo" data-title="6.7.9 #1 · animation 한 줄로 작성" data-ex="06-07-9-1-animation-shorthand" data-replay>
+<script type="text/plain" class="css">
+div{
+    width:100px;
+    height:100px;
+    background-color:red;
+    position:relative;
+    animation:bgchange 5s 3 ease-in;
+}
+@keyframes bgchange{
+    0%{background-color:red;}
+    25%{background-color:orange;}
+    50%{background-color:yellow;}
+    100%{background-color:green;}
+}
+</script>
+<script type="text/plain" class="html">
+<div></div>
+</script>
+                    <div class="demo-note">✔ animation:bgchange 5s 3 ease-in → 키 프레임 bgchange 를 5초 동안, 3회, ease-in 속도로 실행한다<br>✔ 값 사이는 띄어쓰기로 구분한다. 적지 않은 속성(delay, direction, fill-mode, play-state)은 기본값이 된다<br>✔ 시간 값이 하나면 지속 시간. 두 개를 쓰면 앞이 지속 시간, 뒤가 지연 시간 (6.6.6 transition 과 같다)</div>
+                </div>
+                <div class="callout warn"><b>⚠️ 단축 속성은 적지 않은 값을 기본값으로 되돌린다</b>
+                    <p>개별 속성을 쓴 뒤에 animation 단축 속성을 쓰면 앞에서 지정한 name, play-state, fill-mode가 지워진다. 6.7 정리 때 예제 CSS를 한 style에 모았더니, 맨 마지막의 이 단축 속성이 모든 div를 덮어써서 6.7.7의 버튼이 동작하지 않았다.</p>
+                </div>
+            </article>
+
+            <article class="card keys">
+                <h3>📌 6.7 핵심 정리</h3>
+                <dl class="kw">
+                    <div><dt>애니메이션 (animation)</dt><dd>키 프레임에 정의한 시점별 스타일대로 요소를 스스로 변하게 하는 속성</dd></div>
+                    <div><dt>키 프레임 (@keyframes)</dt><dd>특정 시점(0% ~ 100%, from · to)에 적용할 스타일을 정의하는 문법</dd></div>
+                    <div><dt>animation-name · duration</dt><dd>적용할 키 프레임명과 지속 시간</dd></div>
+                    <div><dt>animation-delay</dt><dd>시작 전에 기다리는 시간</dd></div>
+                    <div><dt>animation-fill-mode</dt><dd>실행 전과 후의 스타일 (none, forwards, backwards, both)</dd></div>
+                    <div><dt>animation-iteration-count</dt><dd>반복 횟수 (숫자, infinite)</dd></div>
+                    <div><dt>animation-play-state</dt><dd>재생 상태 (running, paused)</dd></div>
+                    <div><dt>animation-direction</dt><dd>진행 방향 (normal, reverse, alternate, alternate-reverse)</dd></div>
+                </dl>
+                <ol class="remember">
+                    <li>기본 3가지 = 키 프레임 + <code>animation-name</code> + <code>animation-duration</code>. 하나라도 빠지면 움직이지 않는다.</li>
+                    <li>키 프레임은 "정의"이고, animation-name으로 요소에 "연결"해야 실행된다.</li>
+                    <li>시점은 시간에 대한 퍼센트 : 5초짜리면 25% = 1.25초. from = 0%, to = 100%</li>
+                    <li>애니메이션은 끝나면 실행 전 상태로 돌아간다 → 유지하려면 <code>animation-fill-mode:forwards</code></li>
+                    <li>반복은 <code>animation-iteration-count</code> (기본 1회, infinite는 무한)</li>
+                    <li>reverse는 to → from, alternate는 왔다 갔다 (2회 이상 반복할 때 의미가 있다)</li>
+                    <li><code>animation-play-state</code>로 멈추고 다시 재생할 수 있다. 버튼은 자바스크립트, :hover는 CSS만으로.</li>
+                    <li>단축 속성은 띄어쓰기로 구분 : <code>animation:bgchange 5s 3 ease-in;</code> 적지 않은 속성은 기본값이 된다.</li>
+                    <li>전환은 계기가 필요하고 두 상태뿐, 애니메이션은 스스로 시작하고 중간 시점 · 반복 · 방향 · 정지까지 제어한다.</li>
+                </ol>
+            </article>
+        </section>
+
         <!-- ===================== 확인 질문 ===================== -->
         <section class="part">
             <h2 id="check"><span class="no">Q</span>확인 질문</h2>
-            <p class="part-lead">6.1 ~ 6.6에서 배운 것을 확인하는 질문 10개. 스스로 답해 본 뒤 질문을 눌러 답을 확인한다.</p>
+            <p class="part-lead">6.1 ~ 6.7에서 배운 것을 확인하는 질문 12개. 스스로 답해 본 뒤 질문을 눌러 답을 확인한다.</p>
             <article class="card">
                 <h3>눌러서 답 확인하기</h3>
                 <details class="quiz"><summary>Q1. <code>.menu a:hover</code>의 개별성 점수는?</summary>
@@ -2422,6 +2889,12 @@ transition-property:all;                              /* #3 모든 속성 */</pr
                 <details class="quiz"><summary>Q10. <code>transition:width, 1s, ease-in, 1s;</code>는 무엇이 잘못됐을까?</summary>
                     <div><p>값 사이는 띄어쓰기로 구분한다. 쉼표는 전환을 여러 개 나열하는 기호다. → <code>transition:width 1s ease-in 1s;</code></p></div>
                 </details>
+                <details class="quiz"><summary>Q11. <code>animation-name:bgchange;</code>만 썼는데 움직이지 않는다. 무엇이 빠졌을까?</summary>
+                    <div><p><b>animation-duration</b> — 키 프레임, name, duration 3가지가 모두 있어야 한다. (키 프레임 bgchange가 정의되어 있는지도 확인)</p></div>
+                </details>
+                <details class="quiz"><summary>Q12. 5초 동안 초록으로 바뀐 상자가 끝나자마자 빨강으로 돌아간다. 초록을 유지하려면?</summary>
+                    <div><p><code>animation-fill-mode:forwards;</code> — 애니메이션은 끝나면 실행 전 상태로 돌아가기 때문.</p></div>
+                </details>
             </article>
         </section>
 
@@ -2431,7 +2904,6 @@ transition-property:all;                              /* #3 모든 속성 */</pr
             <div class="card">
                 <h3>공부하면 이 페이지에 이어서 정리</h3>
                 <ul>
-                    <li>6.7 애니메이션 속성으로 전환 효과 제어하기</li>
                     <li>6.8 변형 효과 적용하기</li>
                     <li>6.9 웹 폰트와 아이콘 폰트 사용하기</li>
                     <li>6장 1분 퀴즈 · 마무리 · 셀프 체크</li>

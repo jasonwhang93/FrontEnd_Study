@@ -321,3 +321,12 @@ figure.curve img{ display:block; width:100%; max-width:640px; margin:0 auto; hei
 figure.curve figcaption{ margin-top:10px; font-size:13.5px; color:#555; text-align:center; }
 .proplist{ display:flex; flex-wrap:wrap; gap:6px; }
 .muted{ color:var(--muted); font-size:13.5px; }
+
+/* ---------- 키 프레임 시점 띠 : 6.7부터 사용 ---------- */
+.keyline{ display:flex; margin:14px 0 6px; border-radius:10px; overflow:hidden; border:1px solid var(--line); max-width:560px; }
+.keyline .k{ padding:8px 10px; font-weight:700; font-size:13.5px; color:#111; display:flex; flex-direction:column; }
+.keyline .k small{ font-weight:500; font-size:12px; }
+.keyline .k-red{ flex:25; background:#ff5a4d; }
+.keyline .k-orange{ flex:25; background:#ffa53a; }
+.keyline .k-yellow{ flex:50; background:#ffe24a; }
+.keyline .k-green{ flex:0 0 76px; background:#3aa655; color:#fff; }

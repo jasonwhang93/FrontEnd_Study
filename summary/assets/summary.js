@@ -123,6 +123,12 @@
         f.srcdoc = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
 <style>html{background:#fff;color-scheme:light}body{margin:12px 14px;font-family:system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}</style>
 ${pick('head')}<style>${pick('css')}</style></head><body>${pick('html')}</body></html>`;
+        // data-replay 가 있는 예제(애니메이션)는 결과 화면을 처음부터 다시 실행하는 버튼을 붙인다
+        if (d.hasAttribute('data-replay')) {
+            const rb = el('button', 'copy', '↻ 다시 실행'); rb.type = 'button';
+            rb.addEventListener('click', () => { const doc = f.srcdoc; f.srcdoc = doc; });
+            $('.pane-label', view).append(rb);
+        }
         const fixed = Number(d.dataset.h || 0);
         f.style.height = (fixed || 60) + 'px';
         const fit = () => {
