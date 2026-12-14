@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.7.7 #1 animation-play-state</title>
+    <!--
+        6.7.7 #1 animation-play-state
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
+        06-07-animation.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 06-07-animation.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제 → 가로선 → ✔ 설명 → 책 내용(실행 결과 설명)
+        ※ 예제 CSS 가 div, from, to 선택자를 쓰기 때문에, 책 내용의 글은 그 규칙에 걸리지 않는 p 태그에 담았다.
+    -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        div{
+            width:100px;
+            height:100px;
+            background-color:red;
+            position:relative;
+            animation-name:move;
+            animation-duration:10s;
+            animation-fill-mode:forwards;
+            animation-play-state:paused;
+        }
+        @keyframes move{
+            from{
+                left:0;
+            }
+            to{
+                left:300px;
+            }
+        }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분 ▼▼▼ */
+        /* 책 내용 영역 : 예제의 div, from, to 규칙과 겹치지 않게 글은 p 태그에 담고(상자는 section, 표는 table), class 이름은 모두 note 로 시작했다 */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-sub{
+            margin:15px 0 5px 0;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <header>
+        📘 6.7 애니메이션 속성으로 전환 효과 제어하기 &gt; 6.7.7 animation-play-state 속성 &gt; 예제 #1<br>
+        (06-07-animation.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 06-07-animation.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>animation-play-state 속성은 애니메이션의 재생 상태를 지정한다.<br>
+            속성값으로는 다음 키워드를 사용할 수 있다.</p>
+        <table class="note-table">
+            <caption>표 6-24 animation-play-state 속성값</caption>
+            <tr><th>속성값</th><th>설명</th></tr>
+            <tr><td>paused</td><td>애니메이션의 실행을 일시 정지한다.</td></tr>
+            <tr><td>running</td><td>애니메이션을 실행한다.</td></tr>
+        </table>
+        <p>전환 효과 속성과 다르게 애니메이션 속성은 실행 도중에 일시 정지하거나 일시 정지했다가 다시 재생할 수 있다.<br>
+            하지만 이렇게 작업하려면 순수 HTML과 CSS 코드만으로는 불가능하고 자바스크립트도 함께 사용해야 한다.<br>
+            아직은 자바스크립트를 배우기 전이므로 적용 모습만 예제 코드로 확인해 보세요.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <div></div>
+    <button id="start">start</button>
+    <button id="paused">paused</button>
+    <script>
+        const box = document.querySelector("div");
+        document.getElementById("start").addEventListener("click", function(){
+            box.style.animationPlayState = "running";
+        });
+        document.getElementById("paused").addEventListener("click", function(){
+            box.style.animationPlayState = "paused";
+        });
+    </script>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <p>✔ animation-play-state:paused → 페이지를 열어도 상자가 움직이지 않는다</p>
+        <p>✔ start 버튼 → 자바스크립트가 값을 running 으로 바꿔서 상자가 오른쪽으로 움직이기 시작한다 (10초 동안 left:0 → left:300px)</p>
+        <p>✔ paused 버튼 → 값을 paused 로 바꿔서 그 자리에 멈춘다. 다시 start 를 누르면 멈춘 곳부터 이어서 움직인다</p>
+        <p>✔ position:relative 라서 left 로 움직일 수 있다 (6.5.1). forwards 라서 끝난 뒤 300px 자리에 그대로 있다</p>
+        <p>script 부분은 8장부터 배우는 자바스크립트. 지금은 "버튼을 누르면 animation-play-state 값이 바뀐다" 정도만 본다</p>
+        <p>정리할 때 "runnning"(n 3개)으로 적어서 start 가 동작하지 않았다 → "running"</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제의 실행 결과 설명</h3>
+        <p class="note-figure">🖼 그림 6-77 6.7.7 animation-play-state #1 실행결과 → 이 예제를 실행한 화면</p>
+        <p>animation-play-state 속성값을 paused로 설정했기 때문에 코드를 실행해도 애니메이션이 실행되지 않는다.<br>
+            이때 화면의 start 버튼을 누르면 div 요소에서 애니메이션이 시작되고 paused 버튼을 누르면 일시 정지된다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
+</body>
+</html>

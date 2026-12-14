@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.7.1 #1 키 프레임 (0% · 100%)</title>
+    <!--
+        6.7.1 #1 키 프레임 (0% · 100%)
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
+        06-07-animation.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 06-07-animation.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제 → 가로선 → ✔ 설명 → 책 내용(실행 결과 설명)
+        ※ 예제 CSS 가 class 선택자를 쓰기 때문에, 책 내용의 글은 그 규칙에 걸리지 않는 p 태그에 담았다.
+    -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        @keyframes bgchange{
+            0%{background-color:red;}
+            100%{background-color:green;}
+        }
+
+        /* 키 프레임을 눈으로 보려고 덧붙인 CSS : 상자에 키 프레임을 연결 (6.7.2 · 6.7.3 에서 배운다) */
+        .box{
+            width:100px;
+            height:100px;
+            background-color:red;
+            animation-name:bgchange;
+            animation-duration:5s;
+        }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분 ▼▼▼ */
+        /* 책 내용 영역 : 예제의 class 규칙과 겹치지 않게 글은 p 태그에 담고(상자는 section, 표는 table), class 이름은 모두 note 로 시작했다 */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-sub{
+            margin:15px 0 5px 0;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <header>
+        📘 6.7 애니메이션 속성으로 전환 효과 제어하기 &gt; 6.7.1 키 프레임 정의하기 &gt; 예제 #1<br>
+        (06-07-animation.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 06-07-animation.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>애니메이션(animation) 속성은 전환 효과 속성과 함께 CSS3에서 새로 추가됐는데,<br>
+            전환 효과 속성보다 더 정확하고 부드럽게 전환 효과를 제어할 수 있다.</p>
+        <p>애니메이션 속성의 주요 문법 구성은 애니메이션을 적용할 스타일 속성과 키 프레임(@keyframes)이다.<br>
+            전환 효과 속성보다 더 많은 기능이 있는 애니메이션 관련 속성을 배워 보자.</p>
+        <p>애니메이션은 정지된 이미지를 연속적으로 보여 줘서 움직이는 것처럼 보이게 한다.<br>
+            애니메이션 속성은 이런 애니메이션 효과를 전환 효과에 부여한다.<br>
+            그래서 애니메이션 속성은 전환 효과 속성과 다르게 키 프레임(@keyframes)을 정의해서 실행해야 한다.<br>
+            키 프레임은 애니메이션이 진행되는 과정에서 특정 시점에서 발생해야 하는 여러 작업을 정의하는 문법이다.<br>
+            따라서 키 프레임에는 시작과 종료에 해당하는 최소 2개 시점에 대한 스타일이 정의되어야 한다.</p>
+        <p class="note-format">형식<br>
+            @keyframes&lt;키 프레임명&gt;{<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;0%{/* CSS 코드 */}<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;n%{/* CSS 코드 */}<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;100%{/* CSS 코드 */}<br>
+            }</p>
+        <p class="note-callout">[보충] 실제 코드에서는 @keyframes 와 키 프레임명 사이를 띄어 쓴다.  예) @keyframes bgchange{ ... }</p>
+        <p>다음 키 프레임은 애니메이션의 시작 시점에는 배경색이 빨간색이지만,<br>
+            종료 시점으로 갈수록 초록색으로 변하도록 정의한다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <div class="box"></div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <p>애니메이션은 페이지를 열면 바로 시작한다. 이미 지나갔으면 새로 고침(F5)을 눌러 다시 본다</p>
+        <p>✔ @keyframes bgchange → bgchange 라는 이름의 키 프레임. 0%(시작)에는 빨강, 100%(종료)에는 초록</p>
+        <p>✘ 키 프레임은 "정의"만 한 것이라 이것만으로는 화면에 아무 일도 일어나지 않는다</p>
+        <p>✔ 덧붙인 .box 에 animation-name 과 animation-duration 으로 연결하니 5초 동안 빨강에서 초록으로 바뀐다 (끝나면 다시 빨강)</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
+</body>
+</html>
