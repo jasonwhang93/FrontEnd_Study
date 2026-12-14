@@ -16,13 +16,13 @@
         <header class="hero" data-no="06">
             <div class="eyebrow">Part 2 · CSS — Chapter 06</div>
             <h1>CSS 필수 속성 다루기</h1>
-            <p>5장에서 "무엇을 고를지"를 배웠다면, 6장은 "어떻게 꾸밀지"다. 선언부에 쓰는 속성과 값을 배운다. 지금은 6.1 ~ 6.4까지 정리했고, 나머지 절은 공부하는 대로 이 페이지에 이어 붙인다.</p>
+            <p>5장에서 "무엇을 고를지"를 배웠다면, 6장은 "어떻게 꾸밀지"다. 선언부에 쓰는 속성과 값을 배운다. 지금은 6.1 ~ 6.6까지 정리했고, 나머지 절은 공부하는 대로 이 페이지에 이어 붙인다.</p>
             <div class="hero-meta">
-                <span>📅 2026-12-02 ~ 12-04</span>
+                <span>📅 2026-12-02 ~ 12-11</span>
                 <span>📂 part2-css/ch06-css-properties</span>
-                <span>⏳ 9개 절 중 4개 완료 (6.1 ~ 6.4)</span>
+                <span>⏳ 9개 절 중 6개 완료 (6.1 ~ 6.6)</span>
             </div>
-            <div class="hero-bar" title="진행률 4/9"><i style="width:44%"></i></div>
+            <div class="hero-bar" title="진행률 6/9"><i style="width:67%"></i></div>
         </header>
 
         <!-- ===================== 6장 도입 ===================== -->
@@ -1432,14 +1432,966 @@ div{
             </article>
         </section>
 
+        <!-- ===================== 6.5 ===================== -->
+        <section class="part">
+            <h2 id="s65"><span class="no">6.5</span>위치 속성으로 HTML 요소 배치하기</h2>
+            <p class="part-lead">HTML 요소를 <b>기본 흐름에서 벗어나 원하는 곳에 배치</b>할 수 있는 속성들. 요소의 위치에 관여한다고 해서 위치 속성이라고 한다.</p>
+            <div class="src-links">
+                <a href="../part2-css/ch06-css-properties/06-05-position.html">📄 내 공부 파일 06-05-position.html</a>
+            </div>
+
+            <article class="card">
+                <h3>기본 흐름과 위치 속성 한눈에 보기</h3>
+                <div class="callout note"><b>💡 TIP · 기본 흐름</b>
+                    <p>박스 모델의 성격에 따라 <b>블록 성격이면 줄 바꿈, 인라인 성격이면 수평으로</b> 요소가 배치되는 것을 "기본 흐름에 따라 배치한다"고 표현한다.</p>
+                </div>
+                <div class="tbl-wrap"><table>
+                    <thead><tr><th>속성</th><th>하는 일</th><th>형식</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>position</code></td><td>좌푯값에 따라 배치</td><td><code>position:&lt;속성값&gt;;</code></td></tr>
+                        <tr><td><code>top</code> <code>right</code> <code>bottom</code> <code>left</code></td><td>좌표 속성 (그쪽 기준에서 떨어지는 거리)</td><td><code>top:&lt;크기&gt;;</code></td></tr>
+                        <tr><td><code>z-index</code></td><td>겹친 요소의 앞뒤 순서</td><td><code>z-index:&lt;정숫값&gt;;</code></td></tr>
+                        <tr><td><code>float</code></td><td>요소를 띄워 왼쪽·오른쪽에 배치</td><td><code>float:&lt;속성값&gt;;</code></td></tr>
+                        <tr><td><code>clear</code></td><td>float 해제</td><td><code>clear:&lt;속성값&gt;;</code></td></tr>
+                    </tbody>
+                </table></div>
+                <div class="callout mine"><b>✍️ 두 가지만 물으면 된다</b>
+                    <p>① <b>원래 자리가 남는가?</b> ② <b>무엇을 기준으로 움직이는가?</b> position의 값 5가지와 float는 이 두 질문의 답이 다를 뿐이다.</p>
+                </div>
+                <div class="tbl-wrap"><table>
+                    <thead><tr><th>값</th><th>원래 자리</th><th>기준</th><th>스크롤하면</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>static</code> (기본)</td><td>남음</td><td class="wrap">좌표 속성을 쓸 수 없음</td><td>함께 움직임</td></tr>
+                        <tr><td><code>relative</code></td><td><b>남음</b></td><td class="wrap">자기 자신의 원래 위치</td><td>함께 움직임</td></tr>
+                        <tr><td><code>absolute</code></td><td><b>사라짐</b> (뒤 요소가 올라옴)</td><td class="wrap">브라우저 왼쪽 위 (정확히는 static이 아닌 가장 가까운 부모)</td><td>함께 움직임</td></tr>
+                        <tr><td><code>fixed</code></td><td>사라짐</td><td class="wrap">화면</td><td><b>고정</b></td></tr>
+                        <tr><td><code>sticky</code></td><td>남음</td><td class="wrap">평소엔 static, 임계점부터 fixed처럼</td><td>임계점부터 고정</td></tr>
+                    </tbody>
+                </table></div>
+            </article>
+
+            <article class="card">
+                <h3 id="s651"><span class="no">6.5.1</span>position 속성</h3>
+                <p>HTML 요소를 기본 흐름에서 벗어나 <b>좌푯값에 따라 배치</b>할 때 사용한다.</p>
+                <div class="syntax">position:&lt;속성값&gt;;</div>
+                <div class="tbl-wrap"><table>
+                    <caption>표 6-16 position 속성값</caption>
+                    <thead><tr><th>속성값</th><th>설명</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>static</code></td><td class="wrap">요소를 기본 흐름에 따라 배치한다.</td></tr>
+                        <tr><td><code>relative</code></td><td class="wrap">요소를 기본 흐름에 따라 배치하지만, 좌표 속성을 사용할 수 있다.</td></tr>
+                        <tr><td><code>absolute</code></td><td class="wrap">요소를 기본 흐름에서 벗어나 절대적인 좌표 위치에 따라 배치한다.</td></tr>
+                        <tr><td><code>fixed</code></td><td class="wrap">요소를 기본 흐름에서 벗어나 절대적인 좌표 위치에 따라 배치한다. 단, 스크롤해도 해당 위치에 고정되어 있다.</td></tr>
+                        <tr><td><code>sticky</code></td><td class="wrap">요소를 static 값처럼 기본 흐름에 따라 배치하지만, 지정한 좌표의 임계점에 이르면 fixed 값처럼 화면에 고정된다.</td></tr>
+                    </tbody>
+                </table></div>
+                <h4>1. static</h4>
+                <p>아무런 변화가 없다. 좌표 속성을 사용할 수 없으며 위치 속성을 사용하지 않았을 때와 같다.</p>
+                <div class="callout note"><b>📝 Note · 기본값</b>
+                    <p>위치 속성을 쓰지 않을 때와 같다면 왜 이런 값이 있을까? static이 <b>기본값</b>이기 때문이다. 웹 브라우저의 기본 스타일 시트(6.1.1)에 정의된 속성과 값을 기본값이라고 한다.</p>
+                </div>
+                <div class="demo-note" style="border:0;padding:8px 0 0;background:none">표 값 활용 예제 : <a href="../part2-css/ch06-css-properties/examples/06-05-1-t16-position-values.html">표 6-16 position 속성값</a> · <a href="../part2-css/ch06-css-properties/examples/06-05-1-t17-coordinates.html">표 6-17 좌표 속성</a></div>
+            </article>
+
+            <article class="card">
+                <h3>relative — 원래 자리를 기준으로, 자리는 남긴 채</h3>
+                <p>position 속성값을 relative로 지정하면 요소를 <b>좌표 속성</b>에 따라 배치할 수 있다.</p>
+                <div class="tbl-wrap"><table>
+                    <caption>표 6-17 좌표 속성</caption>
+                    <thead><tr><th>속성명</th><th>설명</th><th>양수 값을 주면</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>top</code></td><td>위쪽을 기준으로 좌푯값을 지정한다.</td><td>아래로 이동</td></tr>
+                        <tr><td><code>right</code></td><td>오른쪽을 기준으로 좌푯값을 지정한다.</td><td>왼쪽으로 이동</td></tr>
+                        <tr><td><code>bottom</code></td><td>아래쪽을 기준으로 좌푯값을 지정한다.</td><td>위로 이동</td></tr>
+                        <tr><td><code>left</code></td><td>왼쪽을 기준으로 좌푯값을 지정한다.</td><td>오른쪽으로 이동</td></tr>
+                    </tbody>
+                </table></div>
+                <ul>
+                    <li><b>좌표계</b> : 요소가 웹 브라우저에 표시될 때 x축, y축, z축에 따라 배치되는 개념. 기준점은 (0, 0, 0) 형태로 쓴다.</li>
+                    <li>relative일 때 기준점은 <b>요소 자신의 왼쪽 위 모서리</b>이다.</li>
+                </ul>
+                <div class="demo" data-title="6.5.1 #1 · relative + left:100px" data-ex="06-05-1-1-relative-left">
+<script type="text/plain" class="css">
+.box{
+    width:100px;
+    height:100px;
+}
+.red-box{
+    background-color:red;
+}
+.green-box{
+    background-color:green;
+    position:relative;
+    left:100px;
+}
+.blue-box{
+    background-color:blue;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="box red-box"></div>
+<div class="box green-box"></div>
+<div class="box blue-box"></div>
+</script>
+                </div>
+                <p>왼쪽을 기준으로 100px 이동하므로 요소가 <b>오른쪽으로</b> 밀려난다. 여기에 top 속성을 추가하면 아래로도 밀려난다.</p>
+                <div class="demo" data-title="6.5.1 #2 · relative + left · top 100px" data-ex="06-05-1-2-relative-left-top" data-h="330">
+<script type="text/plain" class="css">
+.box{
+    width:100px;
+    height:100px;
+}
+.red-box{
+    background-color:red;
+}
+.green-box{
+    background-color:green;
+    position:relative;
+    left:100px;
+    top:100px;
+}
+.blue-box{
+    background-color:blue;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="box red-box"></div>
+<div class="box green-box"></div>
+<div class="box blue-box"></div>
+</script>
+                </div>
+                <p>relative로 지정된 요소는 <b>원래 있던 위치(기준점)를 기준으로</b> 움직인다. 원래 자리는 그대로 남아서 파란 상자는 올라오지 않는다.</p>
+                <div class="callout mine"><b>✍️ 내가 궁금했던 것 · class에 이름을 2개 쓸 수 있나?</b>
+                    <ul>
+                        <li>class에는 이름을 <b>띄어쓰기로 구분해 여러 개</b> 쓸 수 있다. <code>class="box red-box"</code>는 class가 box와 red-box 두 개. (id는 한 요소에 하나)</li>
+                        <li>그래서 이 div는 <code>.box</code>(크기)와 <code>.red-box</code>(색) 규칙을 <b>둘 다</b> 받는다.</li>
+                        <li>공통인 크기를 .box 하나로 빼 두면 크기를 바꿀 때 한 곳만 고치면 된다. 순서는 상관없다.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3>absolute — 흐름에서 빠지고, 기준은 브라우저 왼쪽 위</h3>
+                <p>absolute도 좌표 속성에 따라 배치하지만, 요소가 <b>기본 흐름에서 벗어나고 기준점도 다르다.</b> relative는 요소의 왼쪽 위, absolute는 <b>웹 브라우저의 왼쪽 위</b> 모서리가 기준이다.</p>
+                <p>body에는 기본 스타일 시트의 margin이 있어서 기준점이 헷갈리지 않도록 <code>body{margin:0;}</code>을 먼저 지정한다.</p>
+                <div class="demo" data-title="6.5.1 #3 · absolute + left:100px" data-ex="06-05-1-3-absolute-left" data-h="230">
+<script type="text/plain" class="css">
+body{
+    margin:0;
+}
+.box{
+    width:100px;
+    height:100px;
+}
+.red-box{
+    background-color:red;
+}
+.green-box{
+    background-color:green;
+    position:absolute;
+    left:100px;
+}
+.blue-box{
+    background-color:blue;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="box red-box"></div>
+<div class="box green-box"></div>
+<div class="box blue-box"></div>
+</script>
+                </div>
+                <ul>
+                    <li>absolute는 요소가 원래 있던 공간이 <b>빈 공간으로 인식</b>된다 → 파란 상자가 초록 상자 자리로 올라온다.</li>
+                    <li>top이나 bottom을 지정하지 않으면 left·right는 <b>원래 위치에서 가로 방향으로만</b> 움직인다. 그래서 초록 상자가 빨간 상자 옆으로 가지 않았다.</li>
+                </ul>
+                <div class="demo" data-title="6.5.1 #4 · absolute + left · top 100px" data-ex="06-05-1-4-absolute-left-top" data-h="230">
+<script type="text/plain" class="css">
+body{
+    margin:0;
+}
+.box{
+    width:100px;
+    height:100px;
+}
+.red-box{
+    background-color:red;
+}
+.green-box{
+    background-color:green;
+    position:absolute;
+    left:100px;
+    top:100px;
+}
+.blue-box{
+    background-color:blue;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="box red-box"></div>
+<div class="box green-box"></div>
+<div class="box blue-box"></div>
+</script>
+                </div>
+                <p>겉보기엔 같지만 top이 사용되어 기준점이 브라우저 왼쪽 위에서 아래로 100px 이동한 것이다. relative의 #2에서 초록 상자가 파란 상자 옆까지 내려간 것과 비교하면 차이가 보인다.</p>
+                <div class="callout observe"><b>🔎 보충 · absolute의 정확한 기준</b>
+                    <p>정확히는 <b>position이 static이 아닌 가장 가까운 부모 요소</b>의 왼쪽 위가 기준이다. 그런 부모가 없을 때 브라우저가 기준이 된다. 그래서 실무에서는 부모에 <code>position:relative</code>, 자식에 <code>position:absolute</code>를 함께 쓴다.</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3>fixed · sticky — 스크롤할 때 드러나는 차이</h3>
+                <h4>4. fixed</h4>
+                <p>지정된 위치에 <b>고정</b>된다. absolute와 똑같아 보이지만 스크롤했을 때 차이가 난다. 결과 화면 안을 스크롤해 보자.</p>
+                <div class="demo" data-title="6.5.1 #5 · fixed는 스크롤해도 제자리" data-ex="06-05-1-5-fixed" data-h="240">
+<script type="text/plain" class="css">
+body{
+    margin:0;
+    height:4000px;
+}
+.box{
+    width:100px;
+    height:100px;
+}
+.red-box{
+    background-color:red;
+}
+.green-box{
+    background-color:green;
+    position:fixed;
+    left:100px;
+    top:100px;
+}
+.blue-box{
+    background-color:blue;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="box red-box"></div>
+<div class="box green-box"></div>
+<div class="box blue-box"></div>
+</script>
+                </div>
+                <h4>5. sticky</h4>
+                <p>스크롤하는 중에 <b>일정 지점(임계점)</b>이 되면 fixed처럼 작동한다. 좌표 속성은 <code>top:0</code>만 지정했다.</p>
+                <div class="demo" data-title="6.5.1 #6 · sticky는 임계점에서 고정" data-ex="06-05-1-6-sticky" data-h="240">
+<script type="text/plain" class="css">
+body{
+    margin:0;
+    height:4000px;
+}
+.box{
+    width:100px;
+    height:100px;
+}
+.red-box{
+    background-color:red;
+}
+.green-box{
+    background-color:green;
+    position:sticky;
+    top:0px;
+}
+.blue-box{
+    background-color:blue;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="box red-box"></div>
+<div class="box green-box"></div>
+<div class="box blue-box"></div>
+</script>
+                </div>
+                <div class="callout note"><b>📝 Note · sticky 사용 시 유의 사항</b>
+                    <p>책 기준으로 sticky는 W3C 초안 상태라 구형 웹 브라우저와 IE 11에서는 지원하지 않는다. (보충: 지금은 크롬 · 엣지 · 사파리 · 파이어폭스 최신 버전이 모두 지원한다)</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3>z-index 속성 — 겹친 요소의 앞뒤</h3>
+                <p>position으로 배치한 요소의 <b>z축 위치</b>를 정한다. 값은 정숫값 하나.</p>
+                <div class="syntax">z-index:&lt;정숫값&gt;;</div>
+                <div class="demo" data-title="6.5.1 #7 · position으로 배치한 요소가 겹칠 때" data-ex="06-05-1-7-overlap">
+<script type="text/plain" class="css">
+.box{
+    width:100px;
+    height:100px;
+}
+.red-box{
+    background-color:red;
+    position:relative;
+}
+.green-box{
+    background-color:green;
+    position:absolute;
+    left:0;
+    top:0;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="box red-box"></div>
+<div class="box green-box"></div>
+</script>
+                </div>
+                <p>position으로 요소들이 배치되면 <b>나중에 작성된 요소가 앞에</b> 표시된다. 순서를 바꾸려면 z-index를 쓴다. 숫자가 클수록 앞이고 기본값은 0이다.</p>
+                <div class="demo" data-title="6.5.1 #8 · z-index:10 으로 빨간 상자를 앞으로" data-ex="06-05-1-8-z-index">
+<script type="text/plain" class="css">
+.box{
+    width:100px;
+    height:100px;
+}
+.red-box{
+    background-color:red;
+    position:relative;
+    z-index:10;
+}
+.green-box{
+    background-color:green;
+    position:absolute;
+    left:0;
+    top:0;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="box red-box"></div>
+<div class="box green-box"></div>
+</script>
+                </div>
+                <div class="callout advice"><b>🧑‍🏫 수코딩의 조언</b>
+                    <p>초보자가 화면의 모든 구성 요소를 position으로 배치하는 경우가 있는데 잘못된 습관이다. <b>모든 요소는 기본 흐름을 유지하면서 정말 필요한 대상에만</b> position을 사용한다.</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3 id="s652"><span class="no">6.5.2</span>float 속성</h3>
+                <p>요소를 화면에 배치하는 또 다른 방법. float는 '뜨다'라는 뜻으로, 대상 요소를 <b>공중에 띄워 다음에 오는 요소를 주변에 자연스럽게 배치</b>한다.</p>
+                <div class="syntax">float:&lt;속성값&gt;;</div>
+                <div class="tbl-wrap"><table>
+                    <caption>표 6-18 float 속성값</caption>
+                    <thead><tr><th>속성값</th><th>설명</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>none</code></td><td class="wrap">float 속성을 적용하지 않는다.</td></tr>
+                        <tr><td><code>left</code></td><td class="wrap">대상 요소를 공중에 띄워 왼쪽에 배치하면서 다음에 오는 요소를 주변에 자연스럽게 배치한다.</td></tr>
+                        <tr><td><code>right</code></td><td class="wrap">대상 요소를 공중에 띄워 오른쪽에 배치하면서 다음에 오는 요소를 주변에 자연스럽게 배치한다.</td></tr>
+                    </tbody>
+                </table></div>
+                <h4>1. 이미지 요소와 텍스트 요소 배치하기</h4>
+                <div class="demo" data-title="6.5.2 #1 · 이미지에 float:left → 글이 옆으로 흐른다" data-ex="06-05-2-1-float-image">
+<script type="text/plain" class="css">
+img{
+    float:left;
+    margin-right:1rem;
+}
+</script>
+<script type="text/plain" class="html">
+<img src="images/coffee.jpg" alt="커피">
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+</script>
+                </div>
+                <p>이미지는 왼쪽에 배치되고 다음 요소인 p의 글은 이미지 주변으로 흐른다. <code>float:right</code>면 이미지가 오른쪽에 놓인다. <a href="../part2-css/ch06-css-properties/examples/06-05-2-t18-float-values.html">표 6-18 값 활용 예제(none · left · right)</a></p>
+                <h4>2. 블록 성격 요소를 인라인 성격 요소처럼 배치하기</h4>
+                <div class="demo" data-title="6.5.2 #3 · 빨간 요소에만 float:left" data-ex="06-05-2-3-float-one">
+<script type="text/plain" class="css">
+div{
+    color:white;
+}
+.red-box{
+    background-color:red;
+    float:left;
+}
+.blue-box{
+    background-color:blue;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="red-box">red-box</div>
+<div class="blue-box">blue-box</div>
+</script>
+                </div>
+                <ul>
+                    <li>나란히 놓인 것처럼 보이지만 개발자 도구로 보면 <b>파란 요소 일부가 빨간 요소 밑에 깔려 있다.</b> float는 대상을 띄워서 원래 자리를 빈 공간으로 인식시키기 때문이다.</li>
+                    <li>다만 "다음 요소를 주변에 흐르듯 배치"하는 특징 때문에 blue-box <b>글씨만</b> 옆으로 밀려난다.</li>
+                    <li>float가 적용된 요소는 width가 없으면 <b>콘텐츠만큼 너비가 줄어든다.</b></li>
+                </ul>
+                <div class="demo" data-title="6.5.2 #4 · 두 요소 모두 float:left → 한 줄로 나란히" data-ex="06-05-2-4-float-both">
+<script type="text/plain" class="css">
+div{
+    color:white;
+}
+.red-box{
+    background-color:red;
+    float:left;
+}
+.blue-box{
+    background-color:blue;
+    float:left;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="red-box">red-box</div>
+<div class="blue-box">blue-box</div>
+</script>
+                </div>
+                <p>float가 적용된 요소끼리는 <b>서로의 위치를 제대로 인식</b>한다. 그래서 블록 요소를 한 줄로 배치할 수 있다. (float 적용 전 모습은 <a href="../part2-css/ch06-css-properties/examples/06-05-2-2-block-default.html">#2</a>)</p>
+                <h4>3. float 속성 사용 시 문제점</h4>
+                <p>빨간 요소에 float를 주면 다음 요소(초록)가 빨간 요소 <b>밑으로 들어가</b> 보이지 않는다. (<a href="../part2-css/ch06-css-properties/examples/06-05-2-x1-float-problem.html">보충 예제 · 그림 6-62 · 6-63</a>) 부모로 감싼 레이아웃에서는 문제가 더 도드라진다.</p>
+                <div class="demo" data-title="6.5.2 #6 · 상자에 float:left → 부모가 자식을 인식하지 못한다" data-ex="06-05-2-6-container-float">
+<script type="text/plain" class="css">
+.container{
+    width:400px;
+    padding:1rem;
+    margin:0 auto;
+    border:1px solid black;
+    background-color:#ccc;
+}
+.box{
+    width:100px;
+    height:100px;
+    float:left;
+}
+.red-box{
+    background-color:red;
+}
+.blue-box{
+    background-color:blue;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="container">
+    <div class="box red-box"></div>
+    <div class="box blue-box"></div>
+</div>
+</script>
+                </div>
+                <p>부모 요소가 float 자식의 공간을 인식하지 못해 회색 배경이 상자를 감싸지 못한다. (float 적용 전은 <a href="../part2-css/ch06-css-properties/examples/06-05-2-5-container-default.html">#5</a>) 해결 방법은 <b>clear 속성</b>이나 overflow 속성이다.</p>
+                <div class="callout observe"><b>🔎 보충</b>
+                    <ul>
+                        <li>부모에 <code>overflow:hidden;</code>을 주면 부모가 float 자식의 높이를 인식한다. (책은 clear만 자세히 다룬다)</li>
+                        <li>지금 실무에서는 요소를 나란히 놓을 때 float 대신 <b>7장의 flex</b>를 주로 쓴다. float는 "글이 이미지 옆으로 흐르게" 하는 본래 용도로 남아 있다.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3 id="s653"><span class="no">6.5.3</span>clear 속성</h3>
+                <p><b>float 속성을 해제</b>할 때 쓴다. float의 문제는 대상 요소의 다음 요소에 영향을 주기 때문에 생기므로, 영향을 주지 않도록 해제한다.</p>
+                <div class="syntax">clear:&lt;속성값&gt;;</div>
+                <div class="tbl-wrap"><table>
+                    <caption>표 6-19 clear 속성값</caption>
+                    <thead><tr><th>속성값</th><th>설명</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>left</code></td><td>float 속성의 left 값을 해제한다.</td></tr>
+                        <tr><td><code>right</code></td><td>float 속성의 right 값을 해제한다.</td></tr>
+                        <tr><td><code>both</code></td><td>float 속성의 left와 right 값을 모두 해제한다.</td></tr>
+                    </tbody>
+                </table></div>
+                <p>clear는 <b>float가 마지막으로 적용된 요소 다음</b>에 사용한다. <a href="../part2-css/ch06-css-properties/examples/06-05-3-t19-clear-values.html">표 6-19 값 활용 예제</a></p>
+                <div class="demo" data-title="6.5.3 #1 · 파란 요소가 빨간 요소 밑으로 들어간다" data-ex="06-05-3-1-clear-problem">
+<script type="text/plain" class="css">
+.box{
+    width:100px;
+    height:100px;
+}
+.red-box{
+    background-color:red;
+    float:left;
+}
+.green-box{
+    background-color:green;
+    float:left;
+}
+.blue-box{
+    background-color:blue;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="box red-box"></div>
+<div class="box green-box"></div>
+<div class="box blue-box"></div>
+</script>
+                </div>
+                <div class="demo" data-title="6.5.3 #2 · 파란 요소에 clear:left" data-ex="06-05-3-2-clear-left">
+<script type="text/plain" class="css">
+.box{
+    width:100px;
+    height:100px;
+}
+.red-box{
+    background-color:red;
+    float:left;
+}
+.green-box{
+    background-color:green;
+    float:left;
+}
+.blue-box{
+    background-color:blue;
+    clear:left;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="box red-box"></div>
+<div class="box green-box"></div>
+<div class="box blue-box"></div>
+</script>
+                </div>
+                <p>자식이 부모에 감싸져 있는 형태라면 <b>::after 가상 요소 선택자</b>(5.3)로 clear를 적용할 수 있다.</p>
+<pre class="block" data-lang="css">.parent::after{
+    content:"";     /* 빈 콘텐츠를 만든다. */
+    display:block;  /* 박스 모델 성격을 블록 성격으로 변경한다. */
+    clear:left;     /* clear 속성으로 float 속성의 left 값을 해제한다. */
+}</pre>
+                <div class="demo" data-title="6.5.3 #4 · .container::after 로 부모가 자식을 인식" data-ex="06-05-3-4-clear-container">
+<script type="text/plain" class="css">
+.container{
+    width:400px;
+    padding:1rem;
+    margin:0 auto;
+    border:1px solid black;
+    background-color:#ccc;
+}
+.container::after{
+    content:"";
+    display:block;
+    clear:both;
+}
+.box{
+    width:100px;
+    height:100px;
+    float:left;
+}
+.red-box{
+    background-color:red;
+}
+.blue-box{
+    background-color:blue;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="container">
+    <div class="box red-box"></div>
+    <div class="box blue-box"></div>
+</div>
+</script>
+                </div>
+            </article>
+
+            <article class="card keys">
+                <h3>📌 6.5 핵심 정리</h3>
+                <dl class="kw">
+                    <div><dt>위치 속성</dt><dd>요소를 기본 흐름에서 벗어나 원하는 곳에 배치하는 속성</dd></div>
+                    <div><dt>position</dt><dd>좌푯값에 따라 배치 (static, relative, absolute, fixed, sticky)</dd></div>
+                    <div><dt>좌표 속성</dt><dd>top, right, bottom, left — 그쪽 기준에서 떨어지는 거리</dd></div>
+                    <div><dt>기준점</dt><dd>relative는 요소 자신의 왼쪽 위, absolute는 웹 브라우저의 왼쪽 위</dd></div>
+                    <div><dt>z-index</dt><dd>겹친 요소의 앞뒤 순서, 정숫값이 클수록 앞 (기본 0)</dd></div>
+                    <div><dt>float</dt><dd>요소를 띄워 왼쪽·오른쪽에 배치하고 다음 요소를 주변에 흐르게 함</dd></div>
+                    <div><dt>clear</dt><dd>float 속성을 해제 (left, right, both)</dd></div>
+                </dl>
+                <ol class="remember">
+                    <li>static 기본값(좌표 불가) / relative 원래 자리 기준 · 자리 유지 / absolute 흐름에서 빠짐 · 브라우저 왼쪽 위 기준 / fixed 스크롤해도 고정 / sticky 임계점에서 고정</li>
+                    <li>absolute의 정확한 기준은 static이 아닌 가장 가까운 부모 → 실무에서는 부모 relative + 자식 absolute</li>
+                    <li>absolute에서 top·bottom 없이 left만 쓰면 원래 위치에서 가로로만 움직인다.</li>
+                    <li>겹치면 나중에 작성한 요소가 앞 → 순서를 바꾸려면 <code>z-index</code></li>
+                    <li>모든 요소를 position으로 배치하지 않는다. 기본 흐름을 유지하고 꼭 필요한 요소에만.</li>
+                    <li>float의 특징 : 다음 요소의 글자가 주변으로 흐른다 / width가 없으면 콘텐츠만큼 줄어든다 / 원래 자리를 빈 공간으로 인식시킨다</li>
+                    <li>float 문제 해결 : 다음 요소에 <code>clear</code>, 부모로 감싼 형태는 <code>부모::after{ content:""; display:block; clear:both; }</code></li>
+                    <li>class는 띄어 써서 여러 개 : <code>class="box red-box"</code> → 공통과 구분을 나눠 반복을 줄인다.</li>
+                </ol>
+            </article>
+        </section>
+
+        <!-- ===================== 6.6 ===================== -->
+        <section class="part">
+            <h2 id="s66"><span class="no">6.6</span>전환 효과 속성 적용하기</h2>
+            <p class="part-lead">한 요소의 속성값이 다른 값으로 바뀌는 것이 <b>전환(transition)</b>이다. 전환 효과 속성은 그 변화가 "어떻게" 일어날지를 정한다. 아래 예제는 결과 화면에 <b>마우스를 올려야</b> 움직인다.</p>
+            <div class="src-links">
+                <a href="../part2-css/ch06-css-properties/06-06-transition.html">📄 내 공부 파일 06-06-transition.html</a>
+            </div>
+
+            <article class="card">
+                <h3>전환 효과 속성 한눈에 보기</h3>
+                <div class="tbl-wrap"><table>
+                    <thead><tr><th>속성</th><th>하는 일</th><th>형식</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>transition-property</code></td><td>전환 효과를 적용할 대상 속성</td><td><code>transition-property:&lt;속성값&gt;;</code></td></tr>
+                        <tr><td><code>transition-duration</code></td><td>지속 시간</td><td><code>transition-duration:&lt;시간&gt;;</code></td></tr>
+                        <tr><td><code>transition-delay</code></td><td>시작 전에 기다리는 시간</td><td><span class="muted">책에 형식 줄 없음</span></td></tr>
+                        <tr><td><code>transition-timing-function</code></td><td>진행 속도</td><td><span class="muted">책에 형식 줄 없음</span></td></tr>
+                        <tr><td><code>transition</code></td><td>한 번에 지정</td><td><code>transition:속성 지속시간 속도 지연시간;</code></td></tr>
+                    </tbody>
+                </table></div>
+                <div class="callout mine"><b>✍️ 어디에 쓰나</b>
+                    <p>전환 효과 속성은 <b>"바뀌기 전" 규칙</b>에 쓴다. <code>.red-box</code>에 transition을 쓰고 <code>.red-box:hover</code>에는 바뀔 값만 쓴다. 그러면 마우스를 올릴 때와 내릴 때 모두 효과가 걸린다.</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3 id="s661"><span class="no">6.6.1</span>전환이란</h3>
+                <p>CSS에서 한 요소에 적용된 스타일 속성값을 다른 속성값으로 변하게 하는 것을 <b>전환(transition)</b>이라고 한다. <code>:hover</code>(5.4.2)로 값을 바꾸는 것이 대표적이다.</p>
+                <div class="demo" data-title="6.6.1 #1 · 전환 효과가 없을 때" data-ex="06-06-1-1-no-transition">
+<script type="text/plain" class="css">
+.red-box{
+    width:100px;
+    height:100px;
+    background-color:red;
+}
+.red-box:hover{
+    background-color:blue;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="red-box"></div>
+</script>
+                    <div class="demo-note">✔ .red-box:hover{background-color:blue} → 마우스를 올리는 순간 빨강이 파랑으로 바뀐다. 이렇게 속성값이 다른 값으로 바뀌는 것이 전환<br>✘ 전환 효과 속성(transition-…)이 하나도 없어서 중간 과정 없이 &quot;바로&quot; 바뀐다 → 6.6.2부터 이 변화에 효과를 넣는다</div>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3 id="s662"><span class="no">6.6.2</span>transition-property 속성</h3>
+                <p>전환 효과를 적용할 <b>대상 속성</b>을 지정한다. 속성명을 적거나 미리 정해진 키워드를 넣는다.</p>
+                <div class="syntax">transition-property:&lt;속성값&gt;;</div>
+                <div class="tbl-wrap"><table>
+                    <caption>표 6-20 transition-property 속성값</caption>
+                    <thead><tr><th>속성값</th><th>설명</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>none</code></td><td>전환 효과 속성을 지정하지 않는다.</td></tr>
+                        <tr><td><code>all</code></td><td>모든 속성을 전환 효과 대상으로 지정한다.</td></tr>
+                    </tbody>
+                </table></div>
+                <div class="demo" data-title="6.6.2 #1 · 속성 하나 지정 (background-color)" data-ex="06-06-2-1-property-one">
+<script type="text/plain" class="css">
+.red-box{
+    width:100px;
+    height:100px;
+    background-color:red;
+    transition-property:background-color;
+}
+.red-box:hover{
+    background-color:blue;
+}
+
+/* ② 비교용 상자 : 지속 시간을 더하고, hover 때 너비도 바뀌게 함 */
+.more{
+    transition-duration:1s;
+}
+.more:hover{
+    width:200px;
+}
+</script>
+<script type="text/plain" class="html">
+<p>① 예제 그대로</p>
+<div class="red-box"></div>
+<p>② 비교용 : transition-duration:1s 를 더하고, 마우스를 올리면 너비도 200px 로 바뀌는 상자</p>
+<div class="red-box more"></div>
+</script>
+                    <div class="demo-note">✘ ① transition-property:background-color 만 있고 지속 시간이 없다(기본 0초) → 아직은 바로 바뀐다. 6.6.3 TIP 의 &quot;두 속성을 반드시 함께&quot;가 이 뜻<br>✔ ② 배경색 : transition-property 에 적은 속성이라 1초 동안 서서히 바뀐다<br>✘ ② 너비 : transition-property 에 적지 않은 속성이라 200px 로 바로 바뀐다 → 전환 효과는 지정한 속성에만 걸린다</div>
+                </div>
+                <p>여러 속성에 지정하려면 <b>쉼표로 구분</b>하고(<a href="../part2-css/ch06-css-properties/examples/06-06-2-2-property-multi.html">#2</a>), 모든 속성에 넣으려면 <code>all</code>로 지정한다(<a href="../part2-css/ch06-css-properties/examples/06-06-2-3-property-all.html">#3</a>).</p>
+<pre class="block" data-lang="css">transition-property:background-color, color, width;   /* #2 여러 속성 */
+transition-property:all;                              /* #3 모든 속성 */</pre>
+                <div class="demo" data-title="표 6-20 값 활용 · none / all / width 하나만" data-ex="06-06-2-t20-property-values">
+<script type="text/plain" class="css">
+.box{
+    width:100px;
+    height:50px;
+    margin-bottom:10px;
+    background-color:red;
+    color:white;
+    transition-duration:1s;
+}
+.box:hover{
+    width:300px;
+    background-color:blue;
+}
+.none{ transition-property:none; }
+.all{ transition-property:all; }
+.one{ transition-property:width; }
+</script>
+<script type="text/plain" class="html">
+<div class="box none">none</div>
+<div class="box all">all</div>
+<div class="box one">width</div>
+</script>
+                    <div class="demo-note">✘ none : 바로 바뀐다<br>✔ all : 너비와 배경색이 함께 서서히<br>✔ width : 너비만 서서히, 배경색은 바로</div>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3 id="s663"><span class="no">6.6.3</span>transition-duration 속성</h3>
+                <p>전환 효과의 <b>지속 시간</b>을 정한다. 시간은 초 단위(<code>1s</code>) 또는 밀리초(<code>500ms</code>)로 쓴다.</p>
+                <div class="syntax">transition-duration:&lt;시간&gt;;</div>
+                <div class="demo" data-title="6.6.3 #1 · 지속 시간 1초" data-ex="06-06-3-1-duration">
+<script type="text/plain" class="css">
+.red-box{
+    width:100px;
+    height:100px;
+    background-color:red;
+    transition-duration:1s;
+}
+.red-box:hover{
+    background-color:blue;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="red-box"></div>
+</script>
+                    <div class="demo-note">✔ transition-duration:1s → 빨강에서 파랑으로 1초 동안 서서히 바뀐다 (중간에 보라색이 보인다)<br>✔ 마우스를 내리면 파랑에서 빨강으로 돌아갈 때도 1초가 걸린다 (전환 효과는 양쪽 방향 모두에 적용)</div>
+                </div>
+                <p>여러 속성을 쉼표로 지정했다면 지속 시간도 <b>같은 순서로 쉼표로 나열</b>해 속성마다 다르게 줄 수 있다.</p>
+                <div class="demo" data-title="6.6.3 #2 · 속성마다 다른 지속 시간" data-ex="06-06-3-2-duration-multi">
+<script type="text/plain" class="css">
+.red-box{
+    width:100px;
+    height:100px;
+    background-color:red;
+    transition-property:background-color, color, width;
+    transition-duration:1s, 500ms, 2s;
+}
+.red-box:hover{
+    background-color:blue;
+}
+
+/* ② 비교용 상자 : hover 때 글자색과 너비도 바뀌게 함 */
+.more{
+    color:white;
+}
+.more:hover{
+    width:200px;
+    color:yellow;
+}
+</script>
+<script type="text/plain" class="html">
+<p>① 예제 그대로</p>
+<div class="red-box"></div>
+<p>② 비교용 : 마우스를 올리면 글자색과 너비도 바뀌는 상자</p>
+<div class="red-box more">글자</div>
+</script>
+                    <div class="demo-note">✔ ① 배경색이 1초 동안 바뀐다 (hover 에서 배경색만 바뀌므로 color 0.5초 · width 2초는 눈에 보이지 않는다)<br>✔ ② 쉼표로 나열한 순서대로 짝이 된다 → 글자색 0.5초(500ms), 배경색 1초, 너비 2초. 글자색이 가장 먼저 끝나고 너비가 가장 늦게 끝난다</div>
+                </div>
+                <div class="callout note"><b>💡 TIP</b>
+                    <p>전환 효과를 지정하려면 <b>transition-property와 transition-duration을 반드시 함께</b> 사용한다. 둘 중 하나라도 빠지면 제대로 적용되지 않는다.</p>
+                </div>
+                <div class="callout observe"><b>🔎 보충 · 기본값</b>
+                    <p>property의 기본값은 <code>all</code>이라 duration만 써도 전환이 일어난다(#1). 반대로 property만 쓰면 duration의 기본값이 0초라 일어나지 않는다(6.6.2 예제의 ① 상자).</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3 id="s664"><span class="no">6.6.4</span>transition-delay 속성</h3>
+                <p>전환 효과의 발생을 <b>지연</b>한다. <code>1s</code>라고 적으면 마우스를 올린 뒤 1초 뒤에 전환이 시작된다.</p>
+                <div class="demo" data-title="6.6.4 #1 · 1초 뒤에 전환 시작" data-ex="06-06-4-1-delay">
+<script type="text/plain" class="css">
+.red-box{
+    width:100px;
+    height:100px;
+    background-color:red;
+    transition-property:background-color, color, width;
+    transition-duration:1s, 500ms, 2s;
+    transition-delay:1s;
+}
+.red-box:hover{
+    background-color:blue;
+}
+
+/* ② 비교용 상자 : hover 때 글자색과 너비도 바뀌게 함 */
+.more{
+    color:white;
+}
+.more:hover{
+    width:200px;
+    color:yellow;
+}
+</script>
+<script type="text/plain" class="html">
+<p>① 예제 그대로</p>
+<div class="red-box"></div>
+<p>② 비교용 : 마우스를 올리면 글자색과 너비도 바뀌는 상자</p>
+<div class="red-box more">글자</div>
+</script>
+                    <div class="demo-note">✔ ① transition-delay:1s → 마우스를 올려도 1초 동안은 빨강 그대로, 1초 뒤부터 1초 동안 파랑으로 바뀐다<br>✔ ② delay 값이 하나라서 세 속성 모두 1초 뒤에 시작한다. 시작한 뒤에는 각자의 지속 시간(글자색 0.5초, 배경색 1초, 너비 2초)대로 바뀐다<br>✔ 마우스를 내릴 때도 1초 기다린 뒤에 되돌아간다. 1초가 되기 전에 마우스를 내리면 아무 변화도 일어나지 않는다</div>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3 id="s665"><span class="no">6.6.5</span>transition-timing-function 속성</h3>
+                <p>전환 효과의 <b>진행 속도</b>를 정한다.</p>
+                <div class="tbl-wrap"><table>
+                    <caption>표 6-21 transition-timing-function 속성값</caption>
+                    <thead><tr><th>속성값</th><th>설명</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>linear</code></td><td class="wrap">처음 속도와 마지막 속도가 일정하다.</td></tr>
+                        <tr><td><code>ease</code></td><td class="wrap">처음에는 속도가 점점 빨라지다가 중간부터 점점 느려진다.</td></tr>
+                        <tr><td><code>ease-in</code></td><td class="wrap">처음에는 속도가 느리지만 완료될 때까지 점점 빨라진다.</td></tr>
+                        <tr><td><code>ease-out</code></td><td class="wrap">처음에는 속도가 빠르지만 완료될 때까지 점점 느려진다.</td></tr>
+                        <tr><td><code>ease-in-out</code></td><td class="wrap">처음에는 속도가 느리지만 점점 빨라지고, 다시 점점 느려진다.</td></tr>
+                        <tr><td><code>cubic-bezier(p1, p2, p3, p4)</code></td><td class="wrap">사용자가 정의한 속도로 진행한다.</td></tr>
+                    </tbody>
+                </table></div>
+                <p>5초 동안 너비가 10px에서 110px로 늘어나면 이론상 1초에 20px씩이다. 그런데 timing-function에 따라 <b>같은 시간 안에서 가는 동안의 속도</b>가 달라진다.</p>
+                <div class="demo" data-title="6.6.5 #2 · 같은 시간, 다른 속도 5가지" data-ex="06-06-5-2-timing-values">
+<script type="text/plain" class="css">
+.container .bar{
+    width:10px;
+    transition-property:width;
+    transition-duration:5s;
+}
+.container:hover .bar{
+    width:110px;
+}
+.bar:nth-child(1){
+    transition-timing-function:linear;
+}
+.bar:nth-child(2){
+    transition-timing-function:ease;
+}
+.bar:nth-child(3){
+    transition-timing-function:ease-in;
+}
+.bar:nth-child(4){
+    transition-timing-function:ease-out;
+}
+.bar:nth-child(5){
+    transition-timing-function:ease-in-out;
+}
+
+/* 막대가 보이고, 왼쪽에 이름표가 붙도록 덧붙인 CSS */
+.labels{
+    float:left;        /* 이름표를 왼쪽에 띄움 (6.5.2) */
+    width:110px;
+    margin-top:11px;    /* 테두리 1px + padding 10px 만큼 내려서 막대와 줄 맞춤 */
+}
+.labels div{
+    height:20px;
+    line-height:20px;
+    margin-bottom:10px;
+}
+.container{
+    margin-left:120px;  /* 이름표 자리만큼 비움 */
+    padding:10px;
+    border:1px solid black;
+}
+.bar{
+    height:20px;
+    background-color:red;
+    margin-bottom:10px;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="labels">
+    <div>linear</div>
+    <div>ease</div>
+    <div>ease-in</div>
+    <div>ease-out</div>
+    <div>ease-in-out</div>
+</div>
+<div class="container">
+    <div class="bar"></div>
+    <div class="bar"></div>
+    <div class="bar"></div>
+    <div class="bar"></div>
+    <div class="bar"></div>
+</div>
+</script>
+                    <div class="demo-note">✔ .bar:nth-child(1) linear → 처음부터 끝까지 같은 속도<br>✔ .bar:nth-child(2) ease → 처음에 빨라지다가 중간부터 느려진다 (기본값)<br>✔ .bar:nth-child(3) ease-in → 느리게 출발해서 점점 빨라진다 (중간에는 가장 뒤처진다)<br>✔ .bar:nth-child(4) ease-out → 빠르게 출발해서 점점 느려진다<br>✔ .bar:nth-child(5) ease-in-out → 느리게 출발 → 빨라짐 → 다시 느려짐<br>✔ 다섯 막대 모두 5초 뒤 110px 에 &quot;동시에&quot; 도착한다. 걸리는 시간은 같고 가는 동안의 속도만 다르다</div>
+                </div>
+                <figure class="curve">
+                    <img src="../part2-css/ch06-css-properties/images/timing-curves.png" alt="linear, ease, ease-in, ease-out, ease-in-out, cubic-bezier 의 속도 곡선" loading="lazy">
+                    <figcaption>속도 곡선 — 가로는 시간, 세로는 진행 정도. 가파른 구간이 빠른 구간이다. 빨간 점 두 개의 위치가 cubic-bezier(p1, p2, p3, p4) 값.</figcaption>
+                </figure>
+                <h4>cubic-bezier() 값 구하기</h4>
+                <ul>
+                    <li><b>크롬 개발자 도구</b> : transition-timing-function 값 옆의 보라색 아이콘을 누르면 곡선 편집 창이 열린다. 곡선을 움직이면 값이 바뀐다.</li>
+                    <li><b>외부 사이트</b> : <a href="https://cubic-bezier.com/" target="_blank" rel="noopener">cubic-bezier.com</a>에서 곡선을 만들고 값을 복사한다.</li>
+                </ul>
+                <div class="demo-note" style="border:0;padding:8px 0 0;background:none">더 보기 : <a href="../part2-css/ch06-css-properties/examples/06-06-5-1-timing-base.html">#1 5초 전환 기본</a> · <a href="../part2-css/ch06-css-properties/examples/06-06-5-t21-timing-function-values.html">표 6-21 값 활용 예제 (키워드 5개 + cubic-bezier)</a></div>
+            </article>
+
+            <article class="card">
+                <h3 id="s666"><span class="no">6.6.6</span>transition 속성으로 한 번에 지정하기</h3>
+                <p>앞에서 배운 전환 효과 속성을 <b>단축 속성 transition</b> 하나로 쓸 수 있다.</p>
+                <div class="syntax">transition:&lt;property&gt;, &lt;duration&gt;, &lt;timing-function&gt;, &lt;delay&gt;;</div>
+                <div class="callout warn"><b>⚠️ 형식 줄과 실제 코드</b>
+                    <p>책의 형식 줄은 위처럼 쉼표로 적혀 있지만, <b>실제 코드에서는 값 사이를 띄어쓰기로 구분</b>한다. transition에서 쉼표는 "전환을 여러 개 나열"할 때 쓰는 기호다. 예) <code>transition:background-color 1s, width 2s;</code></p>
+                </div>
+<pre class="block" data-lang="css">/* #1 개별 속성 4개로 쓰면 */
+.container .bar{
+    width:10px;
+    transition-property:width;
+    transition-duration:1s;
+    transition-timing-function:ease-in;
+    transition-delay:1s;
+}</pre>
+                <div class="demo" data-title="6.6.6 #2 · transition 한 줄로 (② 는 쉼표로 잘못 쓴 경우)" data-ex="06-06-6-2-shorthand">
+<script type="text/plain" class="css">
+.container .bar{
+    width:10px;
+    transition:width 1s ease-in 1s;
+}
+
+/* 앞 예제(6.6.5)의 hover 규칙과 막대 모양 : 전환을 눈으로 보려고 덧붙인 CSS */
+.container:hover .bar{
+    width:110px;
+}
+.container{
+    padding:10px;
+    border:1px solid black;
+}
+.bar{
+    height:20px;
+    background-color:red;
+}
+/* ② 비교용 : 값 사이에 쉼표를 넣어 잘못 쓴 경우 */
+.wrong .bar{
+    transition:width, 1s, ease-in, 1s;
+}
+</script>
+<script type="text/plain" class="html">
+<p>① 예제 : 띄어쓰기로 구분</p>
+<div class="container">
+    <div class="bar"></div>
+</div>
+<p>② 비교용 : 쉼표로 구분 (잘못 쓴 경우)</p>
+<div class="container wrong">
+    <div class="bar"></div>
+</div>
+</script>
+                    <div class="demo-note">✔ ① transition:width 1s ease-in 1s → 순서대로 대상 속성 · 지속 시간 · 속도 · 지연 시간. 1초 기다린 뒤 1초 동안 느리게 출발해서 빨라진다 (예제 #1 과 같은 결과)<br>✔ 시간 값이 2개일 때 앞의 것이 지속 시간(duration), 뒤의 것이 지연 시간(delay)<br>✘ ② 쉼표는 전환을 여러 개 나열하는 기호라서 ease-in 과 지연 1초가 사라지고, 기다리지 않고 바로 기본 속도로 늘어난다</div>
+                </div>
+                <div class="callout note"><b>📝 Note · 전환 효과가 가능한 속성</b>
+                    <p>CSS의 모든 속성이 전환 효과를 사용할 수 있는 것은 아니다. 다음 속성에 적용할 수 있다. (표 6-22)</p>
+                    <p class="proplist"><code>background-color</code> <code>background-position</code> <code>border-bottom-color</code> <code>border-bottom-width</code> <code>border-left-color</code> <code>border-left-width</code> <code>border-right-color</code> <code>border-right-width</code> <code>border-spacing</code> <code>border-top-color</code> <code>border-top-width</code> <code>bottom</code> <code>clip</code> <code>color</code> <code>font-size</code> <code>font-weight</code> <code>height</code> <code>left</code> <code>letter-spacing</code> <code>line-height</code> <code>margin-bottom</code> <code>margin-left</code> <code>margin-top</code> <code>margin-right</code> <code>max-width</code> <code>min-width</code> <code>opacity</code> <code>outline-color</code> <code>outline-width</code> <code>padding-bottom</code> <code>padding-left</code> <code>padding-right</code> <code>padding-top</code> <code>right</code> <code>text-indent</code> <code>text-shadow</code> <code>top</code> <code>vertical-align</code> <code>visibility</code> <code>width</code> <code>word-spacing</code> <code>z-index</code></p>
+                    <p>42개를 하나씩 확인하는 예제 : <a href="../part2-css/ch06-css-properties/examples/06-06-6-t22-transition-properties.html">표 6-22 값 활용 예제</a>. 크롬에서 42개 모두 전환이 걸리고, font-weight · visibility · z-index 는 값이 끊겨서 바뀐다.</p>
+                </div>
+            </article>
+
+            <article class="card keys">
+                <h3>📌 6.6 핵심 정리</h3>
+                <dl class="kw">
+                    <div><dt>전환 (transition)</dt><dd>한 요소의 속성값이 다른 속성값으로 바뀌는 것</dd></div>
+                    <div><dt>transition-property</dt><dd>전환 효과를 적용할 대상 속성 (none, all, 속성 이름)</dd></div>
+                    <div><dt>transition-duration</dt><dd>지속 시간 (1s, 500ms)</dd></div>
+                    <div><dt>transition-delay</dt><dd>시작 전에 기다리는 시간</dd></div>
+                    <div><dt>transition-timing-function</dt><dd>진행 속도 (linear, ease, ease-in, ease-out, ease-in-out, cubic-bezier())</dd></div>
+                    <div><dt>transition</dt><dd>위 네 가지를 한 번에 쓰는 단축 속성</dd></div>
+                </dl>
+                <ol class="remember">
+                    <li>전환 효과 속성은 "바뀌기 전" 규칙에 쓴다 → 올릴 때와 내릴 때 모두 효과가 걸린다.</li>
+                    <li>전환이 일어나려면 지속 시간이 있어야 한다. property만 쓰면 0초라 바로 바뀐다.</li>
+                    <li>여러 속성은 쉼표로 나열하고, 시간도 같은 순서로 짝을 짓는다.</li>
+                    <li>transition-property에 적지 않은 속성은 바로 바뀐다.</li>
+                    <li>timing-function은 걸리는 시간을 바꾸지 않고 가는 동안의 속도만 바꾼다.</li>
+                    <li>단축 속성은 띄어쓰기로 구분 : <code>transition:width 1s ease-in 1s;</code> (앞 시간이 지속, 뒤 시간이 지연)</li>
+                    <li>전환 효과는 크기 · 위치 · 색 · 간격처럼 중간값이 있는 속성에 걸린다. (표 6-22의 42개)</li>
+                </ol>
+            </article>
+        </section>
+
         <!-- ===================== 학습 예정 ===================== -->
         <section class="part pending">
             <h2 id="next"><span class="no">NEXT</span>아직 공부하지 않은 절</h2>
             <div class="card">
                 <h3>공부하면 이 페이지에 이어서 정리</h3>
                 <ul>
-                    <li>6.5 위치 속성으로 HTML 요소 배치하기</li>
-                    <li>6.6 전환 효과 속성 적용하기</li>
                     <li>6.7 애니메이션 속성으로 전환 효과 제어하기</li>
                     <li>6.8 변형 효과 적용하기</li>
                     <li>6.9 웹 폰트와 아이콘 폰트 사용하기</li>
