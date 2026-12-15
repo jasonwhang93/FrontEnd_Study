@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.9.2 #2 아이콘 폰트 표시</title>
+    <!--
+        6.9.2 #2 아이콘 폰트 표시
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
+        06-09-web-font.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 06-09-web-font.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제 → 가로선 → ✔ 설명 → 책 내용(실행 결과 설명)
+        ※ 이 예제에는 CSS 가 없다. 예제 코드는 head 태그 안의 link 태그와 본문의 가로선 사이에 있다.
+    -->
+    <!-- ▼▼▼ [예제 코드 · head 태그 안] 시작 — CDNJS 에서 가져온 Font Awesome 6.1.1 ▼▼▼ -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- ▲▲▲ [예제 코드 · head 태그 안] 끝 ▲▲▲ -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        /* 이 예제에는 CSS 가 없다 */
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분 ▼▼▼ */
+        /* 책 내용 영역 : 예제의 class 규칙과 겹치지 않게 글은 p 태그에 담고(상자는 section, 표는 table), class 이름은 모두 note 로 시작했다 */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-sub{
+            margin:15px 0 5px 0;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <header>
+        📘 6.9 웹 폰트와 아이콘 폰트 사용하기 &gt; 6.9.2 아이콘 폰트 적용하기 &gt; 예제 #2<br>
+        (06-09-web-font.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 06-09-web-font.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>Font Awesome은 무료/유료 버전을 제공하는데, 이 책에서는 무료 버전을 사용하겠다.<br>
+            Font Awesome 사이트(https://fontawesome.com/icons)로 가서 검색창에서 6.1.1 버전을 선택한다.<br>
+            해당 버전을 선택해야 무료 아이콘만 검색된다.<br>
+            검색창에 검색어(여기서는 facebook)를 입력한다.</p>
+        <p class="note-callout">TIP : Font Awesome 버전이 올라가면 사이트 구성과 무료 아이콘의 i 태그 코드가 달라질 수 있다. 참고하자.</p>
+        <p class="note-figure">🖼 그림 6-90 Font Awesome 사이트에서 facebook에 대한 아이콘 찾는 검색 화면 → 사이트 화면 (책의 그림)</p>
+        <p>검색된 아이콘 중에서 원하는 아이콘을 클릭하면 다음과 같은 아이콘 상세 페이지가 팝업으로 뜬다.<br>
+            여기서 HTML 웹에 보이는 i 태그를 클릭하면 코드가 복사된다.</p>
+        <p class="note-figure">🖼 그림 6-91 아이콘 상세 페이지 facebook 아이콘을 검색한 결과에 대한 화면 → 사이트 화면 (책의 그림)</p>
+        <p>복사한 태그를 HTML 문서에 붙여 넣으면 웹 페이지에서 해당 아이콘이 보인다.</p>
+        <p class="note-callout">[보충] 지금(2026-12)의 Font Awesome 사이트는 새 버전(7)이 기본이다. facebook 아이콘의 i 태그 코드는 6.1.1 과 같다.<br>
+            head 에서 불러온 CSS 의 버전에 없는 아이콘이나 class 이름을 쓰면 아이콘이 나오지 않는다. → 불러온 버전과 같은 버전의 코드를 쓴다<br>
+            (위의 &quot;HTML 웹에 보이는 i 태그&quot;는 &quot;HTML 탭&quot;으로 보인다 → 책과 한 번 더 대조하기)</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <i class="fa-brands fa-facebook"></i>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <p>인터넷에 연결되어 있어야 보인다 (글꼴 · 아이콘 파일을 외부 서버에서 불러온다)</p>
+        <p>✔ &lt;i class=&quot;fa-brands fa-facebook&quot;&gt;&lt;/i&gt; → facebook 아이콘이 글자 한 개처럼 표시된다</p>
+        <p>✔ class 가 2개 (띄어쓰기로 구분, 6.5 에서 본 방법) : fa-brands 는 아이콘 글꼴의 종류(브랜드 로고), fa-facebook 은 그중 어떤 아이콘인지를 정한다</p>
+        <p>✔ i 태그 안에는 내용이 없다. Font Awesome 의 CSS 가 ::before 가상 요소(5.3)로 아이콘 글자를 넣어 준다</p>
+        <p>✔ head 의 link 태그(6.9.2 #1)가 없으면 아무것도 보이지 않는다</p>
+        <p>i 태그 코드는 Font Awesome 사이트의 facebook 아이콘 페이지에서 직접 복사했다 (2026-12-16). 사이트는 새 버전이지만 이 아이콘의 코드는 6.1.1 과 같다</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제의 실행 결과 설명</h3>
+        <p class="note-figure">🖼 그림 6-92 6.9.2 아이콘 폰트 적용하기 #2 실행결과 → 이 예제를 실행한 화면</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
+</body>
+</html>
