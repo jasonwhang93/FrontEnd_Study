@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.8.1 #2 translate()</title>
+    <!--
+        6.8.1 #2 translate()
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
+        06-08-transform.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 06-08-transform.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제 → 가로선 → ✔ 설명 → 책 내용(실행 결과 설명)
+        ※ 예제 CSS 가 div 선택자를 쓰기 때문에, 책 내용의 글은 그 규칙에 걸리지 않는 p 태그에 담았다.
+    -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        div{
+            width: 100px;
+            height: 100px;
+            background-color: red;
+        }
+        div:hover{
+            /* 오른쪽으로 100px, 아래쪽으로 200px 이동 */
+            transform: translate(100px, 200px);
+        }
+
+        /* 덧붙인 CSS : 변형된 상자가 아래 설명을 가리지 않게 자리를 비워 둠 */
+        .space{
+            height: 210px;
+        }
+        /* ② 비교용 : 움직이지 않는 부모(section)에 마우스를 올리면 안의 상자가 이동 */
+        .stage{
+            width: 320px;
+            height: 320px;
+            border: 1px dashed gray;
+        }
+        .stage:hover div{
+            transform: translate(100px, 200px);
+        }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분 ▼▼▼ */
+        /* 책 내용 영역 : 예제의 div 규칙과 겹치지 않게 글은 p 태그에 담고(상자는 section, 표는 table), class 이름은 모두 note 로 시작했다 */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-sub{
+            margin:15px 0 5px 0;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <header>
+        📘 6.8 변형 효과 적용하기 &gt; 6.8.1 transform 속성 &gt; 예제 #2<br>
+        (06-08-transform.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 06-08-transform.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <h4 class="note-sub">1. 2차원 좌표 이동하기</h4>
+        <p>translate() 함수는 요소를 현재 위치에서 일정 거리만큼 이동하고 싶을 때 사용한다.<br>
+            translate() 함수는 x축과 y축, 두 방향으로 동시에 이동한다.<br>
+            한 방향으로만 이동하고 싶다면 각각 translateX() 또는 translateY() 함수를 사용하면 된다.<br>
+            각 함수의 인자로는 숫자를 넣는데, 값만큼 x축 또는 y축 방향으로 이동한다.<br>
+            이때 인자를 양수로 주면 x축은 오른쪽으로, y축은 아래쪽으로 이동한다.<br>
+            왼쪽이나 위쪽으로 이동하고 싶다면 값을 음수로 주면 된다.</p>
+        <p class="note-callout">[보충] transform 으로 옮기거나 키워도 요소의 원래 자리는 그대로 남고, 주변 요소는 밀리지 않는다. (position:relative 와 같은 점, 6.5.1)<br>
+            :hover 로 이동시키면 상자가 마우스 아래에서 빠져나가 :hover 가 풀리고 제자리로 돌아온다. → 예제 #2 의 ② 비교용 참고</p>
+        <p>예를 들어, 다음 코드는 div 태그로 작성된 요소를 x축에서 오른쪽으로 100px, y축에서 아래쪽으로 200px 이동하게 한다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <div></div>
+    <section class="space"></section>
+    <p>② 비교용 : 점선 상자(부모) 안 어디에든 마우스를 올려 보세요</p>
+    <section class="stage">
+        <div></div>
+    </section>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <p>빨간 상자에 마우스를 올려 보세요</p>
+        <p>✔ translate(100px, 200px) → 첫째 값은 x축(양수 = 오른쪽), 둘째 값은 y축(양수 = 아래쪽). 현재 위치에서 그만큼 이동한다</p>
+        <p>✔ 왼쪽이나 위쪽으로 보내려면 음수 값. 한 방향만이면 translateX() · translateY()</p>
+        <p>✘ ① 상자가 이동하는 순간 마우스 아래에 상자가 없어진다 → :hover 가 풀려 제자리로 돌아오고, 돌아오면 다시 :hover 가 걸린다. 그래서 상자가 깜빡이거나 거의 움직이지 않는 것처럼 보일 수 있다</p>
+        <p>✔ ② 움직이지 않는 부모에 :hover 를 걸고 안의 상자를 옮기면, 마우스가 점선 안에 있는 동안 계속 이동한 자리에 있다</p>
+        <p>✔ 상자가 옮겨 가도 원래 자리는 그대로 남는다 → 아래 글이 위로 올라오지 않는다 (position:relative 와 같은 점, 6.5.1)</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제의 실행 결과 설명</h3>
+        <p class="note-figure">🖼 그림 6-78 6.8.1 transform 속성 #2 실행 결과 → 이 예제를 실행한 화면</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
+</body>
+</html>

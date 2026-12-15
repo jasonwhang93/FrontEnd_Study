@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.8.2 표 6-27 transform-origin 속성값 활용</title>
+    <!--
+        6.8.2 표 6-27 transform-origin 속성값 활용
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
+        06-08-transform.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 06-08-transform.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제 → 가로선 → ✔ 설명 → 책 내용(실행 결과 설명)
+        ※ 예제 CSS 가 class 선택자를 쓰기 때문에, 책 내용의 글은 그 규칙에 걸리지 않는 p 태그에 담았다.
+    -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        /* 3칸씩 줄이 바뀌도록 전체 너비를 정함 */
+        .grid{
+            width: 690px;
+        }
+        .item{
+            float: left;
+            width: 230px;
+            height: 230px;
+            text-align: center;
+        }
+        .name{
+            margin: 0;
+            font-weight: bold;
+        }
+        /* 점선 상자 = 원래 자리 */
+        .cell{
+            width: 100px;
+            height: 100px;
+            margin: 45px auto 0 auto;
+            border: 1px dashed black;
+        }
+        .box{
+            width: 100px;
+            height: 100px;
+            background-color: red;
+            transform: rotate(30deg);      /* 아홉 칸 모두 같은 회전 */
+        }
+        .top-left{
+            transform-origin: left top;
+        }
+        .top-center{
+            transform-origin: center top;
+        }
+        .top-right{
+            transform-origin: right top;
+        }
+        .center-left{
+            transform-origin: left center;
+        }
+        .center-center{
+            transform-origin: center center;
+        }
+        .center-right{
+            transform-origin: right center;
+        }
+        .bottom-left{
+            transform-origin: left bottom;
+        }
+        .bottom-center{
+            transform-origin: center bottom;
+        }
+        .bottom-right{
+            transform-origin: right bottom;
+        }
+        /* float 해제 (6.5.3) */
+        .end{
+            clear: both;
+        }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분 ▼▼▼ */
+        /* 책 내용 영역 : 예제의 class 규칙과 겹치지 않게 글은 p 태그에 담고(상자는 section, 표는 table), class 이름은 모두 note 로 시작했다 */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-sub{
+            margin:15px 0 5px 0;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <header>
+        📘 6.8 변형 효과 적용하기 &gt; 6.8.2 transform-origin 속성 &gt; 표 6-27 값 활용 예제<br>
+        (06-08-transform.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 06-08-transform.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p class="note-format">형식 : transform-origin:&lt;x축 위치&gt; &lt;y축 위치&gt;;</p>
+        <p>속성값에는 x축의 기준 위치와 y축의 기준 위치를 넣는다.<br>
+            위치는 % 단위나 정해진 키워드를 넣으면 되는데, 해당 속성에서 사용할 수 있는 키워드는 다음 표와 같다.</p>
+        <table class="note-table">
+            <caption>표 6-27 transform-origin 속성값</caption>
+            <tr><th>축</th><th>속성값</th><th>설명</th></tr>
+            <tr><td>x축</td><td>left</td><td>왼쪽을 기준점으로 접는다.</td></tr>
+            <tr><td>x축</td><td>center</td><td>중앙을 기준점으로 접는다.</td></tr>
+            <tr><td>x축</td><td>right</td><td>오른쪽을 기준점으로 접는다.</td></tr>
+            <tr><td>y축</td><td>top</td><td>위쪽을 기준점으로 접는다.</td></tr>
+            <tr><td>y축</td><td>center</td><td>중앙을 기준점으로 접는다.</td></tr>
+            <tr><td>y축</td><td>bottom</td><td>아래쪽을 기준점으로 접는다.</td></tr>
+        </table>
+        <p class="note-callout">[보충] 기준점을 지정하지 않았을 때의 기본값이 요소의 중심(center center = 50% 50%)이다.<br>
+            키워드는 순서를 바꿔 top left 처럼 써도 되지만, % 단위는 x축 위치를 먼저 쓴다.<br>
+            (표의 &quot;접는다&quot;는 기준점으로 &quot;잡는다&quot;는 뜻으로 보인다 → 책과 한 번 더 대조하기)</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <div class="grid">
+        <div class="item">
+            <p class="name">left top</p>
+            <div class="cell">
+                <div class="box top-left"></div>
+            </div>
+        </div>
+        <div class="item">
+            <p class="name">center top</p>
+            <div class="cell">
+                <div class="box top-center"></div>
+            </div>
+        </div>
+        <div class="item">
+            <p class="name">right top</p>
+            <div class="cell">
+                <div class="box top-right"></div>
+            </div>
+        </div>
+        <div class="item">
+            <p class="name">left center</p>
+            <div class="cell">
+                <div class="box center-left"></div>
+            </div>
+        </div>
+        <div class="item">
+            <p class="name">center center</p>
+            <div class="cell">
+                <div class="box center-center"></div>
+            </div>
+        </div>
+        <div class="item">
+            <p class="name">right center</p>
+            <div class="cell">
+                <div class="box center-right"></div>
+            </div>
+        </div>
+        <div class="item">
+            <p class="name">left bottom</p>
+            <div class="cell">
+                <div class="box bottom-left"></div>
+            </div>
+        </div>
+        <div class="item">
+            <p class="name">center bottom</p>
+            <div class="cell">
+                <div class="box bottom-center"></div>
+            </div>
+        </div>
+        <div class="item">
+            <p class="name">right bottom</p>
+            <div class="cell">
+                <div class="box bottom-right"></div>
+            </div>
+        </div>
+        <section class="end"></section>
+    </div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <p>아홉 칸 모두 같은 rotate(30deg) 를 적용하고 transform-origin 값만 다르게 했다. 점선이 원래 자리</p>
+        <p>✔ x축 위치 : left(왼쪽) · center(중앙) · right(오른쪽) / y축 위치 : top(위쪽) · center(중앙) · bottom(아래쪽)</p>
+        <p>✔ 형식대로 x축 위치를 먼저, y축 위치를 뒤에 썼다 → left top 은 왼쪽 위 모서리, right bottom 은 오른쪽 아래 모서리</p>
+        <p>✔ 기준점은 회전해도 제자리에 있다 → left top 칸은 왼쪽 위 모서리가, right bottom 칸은 오른쪽 아래 모서리가 점선과 그대로 붙어 있다</p>
+        <p>✔ 가운데 칸 center center 가 기본값 → transform-origin 을 쓰지 않았을 때와 같다 (6.8.1 예제 #7)</p>
+        <p>✔ 키워드 대신 % 단위도 쓸 수 있다 : left top = 0% 0%, center center = 50% 50%, right bottom = 100% 100%</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
+</body>
+</html>

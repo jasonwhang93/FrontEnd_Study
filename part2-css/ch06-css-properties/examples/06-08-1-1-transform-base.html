@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.8.1 #1 기본 상자</title>
+    <!--
+        6.8.1 #1 기본 상자
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
+        06-08-transform.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 06-08-transform.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제 → 가로선 → ✔ 설명 → 책 내용(실행 결과 설명)
+        ※ 예제 CSS 가 div 선택자를 쓰기 때문에, 책 내용의 글은 그 규칙에 걸리지 않는 p 태그에 담았다.
+    -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        div{
+            width: 100px;
+            height: 100px;
+            background-color: red;
+        }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분 ▼▼▼ */
+        /* 책 내용 영역 : 예제의 div 규칙과 겹치지 않게 글은 p 태그에 담고(상자는 section, 표는 table), class 이름은 모두 note 로 시작했다 */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-sub{
+            margin:15px 0 5px 0;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <header>
+        📘 6.8 변형 효과 적용하기 &gt; 6.8.1 transform 속성 &gt; 예제 #1<br>
+        (06-08-transform.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 06-08-transform.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>전환 효과 속성이나 애니메이션 속성은 요소의 속성을 변하게 하는 데 주 목적이 있는 속성들이다.<br>
+            그런데 요소의 크기를 변경하거나 위치를 이동하거나 회전시키는 것처럼 요소 자체를 변하게 하려면 변형(transform) 효과 속성을 사용해야 한다.<br>
+            변형 효과 속성은 CSS3에서 새로 추가된 속성으로, 단순하게 2D에서의 변형뿐만 아니라 3D에서의 변형도 가능하다.</p>
+        <p class="note-callout">TIP : 이 책에서는 실무에서 자주 사용하는 2D 변형만 살펴본다.<br>
+            만약 3D 변형도 궁금하다면 https://developer.mozilla.org/ko/docs/Web/CSS/Reference/Properties/transform을 참고하자.</p>
+        <p>transform 속성을 사용하면 요소에 특정 변형 효과를 지정할 수 있다.<br>
+            속성값에는 변형 효과가 정의된 다양한 함수를 사용 목적에 맞게 넣으면 된다.</p>
+        <p class="note-format">형식 : transform:&lt;함수&gt;;</p>
+        <p>속성값에 사용하는 함수들은 다음과 같다.</p>
+        <table class="note-table">
+            <caption>표 6-26 transform 속성값 사용 함수</caption>
+            <tr><th>함수</th><th>설명</th></tr>
+            <tr><td>translate(x,y)</td><td>요소를 현재 위치에서 x(x축)와 y(y축)만큼 이동한다.</td></tr>
+            <tr><td>translateX(n)</td><td>요소를 현재 위치에서 n만큼 x축으로 이동한다.</td></tr>
+            <tr><td>translateY(n)</td><td>요소를 현재 위치에서 n만큼 y축으로 이동한다.</td></tr>
+            <tr><td>scale(x, y)</td><td>요소를 x(x축)와 y(y축)만큼 확대 또는 축소한다.</td></tr>
+            <tr><td>scaleX(n)</td><td>요소를 n만큼 x축으로 확대 또는 축소한다.</td></tr>
+            <tr><td>scaleY(n)</td><td>요소를 n만큼 y축으로 확대 또는 축소한다.</td></tr>
+            <tr><td>skew(xdeg, ydeg)</td><td>요소를 x축과 y축으로 xdeg, ydeg(각도)만큼 기울인다.</td></tr>
+            <tr><td>skewX(deg)</td><td>요소를 deg(각도)만큼 x축 방향으로 기울인다.</td></tr>
+            <tr><td>skewY(deg)</td><td>요소를 주어진 deg(각도)만큼 y축 방향으로 기울인다.</td></tr>
+            <tr><td>rotate(deg)</td><td>요소를 deg(각도)만큼 회전한다.</td></tr>
+        </table>
+        <p>다음 예제 코드에 transform 속성값을 하나씩 적용하며 사용 방법을 알아보자.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <div></div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <p>✔ 가로 · 세로 100px 인 빨간 상자. 아직 transform 속성이 없어서 마우스를 올려도 아무 일도 일어나지 않는다</p>
+        <p>이 상자에 transform 속성값을 하나씩 적용해 본다 (예제 #2 ~ #6)</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
+</body>
+</html>

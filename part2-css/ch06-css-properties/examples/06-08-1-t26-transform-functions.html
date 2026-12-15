@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.8.1 표 6-26 transform 속성값 사용 함수 활용</title>
+    <!--
+        6.8.1 표 6-26 transform 속성값 사용 함수 활용
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
+        06-08-transform.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 06-08-transform.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제 → 가로선 → ✔ 설명 → 책 내용(실행 결과 설명)
+        ※ 예제 CSS 가 class 선택자를 쓰기 때문에, 책 내용의 글은 그 규칙에 걸리지 않는 p 태그에 담았다.
+    -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        .item{
+            float: left;
+            width: 230px;
+            height: 230px;
+            text-align: center;
+        }
+        .name{
+            margin: 0;
+            font-weight: bold;
+        }
+        /* 점선 상자 = 원래 자리 */
+        .cell{
+            width: 100px;
+            height: 100px;
+            margin: 45px auto 0 auto;
+            border: 1px dashed black;
+        }
+        .box{
+            width: 100px;
+            height: 100px;
+            background-color: red;
+        }
+        .move{
+            transform: translate(50px, 30px);
+        }
+        .move-x{
+            transform: translateX(50px);
+        }
+        .move-y{
+            transform: translateY(30px);
+        }
+        .size{
+            transform: scale(1.5, 0.5);
+        }
+        .size-x{
+            transform: scaleX(1.5);
+        }
+        .size-y{
+            transform: scaleY(0.5);
+        }
+        .lean{
+            transform: skew(20deg, 10deg);
+        }
+        .lean-x{
+            transform: skewX(20deg);
+        }
+        .lean-y{
+            transform: skewY(10deg);
+        }
+        .turn{
+            transform: rotate(30deg);
+        }
+        /* float 해제 (6.5.3) */
+        .end{
+            clear: both;
+        }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분 ▼▼▼ */
+        /* 책 내용 영역 : 예제의 class 규칙과 겹치지 않게 글은 p 태그에 담고(상자는 section, 표는 table), class 이름은 모두 note 로 시작했다 */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-sub{
+            margin:15px 0 5px 0;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <header>
+        📘 6.8 변형 효과 적용하기 &gt; 6.8.1 transform 속성 &gt; 표 6-26 값 활용 예제<br>
+        (06-08-transform.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 06-08-transform.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>transform 속성을 사용하면 요소에 특정 변형 효과를 지정할 수 있다.<br>
+            속성값에는 변형 효과가 정의된 다양한 함수를 사용 목적에 맞게 넣으면 된다.</p>
+        <p class="note-format">형식 : transform:&lt;함수&gt;;</p>
+        <p>속성값에 사용하는 함수들은 다음과 같다.</p>
+        <table class="note-table">
+            <caption>표 6-26 transform 속성값 사용 함수</caption>
+            <tr><th>함수</th><th>설명</th></tr>
+            <tr><td>translate(x,y)</td><td>요소를 현재 위치에서 x(x축)와 y(y축)만큼 이동한다.</td></tr>
+            <tr><td>translateX(n)</td><td>요소를 현재 위치에서 n만큼 x축으로 이동한다.</td></tr>
+            <tr><td>translateY(n)</td><td>요소를 현재 위치에서 n만큼 y축으로 이동한다.</td></tr>
+            <tr><td>scale(x, y)</td><td>요소를 x(x축)와 y(y축)만큼 확대 또는 축소한다.</td></tr>
+            <tr><td>scaleX(n)</td><td>요소를 n만큼 x축으로 확대 또는 축소한다.</td></tr>
+            <tr><td>scaleY(n)</td><td>요소를 n만큼 y축으로 확대 또는 축소한다.</td></tr>
+            <tr><td>skew(xdeg, ydeg)</td><td>요소를 x축과 y축으로 xdeg, ydeg(각도)만큼 기울인다.</td></tr>
+            <tr><td>skewX(deg)</td><td>요소를 deg(각도)만큼 x축 방향으로 기울인다.</td></tr>
+            <tr><td>skewY(deg)</td><td>요소를 주어진 deg(각도)만큼 y축 방향으로 기울인다.</td></tr>
+            <tr><td>rotate(deg)</td><td>요소를 deg(각도)만큼 회전한다.</td></tr>
+        </table>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <div class="item">
+        <p class="name">translate(50px, 30px)</p>
+        <div class="cell">
+            <div class="box move"></div>
+        </div>
+    </div>
+    <div class="item">
+        <p class="name">translateX(50px)</p>
+        <div class="cell">
+            <div class="box move-x"></div>
+        </div>
+    </div>
+    <div class="item">
+        <p class="name">translateY(30px)</p>
+        <div class="cell">
+            <div class="box move-y"></div>
+        </div>
+    </div>
+    <div class="item">
+        <p class="name">scale(1.5, 0.5)</p>
+        <div class="cell">
+            <div class="box size"></div>
+        </div>
+    </div>
+    <div class="item">
+        <p class="name">scaleX(1.5)</p>
+        <div class="cell">
+            <div class="box size-x"></div>
+        </div>
+    </div>
+    <div class="item">
+        <p class="name">scaleY(0.5)</p>
+        <div class="cell">
+            <div class="box size-y"></div>
+        </div>
+    </div>
+    <div class="item">
+        <p class="name">skew(20deg, 10deg)</p>
+        <div class="cell">
+            <div class="box lean"></div>
+        </div>
+    </div>
+    <div class="item">
+        <p class="name">skewX(20deg)</p>
+        <div class="cell">
+            <div class="box lean-x"></div>
+        </div>
+    </div>
+    <div class="item">
+        <p class="name">skewY(10deg)</p>
+        <div class="cell">
+            <div class="box lean-y"></div>
+        </div>
+    </div>
+    <div class="item">
+        <p class="name">rotate(30deg)</p>
+        <div class="cell">
+            <div class="box turn"></div>
+        </div>
+    </div>
+    <section class="end"></section>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <p>열 칸 모두 같은 100px 빨간 상자에 함수만 다르게 적용했다. 점선이 원래 자리 (마우스를 올리지 않아도 항상 적용된 상태)</p>
+        <p>✔ translate(50px, 30px) → 오른쪽 50px · 아래쪽 30px / translateX(50px) → 오른쪽으로만 / translateY(30px) → 아래쪽으로만</p>
+        <p>✔ scale(1.5, 0.5) → 가로 1.5배 · 세로 0.5배 / scaleX(1.5) → 가로만 확대 / scaleY(0.5) → 세로만 축소 (1보다 크면 확대, 작으면 축소)</p>
+        <p>✔ skew(20deg, 10deg) → x축 20도 · y축 10도 기울임 / skewX(20deg) → 윗변과 아랫변이 옆으로 밀림 / skewY(10deg) → 왼쪽 변과 오른쪽 변이 위아래로 밀림</p>
+        <p>✔ rotate(30deg) → 오른쪽으로 30도 회전</p>
+        <p>✔ 이동을 뺀 나머지는 모두 점선 상자의 가운데를 기준으로 변형된다 → 기준점은 6.8.2 transform-origin 으로 바꾼다</p>
+        <p>칸(.item)은 float:left 로 나란히 놓고 마지막에 clear:both 로 해제했다 (6.5.2 · 6.5.3)</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
+</body>
+</html>
