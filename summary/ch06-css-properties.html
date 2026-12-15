@@ -16,13 +16,13 @@
         <header class="hero" data-no="06">
             <div class="eyebrow">Part 2 · CSS — Chapter 06</div>
             <h1>CSS 필수 속성 다루기</h1>
-            <p>5장에서 "무엇을 고를지"를 배웠다면, 6장은 "어떻게 꾸밀지"다. 선언부에 쓰는 속성과 값을 배운다. 지금은 6.1 ~ 6.7까지 정리했고, 나머지 절은 공부하는 대로 이 페이지에 이어 붙인다.</p>
+            <p>5장에서 "무엇을 고를지"를 배웠다면, 6장은 "어떻게 꾸밀지"다. 선언부에 쓰는 속성과 값을 배운다. 지금은 6.1 ~ 6.8까지 정리했고, 나머지 절은 공부하는 대로 이 페이지에 이어 붙인다.</p>
             <div class="hero-meta">
-                <span>📅 2026-12-02 ~ 12-14</span>
+                <span>📅 2026-12-02 ~ 12-15</span>
                 <span>📂 part2-css/ch06-css-properties</span>
-                <span>⏳ 9개 절 중 7개 완료 (6.1 ~ 6.7)</span>
+                <span>⏳ 9개 절 중 8개 완료 (6.1 ~ 6.8)</span>
             </div>
-            <div class="hero-bar" title="진행률 7/9"><i style="width:78%"></i></div>
+            <div class="hero-bar" title="진행률 8/9"><i style="width:89%"></i></div>
         </header>
 
         <!-- ===================== 6장 도입 ===================== -->
@@ -2853,10 +2853,432 @@ div{
             </article>
         </section>
 
+        <!-- ===================== 6.8 ===================== -->
+        <section class="part">
+            <h2 id="s68"><span class="no">6.8</span>변형 효과 적용하기</h2>
+            <p class="part-lead">전환 효과 속성이나 애니메이션 속성은 요소의 <b>속성</b>을 변하게 하는 데 주 목적이 있다. 요소의 크기를 변경하거나 위치를 이동하거나 회전시키는 것처럼 <b>요소 자체</b>를 변하게 하려면 변형(transform) 효과 속성을 쓴다. CSS3에서 추가됐고 2D와 3D 변형이 모두 가능한데, 책은 실무에서 자주 쓰는 2D 변형만 다룬다.</p>
+            <div class="src-links">
+                <a href="../part2-css/ch06-css-properties/06-08-transform.html">📄 내 공부 파일 06-08-transform.html</a>
+                <a href="https://developer.mozilla.org/ko/docs/Web/CSS/Reference/Properties/transform" target="_blank" rel="noopener">🔗 MDN transform (3D 변형)</a>
+            </div>
+
+            <article class="card">
+                <h3 id="s681"><span class="no">6.8.1</span>transform 속성</h3>
+                <p>요소에 특정 변형 효과를 지정한다. 속성값에는 변형 효과가 정의된 <b>함수</b>를 사용 목적에 맞게 넣는다.</p>
+                <div class="syntax">transform:&lt;함수&gt;;</div>
+                <div class="tbl-wrap"><table>
+                    <caption>표 6-26 transform 속성값 사용 함수</caption>
+                    <thead><tr><th>함수</th><th>설명</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>translate(x,y)</code></td><td class="wrap">요소를 현재 위치에서 x(x축)와 y(y축)만큼 이동한다.</td></tr>
+                        <tr><td><code>translateX(n)</code></td><td class="wrap">요소를 현재 위치에서 n만큼 x축으로 이동한다.</td></tr>
+                        <tr><td><code>translateY(n)</code></td><td class="wrap">요소를 현재 위치에서 n만큼 y축으로 이동한다.</td></tr>
+                        <tr><td><code>scale(x, y)</code></td><td class="wrap">요소를 x(x축)와 y(y축)만큼 확대 또는 축소한다.</td></tr>
+                        <tr><td><code>scaleX(n)</code></td><td class="wrap">요소를 n만큼 x축으로 확대 또는 축소한다.</td></tr>
+                        <tr><td><code>scaleY(n)</code></td><td class="wrap">요소를 n만큼 y축으로 확대 또는 축소한다.</td></tr>
+                        <tr><td><code>skew(xdeg, ydeg)</code></td><td class="wrap">요소를 x축과 y축으로 xdeg, ydeg(각도)만큼 기울인다.</td></tr>
+                        <tr><td><code>skewX(deg)</code></td><td class="wrap">요소를 deg(각도)만큼 x축 방향으로 기울인다.</td></tr>
+                        <tr><td><code>skewY(deg)</code></td><td class="wrap">요소를 주어진 deg(각도)만큼 y축 방향으로 기울인다.</td></tr>
+                        <tr><td><code>rotate(deg)</code></td><td class="wrap">요소를 deg(각도)만큼 회전한다.</td></tr>
+                    </tbody>
+                </table></div>
+                <div class="demo stack" data-title="표 6-26 값 활용 · 변형 함수 10가지 (점선이 원래 자리)" data-ex="06-08-1-t26-transform-functions" data-h="370">
+<script type="text/plain" class="css">
+.item{
+    float: left;
+    width: 160px;
+    height: 170px;
+    text-align: center;
+    font-size: 13px;
+}
+.name{
+    margin: 0;
+    font-weight: bold;
+}
+/* 점선 상자 = 원래 자리 */
+.cell{
+    width: 60px;
+    height: 60px;
+    margin: 35px auto 0 auto;
+    border: 1px dashed black;
+}
+.box{
+    width: 60px;
+    height: 60px;
+    background-color: red;
+}
+.move{
+    transform: translate(30px, 20px);
+}
+.move-x{
+    transform: translateX(30px);
+}
+.move-y{
+    transform: translateY(20px);
+}
+.size{
+    transform: scale(1.5, 0.5);
+}
+.size-x{
+    transform: scaleX(1.5);
+}
+.size-y{
+    transform: scaleY(0.5);
+}
+.lean{
+    transform: skew(20deg, 10deg);
+}
+.lean-x{
+    transform: skewX(20deg);
+}
+.lean-y{
+    transform: skewY(10deg);
+}
+.turn{
+    transform: rotate(30deg);
+}
+</script>
+<script type="text/plain" class="html">
+<div class="item">
+    <p class="name">translate(30px, 20px)</p>
+    <div class="cell">
+        <div class="box move"></div>
+    </div>
+</div>
+<div class="item">
+    <p class="name">translateX(30px)</p>
+    <div class="cell">
+        <div class="box move-x"></div>
+    </div>
+</div>
+<div class="item">
+    <p class="name">translateY(20px)</p>
+    <div class="cell">
+        <div class="box move-y"></div>
+    </div>
+</div>
+<div class="item">
+    <p class="name">scale(1.5, 0.5)</p>
+    <div class="cell">
+        <div class="box size"></div>
+    </div>
+</div>
+<div class="item">
+    <p class="name">scaleX(1.5)</p>
+    <div class="cell">
+        <div class="box size-x"></div>
+    </div>
+</div>
+<div class="item">
+    <p class="name">scaleY(0.5)</p>
+    <div class="cell">
+        <div class="box size-y"></div>
+    </div>
+</div>
+<div class="item">
+    <p class="name">skew(20deg, 10deg)</p>
+    <div class="cell">
+        <div class="box lean"></div>
+    </div>
+</div>
+<div class="item">
+    <p class="name">skewX(20deg)</p>
+    <div class="cell">
+        <div class="box lean-x"></div>
+    </div>
+</div>
+<div class="item">
+    <p class="name">skewY(10deg)</p>
+    <div class="cell">
+        <div class="box lean-y"></div>
+    </div>
+</div>
+<div class="item">
+    <p class="name">rotate(30deg)</p>
+    <div class="cell">
+        <div class="box turn"></div>
+    </div>
+</div>
+</script>
+                    <div class="demo-note">열 칸 모두 같은 빨간 상자에 함수만 다르게 적용했다 (정리 페이지에서는 상자를 60px로 줄였다)<br>✔ 변형해도 원래 자리(점선)는 그대로 남는다<br>✔ 이동을 뺀 나머지는 상자의 가운데를 기준으로 변형된다</div>
+                </div>
+
+                <h4>1. 2차원 좌표 이동하기</h4>
+                <p><code>translate()</code>는 요소를 현재 위치에서 일정 거리만큼 이동한다. x축과 y축 두 방향으로 동시에 이동하고, 한 방향만이면 <code>translateX()</code> · <code>translateY()</code>를 쓴다. 인자를 <b>양수로 주면 x축은 오른쪽, y축은 아래쪽</b>으로 이동하고, 왼쪽이나 위쪽은 음수로 준다.</p>
+                <div class="demo" data-title="6.8.1 #2 · 이동 (② 비교용 : 부모에 마우스를 올림)" data-ex="06-08-1-2-translate" data-h="340">
+<script type="text/plain" class="css">
+div{
+    width: 100px;
+    height: 100px;
+    background-color: red;
+}
+/* 움직이지 않는 부모(점선)에 :hover 를 걸었다 */
+.stage{
+    width: 220px;
+    height: 310px;
+    border: 1px dashed gray;
+}
+.stage:hover div{
+    /* 오른쪽으로 100px, 아래쪽으로 200px 이동 */
+    transform: translate(100px, 200px);
+}
+</script>
+<script type="text/plain" class="html">
+<section class="stage">
+    <div></div>
+</section>
+</script>
+                    <div class="demo-note">점선 안에 마우스를 올려 보세요<br>✔ translate(100px, 200px) → 오른쪽 100px, 아래쪽 200px</div>
+                </div>
+                <div class="callout observe"><b>🔎 보충 · :hover로 이동시키면 깜빡이는 이유</b>
+                    <p>내가 정리한 코드는 <code>div:hover</code>에 translate를 줬다. 상자가 옮겨 가는 순간 마우스 아래에서 빠져나가 :hover가 풀리고 제자리로 돌아온다. 그래서 위 예제처럼 움직이지 않는 부모에 :hover를 건다. 원본 예제에서 ①과 ②를 비교할 수 있다.</p>
+                </div>
+
+                <h4>2. 2차원 확대 또는 축소하기</h4>
+                <p><code>scaleX()</code>는 x축 방향으로, <code>scaleY()</code>는 y축 방향으로 확대하거나 축소한다. 0.2처럼 0보다 크고 1보다 작은 값을 적으면 축소된다. x축과 y축을 동시에 바꾸려면 <code>scale()</code>을 쓰고, 두 값이 같으면 <code>scale(2)</code>라고 적어도 된다.</p>
+<pre class="block" data-lang="css">div:hover{ transform: scaleX(2); }      /* #3 x축 방향으로 2배 → 200px × 100px */
+div:hover{ transform: scaleY(2); }      /* #4 y축 방향으로 2배 → 100px × 200px */
+div:hover{ transform: scale(2, 2); }    /* #5 x축 · y축 모두 2배 → 200px × 200px */</pre>
+                <ul class="ex-links">
+                    <li><a href="../part2-css/ch06-css-properties/examples/06-08-1-3-scale-x.html">#3 scaleX(2)</a></li>
+                    <li><a href="../part2-css/ch06-css-properties/examples/06-08-1-4-scale-y.html">#4 scaleY(2)</a></li>
+                    <li><a href="../part2-css/ch06-css-properties/examples/06-08-1-5-scale.html">#5 scale(2, 2)</a></li>
+                </ul>
+
+                <h4>3. 2차원 기울이기</h4>
+                <p><code>skew()</code>에는 각도를 인자로 넣는다. 음수로 넣으면 양수일 때와 반대 방향이다. x축과 y축 방향을 한 번에 지정하고, 한 방향만이면 <code>skewX()</code> · <code>skewY()</code>를 쓴다.</p>
+<pre class="block" data-lang="css">div:hover{ transform: skew(30deg, 30deg); }   /* #6 x축 · y축 방향으로 30도씩 */</pre>
+                <ul class="ex-links">
+                    <li><a href="../part2-css/ch06-css-properties/examples/06-08-1-6-skew.html">#6 skew(30deg, 30deg)</a></li>
+                </ul>
+
+                <h4>4. 2차원 회전하기</h4>
+                <p><code>rotate()</code>에 각도를 넣는다. <b>양수는 오른쪽, 음수는 왼쪽</b>으로 회전한다.</p>
+                <div class="demo" data-title="6.8.1 #7 · 오른쪽으로 30도 회전" data-ex="06-08-1-7-rotate" data-h="170">
+<script type="text/plain" class="css">
+.container{
+    border: 1px solid black;
+    display: inline-block;
+    margin: 20px;
+}
+.box{
+    width: 100px;
+    height: 100px;
+    background-color: red;
+}
+.box:hover{
+    transform: rotate(30deg);
+}
+</script>
+<script type="text/plain" class="html">
+<div class="container">
+    <div class="box"></div>
+</div>
+</script>
+                    <div class="demo-note">빨간 상자에 마우스를 올려 보세요<br>✔ 검은 테두리(.container)가 원래 자리. 상자의 가운데를 중심으로 돈다</div>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3 id="s682"><span class="no">6.8.2</span>transform-origin 속성</h3>
+                <p>rotate 예제를 보면 요소가 <b>중심을 기준으로</b> 회전한다. 변형 관련 속성값들은 변형을 시작하는 기준점이 있고, 이 기준점은 요소의 중심이다. 기준점을 바꾸면 변형 효과가 다르게 적용된다.</p>
+                <div class="syntax">transform-origin:&lt;x축 위치&gt; &lt;y축 위치&gt;;</div>
+                <p>위치는 % 단위나 정해진 키워드를 넣는다.</p>
+                <div class="tbl-wrap"><table>
+                    <caption>표 6-27 transform-origin 속성값</caption>
+                    <thead><tr><th>축</th><th>속성값</th><th>기준점</th></tr></thead>
+                    <tbody>
+                        <tr><td>x축</td><td><code>left</code></td><td>왼쪽</td></tr>
+                        <tr><td>x축</td><td><code>center</code></td><td>중앙</td></tr>
+                        <tr><td>x축</td><td><code>right</code></td><td>오른쪽</td></tr>
+                        <tr><td>y축</td><td><code>top</code></td><td>위쪽</td></tr>
+                        <tr><td>y축</td><td><code>center</code></td><td>중앙</td></tr>
+                        <tr><td>y축</td><td><code>bottom</code></td><td>아래쪽</td></tr>
+                    </tbody>
+                </table></div>
+                <div class="demo" data-title="6.8.2 #1 · 왼쪽 위 모서리를 기준점으로 회전" data-ex="06-08-2-1-transform-origin" data-h="210">
+<script type="text/plain" class="css">
+.container{
+    border: 1px solid black;
+    display: inline-block;
+    margin: 20px;
+}
+.box{
+    width: 100px;
+    height: 100px;
+    background-color: red;
+}
+.box:hover{
+    transform: rotate(30deg);
+    /* 오른쪽으로 회전 */
+    transform-origin: top left;
+    /* 왼쪽 위 모서리를 기준점으로 지정 */
+}
+/* 정리 페이지용 : 왼쪽으로 나가는 부분이 잘리지 않게 */
+body{
+    padding-left: 40px;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="container">
+    <div class="box"></div>
+</div>
+</script>
+                    <div class="demo-note">빨간 상자에 마우스를 올려 보세요<br>✔ 왼쪽 위 모서리는 제자리에 있고 나머지가 그 점을 중심으로 돈다 (위의 #7 예제와 비교)</div>
+                </div>
+                <div class="demo stack" data-title="표 6-27 값 활용 · 기준점 9가지 (같은 rotate(30deg))" data-ex="06-08-2-t27-transform-origin-values" data-h="540">
+<script type="text/plain" class="css">
+.grid{
+    width: 480px;
+}
+.item{
+    float: left;
+    width: 160px;
+    height: 170px;
+    text-align: center;
+    font-size: 13px;
+}
+.name{
+    margin: 0;
+    font-weight: bold;
+}
+/* 점선 상자 = 원래 자리 */
+.cell{
+    width: 60px;
+    height: 60px;
+    margin: 35px auto 0 auto;
+    border: 1px dashed black;
+}
+.box{
+    width: 60px;
+    height: 60px;
+    background-color: red;
+    transform: rotate(30deg);      /* 아홉 칸 모두 같은 회전 */
+}
+.top-left{
+    transform-origin: left top;
+}
+.top-center{
+    transform-origin: center top;
+}
+.top-right{
+    transform-origin: right top;
+}
+.center-left{
+    transform-origin: left center;
+}
+.center-center{
+    transform-origin: center center;
+}
+.center-right{
+    transform-origin: right center;
+}
+.bottom-left{
+    transform-origin: left bottom;
+}
+.bottom-center{
+    transform-origin: center bottom;
+}
+.bottom-right{
+    transform-origin: right bottom;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="grid">
+    <div class="item">
+        <p class="name">left top</p>
+        <div class="cell">
+            <div class="box top-left"></div>
+        </div>
+    </div>
+    <div class="item">
+        <p class="name">center top</p>
+        <div class="cell">
+            <div class="box top-center"></div>
+        </div>
+    </div>
+    <div class="item">
+        <p class="name">right top</p>
+        <div class="cell">
+            <div class="box top-right"></div>
+        </div>
+    </div>
+    <div class="item">
+        <p class="name">left center</p>
+        <div class="cell">
+            <div class="box center-left"></div>
+        </div>
+    </div>
+    <div class="item">
+        <p class="name">center center</p>
+        <div class="cell">
+            <div class="box center-center"></div>
+        </div>
+    </div>
+    <div class="item">
+        <p class="name">right center</p>
+        <div class="cell">
+            <div class="box center-right"></div>
+        </div>
+    </div>
+    <div class="item">
+        <p class="name">left bottom</p>
+        <div class="cell">
+            <div class="box bottom-left"></div>
+        </div>
+    </div>
+    <div class="item">
+        <p class="name">center bottom</p>
+        <div class="cell">
+            <div class="box bottom-center"></div>
+        </div>
+    </div>
+    <div class="item">
+        <p class="name">right bottom</p>
+        <div class="cell">
+            <div class="box bottom-right"></div>
+        </div>
+    </div>
+</div>
+</script>
+                    <div class="demo-note">✔ 기준점은 회전해도 제자리에 있다<br>✔ 가운데 칸 center center 가 기본값<br>✔ % 로는 left top = 0% 0%, center center = 50% 50%, right bottom = 100% 100%</div>
+                </div>
+            </article>
+
+            <article class="card keys">
+                <h3>📌 6.8 핵심 정리</h3>
+                <dl class="kw">
+                    <div><dt>변형 (transform)</dt><dd>요소의 크기 · 위치 · 기울기 · 회전처럼 요소 자체를 변하게 하는 효과</dd></div>
+                    <div><dt>translate</dt><dd>현재 위치에서 이동 (translateX · translateY)</dd></div>
+                    <div><dt>scale</dt><dd>배수로 확대 또는 축소 (scaleX · scaleY)</dd></div>
+                    <div><dt>skew</dt><dd>각도만큼 기울이기 (skewX · skewY)</dd></div>
+                    <div><dt>rotate</dt><dd>각도만큼 회전</dd></div>
+                    <div><dt>transform-origin</dt><dd>변형의 기준점 (x축 위치, y축 위치)</dd></div>
+                </dl>
+                <ol class="remember">
+                    <li>형식은 <code>transform:&lt;함수&gt;;</code> 함수 괄호 안에 값을 넣는다.</li>
+                    <li>translate : 첫째 값이 x축(양수 = 오른쪽), 둘째 값이 y축(양수 = 아래쪽). 반대 방향은 음수.</li>
+                    <li>scale : 1보다 크면 확대, 0보다 크고 1보다 작으면 축소. 두 값이 같으면 <code>scale(2)</code></li>
+                    <li>skew와 rotate의 값은 각도(deg). rotate는 양수면 오른쪽으로 회전.</li>
+                    <li>한 방향만 바꾸려면 이름 뒤에 X · Y를 붙인 함수.</li>
+                    <li>기준점은 기본이 요소의 중심 → <code>transform-origin:top left;</code>처럼 바꾼다.</li>
+                    <li>변형해도 원래 자리는 그대로 남고 주변 요소는 밀리지 않는다.</li>
+                    <li>:hover에 transform만 쓰면 한 번에 바뀐다. 부드럽게 하려면 6.6의 transition을 함께 쓴다.</li>
+                </ol>
+                <div class="callout mine"><b>✍️ 정리하면서 틀렸던 것</b>
+                    <ul>
+                        <li>예제 CSS를 한 style에 모아 <code>div:hover</code> 규칙이 겹쳤고, 마지막 skew만 적용됐다.</li>
+                        <li><code>.container</code>도 div라서 테두리 상자까지 빨간 상자가 됐다.</li>
+                        <li><code>scaleX(2)</code>에 "y축 방향"이라고 주석을 적었다. scaleX는 가로(x축).</li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+
         <!-- ===================== 확인 질문 ===================== -->
         <section class="part">
             <h2 id="check"><span class="no">Q</span>확인 질문</h2>
-            <p class="part-lead">6.1 ~ 6.7에서 배운 것을 확인하는 질문 12개. 스스로 답해 본 뒤 질문을 눌러 답을 확인한다.</p>
+            <p class="part-lead">6.1 ~ 6.8에서 배운 것을 확인하는 질문 14개. 스스로 답해 본 뒤 질문을 눌러 답을 확인한다.</p>
             <article class="card">
                 <h3>눌러서 답 확인하기</h3>
                 <details class="quiz"><summary>Q1. <code>.menu a:hover</code>의 개별성 점수는?</summary>
@@ -2895,6 +3317,12 @@ div{
                 <details class="quiz"><summary>Q12. 5초 동안 초록으로 바뀐 상자가 끝나자마자 빨강으로 돌아간다. 초록을 유지하려면?</summary>
                     <div><p><code>animation-fill-mode:forwards;</code> — 애니메이션은 끝나면 실행 전 상태로 돌아가기 때문.</p></div>
                 </details>
+                <details class="quiz"><summary>Q13. <code>transform:translate(-50px, 30px);</code>은 요소를 어느 쪽으로 옮길까?</summary>
+                    <div><p>왼쪽으로 50px, 아래쪽으로 30px — 첫째 값이 x축(음수 = 왼쪽), 둘째 값이 y축(양수 = 아래쪽).</p></div>
+                </details>
+                <details class="quiz"><summary>Q14. 상자를 오른쪽 아래 모서리를 기준으로 회전시키려면 어떤 속성을 더할까?</summary>
+                    <div><p><code>transform-origin:right bottom;</code> — x축 위치, y축 위치 순서. 쓰지 않으면 요소의 중심이 기준점이다.</p></div>
+                </details>
             </article>
         </section>
 
@@ -2904,7 +3332,6 @@ div{
             <div class="card">
                 <h3>공부하면 이 페이지에 이어서 정리</h3>
                 <ul>
-                    <li>6.8 변형 효과 적용하기</li>
                     <li>6.9 웹 폰트와 아이콘 폰트 사용하기</li>
                     <li>6장 1분 퀴즈 · 마무리 · 셀프 체크</li>
                 </ul>
