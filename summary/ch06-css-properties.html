@@ -16,13 +16,13 @@
         <header class="hero" data-no="06">
             <div class="eyebrow">Part 2 · CSS — Chapter 06</div>
             <h1>CSS 필수 속성 다루기</h1>
-            <p>5장에서 "무엇을 고를지"를 배웠다면, 6장은 "어떻게 꾸밀지"다. 선언부에 쓰는 속성과 값을 배운다. 지금은 6.1 ~ 6.8까지 정리했고, 나머지 절은 공부하는 대로 이 페이지에 이어 붙인다.</p>
+            <p>5장에서 "무엇을 고를지"를 배웠다면, 6장은 "어떻게 꾸밀지"다. 선언부에 쓰는 속성과 값을 배운다. 6.1 ~ 6.9의 모든 절을 정리했다.</p>
             <div class="hero-meta">
-                <span>📅 2026-12-02 ~ 12-15</span>
+                <span>📅 2026-12-02 ~ 12-16</span>
                 <span>📂 part2-css/ch06-css-properties</span>
-                <span>⏳ 9개 절 중 8개 완료 (6.1 ~ 6.8)</span>
+                <span>✅ 9개 절 모두 정리 (6.1 ~ 6.9)</span>
             </div>
-            <div class="hero-bar" title="진행률 8/9"><i style="width:89%"></i></div>
+            <div class="hero-bar" title="진행률 9/9"><i style="width:100%"></i></div>
         </header>
 
         <!-- ===================== 6장 도입 ===================== -->
@@ -3275,10 +3275,145 @@ body{
             </article>
         </section>
 
+        <!-- ===================== 6.9 ===================== -->
+        <section class="part">
+            <h2 id="s69"><span class="no">6.9</span>웹 폰트와 아이콘 폰트 사용하기</h2>
+            <p class="part-lead">6.2에서 배운 텍스트 속성과 연계해서 쓰는 <b>웹 폰트(web font)</b>와 <b>아이콘 폰트(icon font)</b>. 둘 다 "외부 서버에서 불러오기 → 내 코드에서 지정하기" 두 단계다. 아래 예제는 인터넷에 연결되어 있어야 글꼴과 아이콘이 보인다.</p>
+            <div class="src-links">
+                <a href="../part2-css/ch06-css-properties/06-09-web-font.html">📄 내 공부 파일 06-09-web-font.html</a>
+                <a href="https://fonts.google.com/" target="_blank" rel="noopener">🔗 Google Fonts</a>
+                <a href="https://cdnjs.com/libraries/font-awesome" target="_blank" rel="noopener">🔗 CDNJS font-awesome</a>
+                <a href="https://fontawesome.com/icons" target="_blank" rel="noopener">🔗 Font Awesome Icons</a>
+            </div>
+
+            <article class="card">
+                <h3 id="s691"><span class="no">6.9.1</span>구글 폰트 적용하기</h3>
+                <p>글꼴은 시스템에 기본으로 설치된 것도 많지만 시스템에 없는 글꼴도 많다. 실무에서는 시스템에 없는 글꼴이면 <b>웹 폰트 방식</b>으로 추가해서 쓴다.</p>
+                <p>웹 폰트는 인증된 기관 또는 회사에서 <b>웹 서버에 올려 놓은 폰트</b>다. 사용자가 웹 서버에서 폰트를 참조해서 쓰므로, 시스템에 글꼴이 없어도 모든 사용자가 같은 글꼴을 볼 수 있다. 대표적인 곳이 구글에서 운영하는 구글 폰트다.</p>
+                <h4>적용하는 순서</h4>
+                <ol>
+                    <li>구글 폰트에서 글꼴(Poppins, Varela Round)을 검색해 상세 페이지로 간다.</li>
+                    <li>쓸 굵기를 고른다. 글꼴마다 지원하는 굵기가 다르다 (Poppins는 여러 굵기, Varela Round는 400만).</li>
+                    <li>글꼴을 사용하는 방법 두 가지(<code>link</code> 태그, <code>@import</code> 문) 중 @import 문의 코드를 복사한다.</li>
+                    <li>복사한 @import 문을 <b>style 태그의 최상단</b>에 넣는다. 외부 스타일 시트라면 css 파일의 최상단.</li>
+                    <li><code>font-family</code> 속성으로 글꼴을 적용한다.</li>
+                </ol>
+                <div class="callout observe"><b>🔎 보충 · 지금(2026-12)의 사이트 화면</b>
+                    <p>책의 화면과 버튼 이름이 다르다. 순서는 Get font → Get embed code → Change styles에서 굵기 선택 → @import 선택 → Copy code. Copy code는 <code>&lt;style&gt;</code> 태그까지 함께 복사하므로, 파일에 style 태그가 이미 있으면 @import 한 줄만 넣는다.</p>
+                </div>
+                <div class="demo stack" data-title="6.9.1 #1 · Poppins · Varela Round 글꼴 적용 (②③ 은 비교용)" data-ex="06-09-1-1-google-font">
+<script type="text/plain" class="css">
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;800&family=Varela+Round&display=swap');
+.poppins{
+    font-family: "Poppins", sans-serif;
+}
+.varela{
+    font-family: "Varela Round", sans-serif;
+}
+/* ②③ 비교용 */
+.poppins-bold{
+    font-family: "Poppins", sans-serif;
+    font-weight: 800;
+}
+</script>
+<script type="text/plain" class="html">
+<p class="poppins">Lorem ipsum dolor, sit amet consectetur adipisicing elit.</p>
+<p class="varela">Lorem ipsum dolor, sit amet consectetur adipisicing elit.</p>
+<p class="poppins-bold">② Poppins 800 굵기. Lorem ipsum dolor, sit amet consectetur adipisicing elit.</p>
+<p>③ 글꼴을 지정하지 않은 문장. Lorem ipsum dolor, sit amet consectetur adipisicing elit.</p>
+</script>
+                    <div class="demo-note">✔ @import 문이 구글 폰트 서버에서 Poppins(400 · 800)와 Varela Round(400)를 불러온다<br>✔ 글꼴마다 글자 폭이 달라서 같은 문장인데 줄 길이가 다르다<br>✔ ② 의 한글은 Poppins 가 아니다. Poppins 에 한글이 없어서 다음 값인 sans-serif 로 표시된다</div>
+                </div>
+                <div class="callout mine"><b>✍️ 직접 해 보고 알게 된 것</b>
+                    <ul>
+                        <li>구글 폰트의 Download로 받은 글꼴 폴더는 웹 폰트 방식에서는 필요 없다.</li>
+                        <li>글꼴 이름 뒤의 <code>sans-serif</code>는 불러오지 못했을 때뿐 아니라, 그 글꼴에 없는 글자(한글)에도 쓰인다.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3 id="s692"><span class="no">6.9.2</span>아이콘 폰트 적용하기</h3>
+                <p>아이콘 폰트는 다양한 아이콘을 <b>웹 폰트를 사용하는 것처럼</b> 간단하게 쓰는 기술이다. 이미지 파일(jpeg, png)이 아니라 CSS를 적용하는 방식이라 실무에서 활용도가 높다. 대표적으로 Font Awesome과 Material Icon이 있고, 책은 Font Awesome을 쓴다.</p>
+                <p>Font Awesome을 적용하는 방법은 두 가지다. 사이트에서 라이브러리를 내려받아 추가하는 방법과, <b>CDN(Content Delivery Network)</b>으로 서버에 올려진 파일을 참조하는 방법. 책은 CDN 방법으로, CDNJS가 제공하는 파일을 참조한다.</p>
+                <h4>적용하는 순서</h4>
+                <ol>
+                    <li>CDNJS의 Font Awesome 페이지에서 CDN 주소(<code>link</code> 태그)를 복사해 <b>head 태그 안</b>에 붙여 넣는다.</li>
+                    <li>Font Awesome 사이트에서 아이콘(facebook)을 검색해 <code>i</code> 태그 코드를 복사한다.</li>
+                    <li>복사한 태그를 HTML 문서에 붙여 넣는다.</li>
+                </ol>
+                <div class="callout note"><b>💡 TIP</b>
+                    <p>Font Awesome 버전이 올라가면 사이트 구성과 무료 아이콘의 i 태그 코드가 달라질 수 있다.</p>
+                </div>
+                <div class="callout observe"><b>🔎 보충</b>
+                    <p>지금(2026-12)의 Font Awesome 사이트는 버전 7이 기본이지만 facebook 아이콘의 코드는 6.1.1과 같다. head에서 불러온 CSS의 버전에 없는 아이콘이나 class 이름을 쓰면 아이콘이 나오지 않는다.</p>
+                </div>
+                <div class="demo stack" data-title="6.9.2 #1 · #2 · head 에 CDN 추가, i 태그로 아이콘 표시" data-ex="06-09-2-2-icon-tag" data-h="70">
+<script type="text/plain" class="head">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</script>
+<script type="text/plain" class="html">
+<i class="fa-brands fa-facebook"></i>
+</script>
+                    <div class="demo-note">✔ class 2개 : fa-brands 는 아이콘 글꼴의 종류(브랜드 로고), fa-facebook 은 그중 어떤 아이콘인지<br>✔ i 태그 안에는 내용이 없다. Font Awesome 의 CSS 가 ::before 가상 요소(5.3)로 아이콘 글자를 넣는다</div>
+                </div>
+                <p>아이콘 폰트는 웹에서 <b>텍스트로 취급</b>되기 때문에 6.2에서 배운 속성을 적용할 수 있다. <code>font-size</code>로 크기를, <code>color</code>로 색을 바꾼다.</p>
+                <div class="demo stack" data-title="6.9.2 #3 · 아이콘의 크기와 색 바꾸기 (둘째 아이콘은 비교용)" data-ex="06-09-2-3-icon-style" data-h="100">
+<script type="text/plain" class="head">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</script>
+<script type="text/plain" class="css">
+i{
+    font-size: 30px;
+    color: #426782;
+}
+/* ② 비교용 */
+.big{
+    font-size: 60px;
+    color: red;
+}
+</script>
+<script type="text/plain" class="html">
+<i class="fa-brands fa-facebook"></i>
+<i class="fa-brands fa-facebook big"></i>
+</script>
+                    <div class="demo-note">✔ 이미지와 달리 크게 키워도 깨지지 않는다<br>✔ .big(클래스 10점)이 i(태그 1점)보다 개별성 점수가 높아 둘째 아이콘에 적용된다 (6.1.2)</div>
+                </div>
+            </article>
+
+            <article class="card keys">
+                <h3>📌 6.9 핵심 정리</h3>
+                <dl class="kw">
+                    <div><dt>웹 폰트</dt><dd>웹 서버에 올려 놓은 폰트를 참조해서 쓰는 방식. 시스템에 없어도 모든 사용자가 같은 글꼴을 본다</dd></div>
+                    <div><dt>@import 문</dt><dd>CSS 안에서 스타일 시트를 불러오는 문장. style 태그의 최상단에 쓴다</dd></div>
+                    <div><dt>아이콘 폰트</dt><dd>아이콘을 글꼴로 만들어 CSS로 쓰는 기술 (Font Awesome, Material Icon)</dd></div>
+                    <div><dt>CDN</dt><dd>Content Delivery Network. 서버에 올려진 파일을 주소로 참조하는 방법</dd></div>
+                </dl>
+                <ol class="remember">
+                    <li>웹 폰트는 "불러오기 → <code>font-family</code>로 지정" 두 단계.</li>
+                    <li>@import 문은 style 태그의 맨 위. 다른 CSS 규칙보다 뒤에 있으면 동작하지 않는다.</li>
+                    <li>불러오는 방법은 link 태그(head 안)와 @import 문(CSS 안) 두 가지. 하나만 쓴다.</li>
+                    <li>글꼴 이름 뒤에는 글꼴 유형(<code>sans-serif</code>)을 붙인다.</li>
+                    <li>글꼴마다 지원하는 굵기가 다르다. 쓸 굵기만 골라서 불러온다.</li>
+                    <li>아이콘 폰트도 "불러오기 → 태그에 class 지정" 두 단계.</li>
+                    <li>아이콘 폰트는 텍스트로 취급된다 → <code>font-size</code>와 <code>color</code>로 꾸민다.</li>
+                    <li>주소와 태그는 타이핑하지 않고 사이트에서 복사한다. 불러온 버전과 같은 버전의 아이콘 코드를 쓴다.</li>
+                </ol>
+                <div class="callout mine"><b>✍️ 정리하면서 틀렸던 것</b>
+                    <ul>
+                        <li>@import 주소를 끝까지 넣지 않았다.</li>
+                        <li>글꼴 이름을 "Varela Raound"로 적었다. 이름이 다르면 조용히 sans-serif로 넘어간다.</li>
+                        <li>HTML은 <code>class="Poppins"</code>, CSS는 <code>.poppins</code>. class 이름은 대문자와 소문자를 구분한다.</li>
+                        <li>link 태그를 body 안에 속성값을 비운 채로 두었다.</li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+
         <!-- ===================== 확인 질문 ===================== -->
         <section class="part">
             <h2 id="check"><span class="no">Q</span>확인 질문</h2>
-            <p class="part-lead">6.1 ~ 6.8에서 배운 것을 확인하는 질문 14개. 스스로 답해 본 뒤 질문을 눌러 답을 확인한다.</p>
+            <p class="part-lead">6.1 ~ 6.9에서 배운 것을 확인하는 질문 16개. 스스로 답해 본 뒤 질문을 눌러 답을 확인한다.</p>
             <article class="card">
                 <h3>눌러서 답 확인하기</h3>
                 <details class="quiz"><summary>Q1. <code>.menu a:hover</code>의 개별성 점수는?</summary>
@@ -3323,16 +3458,21 @@ body{
                 <details class="quiz"><summary>Q14. 상자를 오른쪽 아래 모서리를 기준으로 회전시키려면 어떤 속성을 더할까?</summary>
                     <div><p><code>transform-origin:right bottom;</code> — x축 위치, y축 위치 순서. 쓰지 않으면 요소의 중심이 기준점이다.</p></div>
                 </details>
+                <details class="quiz"><summary>Q15. 구글 폰트의 @import 문은 어디에 써야 할까?</summary>
+                    <div><p>style 태그의 최상단(외부 스타일 시트라면 css 파일의 최상단). 다른 CSS 규칙보다 뒤에 있으면 동작하지 않는다.</p></div>
+                </details>
+                <details class="quiz"><summary>Q16. 아이콘 폰트의 크기와 색은 어떤 속성으로 바꿀까? 왜 그럴까?</summary>
+                    <div><p><code>font-size</code>와 <code>color</code> — 아이콘 폰트는 이미지가 아니라 텍스트로 취급되기 때문.</p></div>
+                </details>
             </article>
         </section>
 
         <!-- ===================== 학습 예정 ===================== -->
         <section class="part pending">
-            <h2 id="next"><span class="no">NEXT</span>아직 공부하지 않은 절</h2>
+            <h2 id="next"><span class="no">NEXT</span>아직 정리하지 않은 것</h2>
             <div class="card">
                 <h3>공부하면 이 페이지에 이어서 정리</h3>
                 <ul>
-                    <li>6.9 웹 폰트와 아이콘 폰트 사용하기</li>
                     <li>6장 1분 퀴즈 · 마무리 · 셀프 체크</li>
                 </ul>
             </div>
