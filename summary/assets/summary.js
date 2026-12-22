@@ -10,6 +10,7 @@
         { no: 4, file: 'ch04-css-basics.html', title: 'CSS 기초' },
         { no: 5, file: 'ch05-css-selectors.html', title: 'CSS 선택자' },
         { no: 6, file: 'ch06-css-properties.html', title: 'CSS 필수 속성' },
+        { no: 7, file: 'ch07-css-layout.html', title: '레이아웃' },
     ];
 
     const $ = (s, r = document) => r.querySelector(s);

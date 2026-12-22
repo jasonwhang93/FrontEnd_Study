@@ -30,9 +30,11 @@
 body[data-ch="4"]{ --accent:#4f46e5; }
 body[data-ch="5"]{ --accent:#0b8f6a; }
 body[data-ch="6"]{ --accent:#d9480f; }
+body[data-ch="7"]{ --accent:#7c3aed; }
 [data-theme="dark"] body[data-ch="4"]{ --accent:#8b85ff; --accent-ink:#111; }
 [data-theme="dark"] body[data-ch="5"]{ --accent:#34d399; --accent-ink:#111; }
 [data-theme="dark"] body[data-ch="6"]{ --accent:#ff8a4c; --accent-ink:#111; }
+[data-theme="dark"] body[data-ch="7"]{ --accent:#a78bfa; --accent-ink:#111; }
 
 *,*::before,*::after{ box-sizing:border-box; }
 html{ scroll-behavior:smooth; scroll-padding-top:calc(var(--header-h) + 18px); -webkit-text-size-adjust:100%; }
