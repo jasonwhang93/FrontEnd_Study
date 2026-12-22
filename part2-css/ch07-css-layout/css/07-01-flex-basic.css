@@ -1,0 +1,20 @@
+/*
+    07-01-flex-basic.css
+    7.1 플렉스 박스 레이아웃 — 기본 예제 코드에 쓰는 외부 스타일 시트 (책의 07.01.flex-basic.css)
+    플렉스 박스 속성은 넣지 않는다. 초기 레이아웃을 보여 주기 위한 기본 스타일만 있다.
+    연결 : 07-01-flexbox.html      → <link rel="stylesheet" href="css/07-01-flex-basic.css">
+           examples/07-01-*.html   → <link rel="stylesheet" href="../css/07-01-flex-basic.css">
+*/
+.flex-container{
+    width: 300px;
+    height: 200px;
+    background-color: #c4c4c4;
+    border: 1px solid black;
+}
+.flex-item{
+    color : white;
+    background-color: #ff5252;
+}
+.flex-item:nth-child(2n){
+    background-color: #bf5e5e;
+}

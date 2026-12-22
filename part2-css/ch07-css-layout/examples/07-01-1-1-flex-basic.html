@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7.1.1 #1 플렉스 박스 기본 예제 코드</title>
+    <!--
+        7.1.1 #1 플렉스 박스 기본 예제 코드
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (7장 효과적인 레이아웃을 위한 CSS 속성 다루기)
+        07-01-flexbox.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 07-01-flexbox.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제 → 가로선 → ✔ 설명 → 책 내용(실행 결과 설명)
+        ※ 7.1.2 부터의 예제는 이 기본 예제에 플렉스 박스 속성을 하나씩 더해 가는 방식이다.
+    -->
+    <!-- ▼▼▼ [예제 CSS · 외부 스타일 시트] 시작 — 책의 07.01.flex-basic.css ▼▼▼ -->
+    <link rel="stylesheet" href="../css/07-01-flex-basic.css">
+    <!-- ▲▲▲ [예제 CSS · 외부 스타일 시트] 끝 ▲▲▲ -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        /* 이 예제에는 플렉스 박스 속성이 아직 없다. 기본 스타일은 위 link 로 연결한 css/07-01-flex-basic.css 에 있다 */
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분 ▼▼▼ */
+        /* 책 내용 영역 : 예제의 class 규칙과 겹치지 않게 글은 p 태그에 담고(상자는 section), class 이름은 모두 note 로 시작했다 */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-code{
+            padding:5px 10px;
+            background-color:#eee;
+            font-family:monospace;
+            white-space:pre;
+        }
+        .note-figure{
+            color:#555;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <header>
+        📘 7.1 플렉스 박스 레이아웃으로 1차원 레이아웃 설계하기 &gt; 7.1.1 플렉스 박스 레이아웃 살펴보기 &gt; 예제 #1<br>
+        (07-01-flexbox.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 07-01-flexbox.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>(3) 기본 예제 코드<br>
+            앞으로 플렉스 박스 레이아웃을 학습하는 데 사용할 기본 예제 코드를 소개한다.</p>
+        <p>플렉스 박스 레이아웃은 크게 플렉스 컨테이너와 플렉스 아이템으로 구성된다.<br>
+            그래서 HTML 요소도 flex-container 클래스와 flex-item 클래스를 지정해 직관적으로 구성했다.<br>
+            CSS는 외부 스타일 시트로 분리했다.<br>
+            외부 스타일 시트로 분리한 부분은 단순히 시각 효과를 위한 용도이다.<br>
+            이 장에서 다루는 플렉스 박스 레이아웃 속성만 내부 스타일로 작성해 더 집중하기 위해서이다.</p>
+        <p>CSS는 다음 코드처럼 단순하게 초기 레이아웃을 보여 주기 위한 기본적인 스타일 속성이 정의되어 있다.<br>
+            보면 충분히 이해할 수 있으므로 따로 설명하지 않는다.</p>
+        <p class="note-code">.flex-container{ width:300px; height:200px; background-color:#c4c4c4; border:1px solid black; }
+.flex-item{ color:white; background-color:#ff5252; }
+.flex-item:nth-child(2n){ background-color:#bf5e5e; }</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 — 책의 07.01.flex-basic.html ▼▼▼ -->
+    <div class="flex-container">
+        <div class="flex-item">item-1</div>
+        <div class="flex-item">item-2</div>
+        <div class="flex-item">item-3</div>
+        <div class="flex-item">item-4</div>
+    </div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <p>✔ 300×200px 회색 상자(.flex-container) 안에 빨간 줄 4개(.flex-item)가 세로로 쌓였다</p>
+        <p>✔ 아직 display:flex 가 없어서 플렉스 박스 레이아웃이 아니다. div 는 블록 요소(6.3.5)라 한 줄을 다 차지하므로 아이템이 위에서부터 한 줄씩 놓인다</p>
+        <p>✔ 짝수 번째 아이템(item-2, item-4)만 색이 진한 것은 :nth-child(2n) 선택자 때문이다 (5장 구조 선택자)</p>
+        <p>✔ 개발자 도구 Elements 탭에서 flex-container 옆에 flex 아이콘이 보이지 않는 것도 정상이다 → display:flex 를 준 요소에만 보인다</p>
+        <p>✔ 7.1.2 에서 .flex-container 에 display:flex 를 주면 아이템이 가로(주축 방향)로 나란히 놓인다</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 실행 결과</h3>
+        <p class="note-figure">🖼 그림 7-3 07.01.flex-basic.css 실행결과 → 위의 두 가로선 사이 화면</p>
+        <p>07.01.flex-basic.css [예제 코드]를 실행하면 실행결과처럼 나온다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
+</body>
+</html>
