@@ -16,13 +16,13 @@
         <header class="hero" data-no="07">
             <div class="eyebrow">Part 2 · CSS — Chapter 07</div>
             <h1>효과적인 레이아웃을 위한 CSS 속성 다루기</h1>
-            <p>6장까지 요소 하나하나를 꾸몄다면, 7장은 요소들을 화면에 <b>어떻게 배치할지</b>다. 플렉스 박스, 그리드, 미디어 쿼리를 배운다. 지금은 7.1 플렉스 박스와 7.2.3 그리드 정렬 속성까지 정리했다.</p>
+            <p>6장까지 요소 하나하나를 꾸몄다면, 7장은 요소들을 화면에 <b>어떻게 배치할지</b>다. 플렉스 박스, 그리드, 미디어 쿼리를 배운다. 지금은 7.1 플렉스 박스와 7.2 그리드(7.2.1 ~ 7.2.4)까지 정리했다.</p>
             <div class="hero-meta">
                 <span>📅 2026-12-22 ~ 12-23</span>
                 <span>📂 part2-css/ch07-css-layout</span>
-                <span>⏳ 7.2.3까지 정리 (하위 절 10개 중 6개)</span>
+                <span>⏳ 7.2까지 정리 (하위 절 10개 중 7개)</span>
             </div>
-            <div class="hero-bar" title="진행률 6/10"><i style="width:60%"></i></div>
+            <div class="hero-bar" title="진행률 7/10"><i style="width:70%"></i></div>
         </header>
 
         <!-- ===================== 7장 도입 ===================== -->
@@ -57,7 +57,7 @@
                     <li>✅ <code>7.2.1</code> 그리드 살펴보기</li>
                     <li>✅ <code>7.2.2</code> 그리드 기본 속성</li>
                     <li>✅ <code>7.2.3</code> 그리드 정렬 속성</li>
-                    <li>⬜ <code>7.2.4</code> 그리드 배치 속성</li>
+                    <li>✅ <code>7.2.4</code> 그리드 배치 속성</li>
                     <li>⬜ <code>7.3.1</code> 미디어 쿼리란</li>
                     <li>⬜ <code>7.3.2</code> 뷰포트</li>
                     <li>⬜ <code>7.3.3</code> 미디어 쿼리 기본 문법</li>
@@ -1905,12 +1905,469 @@ place-self:&lt;align-self&gt; &lt;justify-self&gt;;</div>
                     <li>place 값 순서는 세로(align) → 가로(justify).</li>
                 </ol>
             </article>
+            <article class="card">
+                <h3 id="s724"><span class="no">7.2.4</span>그리드 레이아웃의 배치 속성</h3>
+                <p>7.2.3까지는 아이템이 1행 1열부터 차례로 자리를 채웠다. 7.2.4에서는 아이템마다 <b>어느 칸에, 몇 칸을 차지할지</b> 직접 정한다. 방법은 두 가지다.</p>
+                <div class="tbl-wrap"><table>
+                    <caption>(보충) 배치 방법 2가지</caption>
+                    <thead><tr><th>방법</th><th>컨테이너</th><th>아이템</th></tr></thead>
+                    <tbody>
+                        <tr><td>이름으로</td><td><code>grid-template-areas</code></td><td><code>grid-area</code></td></tr>
+                        <tr><td>라인 번호로</td><td>-</td><td><code>grid-column-start · end</code>, <code>grid-row-start · end</code><br>단축 <code>grid-column</code> · <code>grid-row</code></td></tr>
+                    </tbody>
+                </table></div>
+
+                <h4>(1) grid-template-areas와 grid-area 속성</h4>
+                <p>grid-template-areas 속성은 그리드 레이아웃의 행과 열을 <b>이름</b>으로 지정할 수 있다. 다음과 같이 배치된 그리드 레이아웃을 만든다고 하자.</p>
+                <figure class="curve">
+                    <img src="../part2-css/ch07-css-layout/images/07-02-fig7-18-grid-areas.png" alt="header, sidebar, content, footer 네 영역으로 나눈 그리드 레이아웃과 grid-template-areas 코드" loading="lazy">
+                    <figcaption>그림 7-18 (보충 그림) 그리드 레이아웃 예시 — 이름으로 나눈 영역</figcaption>
+                </figure>
+                <p>grid-template-areas 속성을 사용하면 그리드 컨테이너에 레이아웃에 표시된 이름을 지정할 수 있다.</p>
+                <div class="demo stack" data-title="7.2.4 #1 · grid-template-areas — 이름 지정만" data-ex="07-02-4-1-grid-template-areas">
+<script type="text/plain" class="css">
+.grid-item{
+    color: white;
+    background-color: #ff5252;
+}
+.grid-item:nth-child(2n){
+    background-color: #bf5e5e;
+}
+/* ▲ 기본 CSS (css/07-02-grid-basic.css) · ▼ 이 예제 */
+.grid-container{
+    display: grid;
+    grid-template-areas:
+        "header header header"
+        "sidebar content content"
+        "footer footer footer";
+}
+</script>
+<script type="text/plain" class="html">
+<div class="grid-container">
+    <p id="header" class="grid-item">header</p>
+    <p id="sidebar" class="grid-item">sidebar</p>
+    <p id="content" class="grid-item">content</p>
+    <p id="footer" class="grid-item">footer</p>
+</div>
+</script>
+                    <div class="demo-note">✔ 따옴표 한 줄 = 행 하나, 줄 안의 이름 하나 = 열 하나 → 3행 × 3열<br>✔ 아직 grid-area 가 없어서 아이템이 이름과 상관없이 1행 1열부터 차례로 들어갔다<br>✔ p 의 기본 margin 때문에 위아래에 빈 공간이 있다</div>
+                </div>
+                <p>이름을 지정하고 나면 <b>grid-area</b> 속성으로 이름을 그리드 아이템에 배치할 수 있다.</p>
+                <div class="syntax">grid-area:&lt;영역 이름&gt;;   /* 형식 줄 책 대조 필요 */</div>
+                <div class="demo stack" data-title="7.2.4 #2 (책 grid-template-areas) · grid-area 로 배치" data-ex="07-02-4-2-grid-area">
+<script type="text/plain" class="css">
+.grid-item{
+    color: white;
+    background-color: #ff5252;
+}
+.grid-item:nth-child(2n){
+    background-color: #bf5e5e;
+}
+/* ▲ 기본 CSS (css/07-02-grid-basic.css) · ▼ 이 예제 */
+.grid-container{
+    display: grid;
+    grid-template-areas:
+        "header header header"
+        "sidebar content content"
+        "footer footer footer";
+}
+#header{
+    grid-area: header;
+}
+#sidebar{
+    grid-area: sidebar;
+}
+#content{
+    grid-area: content;
+}
+#footer{
+    grid-area: footer;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="grid-container">
+    <p id="header" class="grid-item">header</p>
+    <p id="sidebar" class="grid-item">sidebar</p>
+    <p id="content" class="grid-item">content</p>
+    <p id="footer" class="grid-item">footer</p>
+</div>
+</script>
+                    <div class="demo-note">✔ header · footer 는 3칸, content 는 2칸 → 같은 이름을 여러 번 쓰면 그만큼 칸을 차지한다<br>✔ grid-template-areas 는 컨테이너에, grid-area 는 아이템에 준다<br>✔ CSS 의 문자열 모양이 화면 모양과 같다</div>
+                </div>
+                <div class="demo stack" data-title="(보충) 문자열만 바꿔 레이아웃 바꾸기" data-ex="07-02-4-x2-grid-template-areas-values">
+<script type="text/plain" class="css">
+.grid-item{
+    color: white;
+    background-color: #ff5252;
+}
+.grid-item:nth-child(2n){
+    background-color: #bf5e5e;
+}
+/* ▲ 기본 CSS (css/07-02-grid-basic.css) · ▼ 이 예제 */
+.grid-container{
+    display: grid;
+    grid-template-columns: 100px 1fr 1fr;
+    grid-template-rows: 40px 80px 40px;
+    width: 420px;
+    margin-bottom: 6px;
+    background-color: #c4c4c4; /* 빈칸이 보이게 */
+}
+.grid-item{ margin:0; }
+.a1{ grid-template-areas: "header header header" "sidebar content content" "footer footer footer"; }
+.a2{ grid-template-areas: "header header header" "content content sidebar" "footer footer footer"; }
+.a3{ grid-template-areas: "header header header" "sidebar content ." "footer footer footer"; }
+.a4{ grid-template-areas: "sidebar header header" "sidebar content content" "sidebar footer footer"; }
+#header{
+    grid-area: header;
+}
+#sidebar{
+    grid-area: sidebar;
+}
+#content{
+    grid-area: content;
+}
+#footer{
+    grid-area: footer;
+}
+.case{ margin:12px 0 4px; font:bold 14px monospace; }
+</script>
+<script type="text/plain" class="html">
+<p class="case">책 예제</p>
+<div class="grid-container a1">
+    <p id="header" class="grid-item">header</p>
+    <p id="sidebar" class="grid-item">sidebar</p>
+    <p id="content" class="grid-item">content</p>
+    <p id="footer" class="grid-item">footer</p>
+</div>
+<p class="case">sidebar 를 오른쪽으로</p>
+<div class="grid-container a2">
+    <p id="header" class="grid-item">header</p>
+    <p id="sidebar" class="grid-item">sidebar</p>
+    <p id="content" class="grid-item">content</p>
+    <p id="footer" class="grid-item">footer</p>
+</div>
+<p class="case">. = 빈칸</p>
+<div class="grid-container a3">
+    <p id="header" class="grid-item">header</p>
+    <p id="sidebar" class="grid-item">sidebar</p>
+    <p id="content" class="grid-item">content</p>
+    <p id="footer" class="grid-item">footer</p>
+</div>
+<p class="case">sidebar 가 세로 3행</p>
+<div class="grid-container a4">
+    <p id="header" class="grid-item">header</p>
+    <p id="sidebar" class="grid-item">sidebar</p>
+    <p id="content" class="grid-item">content</p>
+    <p id="footer" class="grid-item">footer</p>
+</div>
+</script>
+                    <div class="demo-note">✔ HTML 과 grid-area 는 그대로, 문자열만 바꿔도 레이아웃이 바뀐다<br>✔ . 은 이름 없는 빈칸 (회색 배경)<br>✔ 같은 이름을 위아래로 쓰면 여러 행을 차지한다<br>✔ 영역은 사각형이어야 한다 — ㄱ자처럼 쓰면 전체가 무시된다<br>✔ 7.3 미디어 쿼리에서 이 문자열만 바꾸면 반응형 레이아웃</div>
+                </div>
+
+                <h4>(2) grid-column-start, grid-column-end, grid-row-start, grid-row-end 속성</h4>
+                <p>그리드 라인에는 각각 고유한 번호(그리드 넘버)가 있다. grid-column-start · end는 그리드 넘버로 아이템의 <b>열</b> 시작 · 종료 위치를, grid-row-start · end는 <b>행</b> 시작 · 종료 위치를 지정한다. 4가지 속성을 조합해 아이템의 배치를 정한다.</p>
+                <div class="demo stack" data-title="7.2.4 #3 (책 grid-line) · 라인 번호로 배치" data-ex="07-02-4-3-grid-line">
+<script type="text/plain" class="css">
+.grid-item{
+    color: white;
+    background-color: #ff5252;
+}
+.grid-item:nth-child(2n){
+    background-color: #bf5e5e;
+}
+/* ▲ 기본 CSS (css/07-02-grid-basic.css) · ▼ 이 예제 */
+.grid-container{
+    display: grid;
+    grid-template-columns: 100px 100px 100px;
+    grid-template-rows: 100px 100px 100px;
+}
+.grid-item:nth-child(1){
+    grid-column-start: 1;
+    grid-column-end: 3;
+}
+.grid-item:nth-child(2){
+    grid-column-start: 3;
+    grid-column-end: 4;
+}
+.grid-item:nth-child(3){
+    grid-row-start: 2;
+    grid-row-end: 4;
+    background-color: orange;
+}
+.grid-item:nth-child(4){
+    grid-column-start: 2;
+    grid-column-end: 4;
+    grid-row-start: 2;
+    grid-row-end: 4;
+    background-color: blue;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="grid-container">
+    <div class="grid-item">1</div>
+    <div class="grid-item">2</div>
+    <div class="grid-item">3</div>
+    <div class="grid-item">4</div>
+</div>
+</script>
+                    <div class="demo-note">✔ 1 : 라인 1 → 3 = 1열 · 2열 / 2 : 라인 3 → 4 = 3열<br>✔ 3(주황) : 행 2 → 4, 열은 정하지 않아서 빈 1열에 자동으로<br>✔ 4(파랑) : 오른쪽 아래 2 × 2<br>✔ <b>끝 라인 = 끝나는 칸 번호 + 1</b></div>
+                </div>
+                <figure class="curve">
+                    <img src="../part2-css/ch07-css-layout/images/07-02-fig7-19-grid-number.png" alt="3행 3열 그리드에 라인 번호 1부터 4까지와 아이템 4개의 자리를 표시한 그림" loading="lazy">
+                    <figcaption>그림 7-19 (보충 그림) 그리드 넘버 — grid-line.html 실행결과에 라인 번호 표시</figcaption>
+                </figure>
+
+                <h4>(3) grid-column과 grid-row 속성</h4>
+                <p>grid-column은 grid-column-start · end를, grid-row는 grid-row-start · end를 한 번에 쓰는 <b>단축 속성</b>이다. 시작 번호부터 몇 개의 셀을 차지할지(<b>span</b>)를 적어도 된다.</p>
+                <div class="syntax">grid-column:&lt;start&gt;/&lt;end&gt;;
+grid-row:&lt;start&gt;/&lt;end&gt;;
+grid-column:&lt;start&gt;/span &lt;열 개수&gt;;
+grid-row:&lt;start&gt;/span &lt;행 개수&gt;;</div>
+                <div class="demo stack" data-title="7.2.4 #4 · start · end 4개를 모두 쓴 코드 (책 본문)" data-ex="07-02-4-4-grid-column-row-long">
+<script type="text/plain" class="css">
+.grid-item{
+    color: white;
+    background-color: #ff5252;
+}
+.grid-item:nth-child(2n){
+    background-color: #bf5e5e;
+}
+/* ▲ 기본 CSS (css/07-02-grid-basic.css) · ▼ 이 예제 */
+.grid-container{
+    display: grid;
+    grid-template-columns: 100px 100px 100px;
+    grid-template-rows: 100px 100px 100px;
+}
+.grid-item:nth-child(1){
+    grid-column-start: 1;
+    grid-column-end: 3;
+    grid-row-start: 1;
+    grid-row-end: 3;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="grid-container">
+    <div class="grid-item">item-1</div>
+    <div class="grid-item">item-2</div>
+    <div class="grid-item">item-3</div>
+    <div class="grid-item">item-4</div>
+</div>
+</script>
+                    <div class="demo-note">✔ item-1 이 왼쪽 위 2 × 2 를 차지했다<br>✔ 나머지 아이템은 남은 빈칸에 차례로<br>✔ 자리를 정하는 속성이라 아이템에 준다</div>
+                </div>
+                <div class="demo stack" data-title="7.2.4 #5 · 단축 속성 (① 시작/끝 ② 시작/span)" data-ex="07-02-4-5-grid-column-row">
+<script type="text/plain" class="css">
+.grid-item{
+    color: white;
+    background-color: #ff5252;
+}
+.grid-item:nth-child(2n){
+    background-color: #bf5e5e;
+}
+/* ▲ 기본 CSS (css/07-02-grid-basic.css) · ▼ 이 예제 */
+.grid-container{
+    display: grid;
+    grid-template-columns: 100px 100px 100px;
+    grid-template-rows: 100px 100px 100px;
+}
+.short .grid-item:nth-child(1){
+    grid-column: 1/3;
+    grid-row: 1/3;
+}
+.span .grid-item:nth-child(1){
+    grid-column: 1/span 2;
+    grid-row: 1/span 2;
+}
+.case{ margin:12px 0 4px; font:bold 14px monospace; }
+</script>
+<script type="text/plain" class="html">
+<p class="case">① grid-column:1/3; grid-row:1/3;</p>
+<div class="grid-container short">
+    <div class="grid-item">item-1</div>
+    <div class="grid-item">item-2</div>
+    <div class="grid-item">item-3</div>
+    <div class="grid-item">item-4</div>
+</div>
+<p class="case">② grid-column:1/span 2; grid-row:1/span 2;</p>
+<div class="grid-container span">
+    <div class="grid-item">item-1</div>
+    <div class="grid-item">item-2</div>
+    <div class="grid-item">item-3</div>
+    <div class="grid-item">item-4</div>
+</div>
+</script>
+                    <div class="demo-note">✔ ① · ② 모두 #4 와 같은 결과<br>✔ 시작과 끝 사이는 <b>/</b> — 띄어쓰면 이 줄이 무시된다<br>✔ span 2 = 2칸 차지 → 끝 라인을 계산하지 않아도 된다</div>
+                </div>
+                <div class="demo stack" data-title="(보충) 값 활용 · grid-column 값 5가지 + 열 · 행 함께" data-ex="07-02-4-x1-grid-line-values">
+<script type="text/plain" class="css">
+.grid-item{
+    color: white;
+    background-color: #ff5252;
+}
+.grid-item:nth-child(2n){
+    background-color: #bf5e5e;
+}
+/* ▲ 기본 CSS (css/07-02-grid-basic.css) · ▼ 이 예제 */
+.grid-container{
+    display: grid;
+    grid-template-columns: 100px 100px 100px;
+    grid-template-rows: 100px 100px 100px;
+}
+/* 비교용 (예제와 상관없음) : 셀 경계선 */
+.grid-container{
+    width: 300px;
+    border: 1px solid #7c3aed;
+    background-image:
+        repeating-linear-gradient(90deg, transparent 0 99px, #7c3aed 99px 100px),
+        repeating-linear-gradient(0deg, transparent 0 99px, #7c3aed 99px 100px);
+    margin-bottom: 6px;
+}
+.v1 .grid-item:nth-child(1){ grid-column:1/3; background-color:blue; }
+.v2 .grid-item:nth-child(1){ grid-column:1/span 3; background-color:blue; }
+.v3 .grid-item:nth-child(1){ grid-column:span 2; background-color:blue; }
+.v4 .grid-item:nth-child(1){ grid-column:2; background-color:blue; }
+.v5 .grid-item:nth-child(1){ grid-column:1/-1; background-color:blue; }
+.v6 .grid-item:nth-child(1){ grid-column:2/4; grid-row:2/4; background-color:blue; }
+.case{ margin:12px 0 4px; font:bold 14px monospace; }
+</script>
+<script type="text/plain" class="html">
+<p class="case">grid-column:1/3; — 시작/끝 — 1열 · 2열</p>
+<div class="grid-container v1">
+    <div class="grid-item">item-1</div>
+    <div class="grid-item">item-2</div>
+    <div class="grid-item">item-3</div>
+    <div class="grid-item">item-4</div>
+</div>
+<p class="case">grid-column:1/span 3; — 시작/span — 1열부터 3칸</p>
+<div class="grid-container v2">
+    <div class="grid-item">item-1</div>
+    <div class="grid-item">item-2</div>
+    <div class="grid-item">item-3</div>
+    <div class="grid-item">item-4</div>
+</div>
+<p class="case">grid-column:span 2; — span 만 — 놓일 자리부터 2칸</p>
+<div class="grid-container v3">
+    <div class="grid-item">item-1</div>
+    <div class="grid-item">item-2</div>
+    <div class="grid-item">item-3</div>
+    <div class="grid-item">item-4</div>
+</div>
+<p class="case">grid-column:2; — 시작만 — 2열 한 칸</p>
+<div class="grid-container v4">
+    <div class="grid-item">item-1</div>
+    <div class="grid-item">item-2</div>
+    <div class="grid-item">item-3</div>
+    <div class="grid-item">item-4</div>
+</div>
+<p class="case">grid-column:1/-1; — -1 = 마지막 라인 → 한 행 전체</p>
+<div class="grid-container v5">
+    <div class="grid-item">item-1</div>
+    <div class="grid-item">item-2</div>
+    <div class="grid-item">item-3</div>
+    <div class="grid-item">item-4</div>
+</div>
+<p class="case">grid-column:2/4; grid-row:2/4; — 오른쪽 아래 2 × 2</p>
+<div class="grid-container v6">
+    <div class="grid-item">item-1</div>
+    <div class="grid-item">item-2</div>
+    <div class="grid-item">item-3</div>
+    <div class="grid-item">item-4</div>
+</div>
+</script>
+                    <div class="demo-note">✔ 파란 아이템이 item-1 — 나머지는 남은 빈칸에 차례로<br>✔ 1/3 과 1/span 2 는 같은 결과<br>✔ span 만 쓰면 시작은 자동, 시작만 쓰면 한 칸<br>✔ 1/-1 은 열이 몇 개든 처음부터 끝까지 (헤더 · 푸터에 자주 씀)</div>
+                </div>
+                <div class="callout advice"><b>🧑‍🏫 수코딩의 조언</b>
+                    <p>그리드 레이아웃에는 책에서 나열한 속성 외에도 많은 속성이 있다. 나머지 속성도 알고 싶다면 MDN 사이트를 참고하자.</p>
+                </div>
+                <div class="callout observe"><b>🔎 보충 · 대체 주소 (2026-12)</b>
+                    <p>책에 적힌 MDN 주소가 열리지 않아 다음 두 곳으로 바꿨다. <a href="https://developer.mozilla.org/ko/docs/Web/CSS/CSS_Grid_Layout/Basic_concepts_of_grid_layout" target="_blank" rel="noopener">MDN – 그리드 레이아웃의 기본 개념</a> · <a href="https://developer.mozilla.org/ko/docs/Learn_web_development/Core/CSS_layout/Grids" target="_blank" rel="noopener">MDN – CSS 그리드 레이아웃 학습 문서</a></p>
+                </div>
+                <div class="callout mine"><b>✍️ 정리하면서 고친 것</b>
+                    <ul>
+                        <li><b>다섯 번째 같은 실수</b>: 예제 CSS를 style에 모았다 → 이번에는 7.2.1 기본 예제가 실제로 grid로 바뀌고 아이템 자리도 옮겨졌다.</li>
+                        <li>예제 HTML을 주석 밖에 둬서 공부 파일 화면에 진짜로 나타났다. <code>class="grid-item"</code>도 빠졌다.</li>
+                        <li>단축 속성 형식을 <code>&lt;start&gt; &lt;end&gt;</code>(띄어쓰기)로 적었다 → <code>&lt;start&gt;/&lt;end&gt;</code></li>
+                        <li>grid-column · grid-row를 컨테이너에 줬다 → 아이템에 준다.</li>
+                        <li>grid-line.html 3번 아이템 값과 배경색, <code>grid-areas</code>(→ grid-area), 주석 #1 중복, 파일 이름의 <code>&amp;</code></li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="card keys">
+                <h3>📌 7.2.4 핵심 정리</h3>
+                <dl class="kw">
+                    <div><dt>grid-template-areas</dt><dd>영역에 이름 붙이기 (컨테이너) — 한 줄 = 행, 이름 하나 = 열</dd></div>
+                    <div><dt>grid-area</dt><dd>이름으로 아이템 배치 (아이템)</dd></div>
+                    <div><dt>grid-column-start · end</dt><dd>열 시작 · 끝 라인 번호 (아이템)</dd></div>
+                    <div><dt>grid-row-start · end</dt><dd>행 시작 · 끝 라인 번호 (아이템)</dd></div>
+                    <div><dt>grid-column · grid-row</dt><dd>단축 속성 — 시작/끝, 시작/span 개수</dd></div>
+                    <div><dt>span</dt><dd>몇 칸을 차지할지</dd></div>
+                </dl>
+                <ol class="remember">
+                    <li>끝 라인 = 끝나는 칸 번호 + 1.</li>
+                    <li>단축 속성의 시작과 끝 사이는 / (띄어쓰기 아님).</li>
+                    <li>자리를 정하는 속성은 모두 아이템에 준다 (grid-template-areas만 컨테이너).</li>
+                    <li>같은 이름을 여러 번 쓰면 여러 칸, 빈칸은 <code>.</code></li>
+                </ol>
+            </article>
+
+            <article class="card keys">
+                <h3>📌 7.2 핵심 정리 — 속성을 "누구에게 · 무엇을"로</h3>
+                <div class="tbl-wrap"><table>
+                    <caption>7.2 그리드 속성 한눈에</caption>
+                    <thead><tr><th>속성</th><th>누구에게</th><th>하는 일</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>display:grid</code></td><td>컨테이너</td><td>그리드 시작 (열을 정하지 않으면 1열)</td></tr>
+                        <tr><td><code>grid-template-columns · rows</code></td><td>컨테이너</td><td>열 · 행의 개수와 크기</td></tr>
+                        <tr><td><code>row-gap · column-gap</code> (<code>gap</code>)</td><td>컨테이너</td><td>셀 사이 간격</td></tr>
+                        <tr><td><code>align-items · justify-items</code> (<code>place-items</code>)</td><td>컨테이너</td><td>모든 아이템을 셀 안에서 정렬</td></tr>
+                        <tr><td><code>grid-template-areas</code></td><td>컨테이너</td><td>영역에 이름 붙이기</td></tr>
+                        <tr><td><code>align-self · justify-self</code> (<code>place-self</code>)</td><td><b>아이템</b></td><td>아이템 하나만 셀 안에서 정렬</td></tr>
+                        <tr><td><code>grid-area</code></td><td><b>아이템</b></td><td>이름으로 자리 정하기</td></tr>
+                        <tr><td><code>grid-column · grid-row</code></td><td><b>아이템</b></td><td>라인 번호로 자리 정하기</td></tr>
+                    </tbody>
+                </table></div>
+                <ol class="remember">
+                    <li>단축 속성의 값 순서는 세로 먼저: <code>gap:행 열;</code> <code>place-items:세로 가로;</code></li>
+                    <li>그리드에서는 justify = 가로, align = 세로로 고정 (플렉스 박스처럼 바뀌지 않는다).</li>
+                    <li>자주 쓰는 3열 카드 목록: <code>display:grid; grid-template-columns:repeat(3, 1fr); gap:20px;</code></li>
+                </ol>
+                <div class="demo stack" data-title="(보충) 3열 카드 목록" data-ex="07-02-2-x1-grid-template-values">
+<script type="text/plain" class="css">
+.grid-item{
+    color: white;
+    background-color: #ff5252;
+}
+.grid-item:nth-child(2n){
+    background-color: #bf5e5e;
+}
+/* ▲ 기본 CSS (css/07-02-grid-basic.css) · ▼ 이 예제 */
+.grid-container{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:20px;
+}
+.grid-item{ padding:20px; }
+</script>
+<script type="text/plain" class="html">
+<div class="grid-container">
+    <div class="grid-item">item-1</div>
+    <div class="grid-item">item-2</div>
+    <div class="grid-item">item-3</div>
+    <div class="grid-item">item-4</div>
+    <div class="grid-item">item-5</div>
+    <div class="grid-item">item-6</div>
+</div>
+</script>
+                    <div class="demo-note">✔ 같은 너비 3열, 사이 간격 20px — 아이템이 6개면 2행이 된다<br>✔ 책에 없는 보충 예제 — 원본 예제 열기는 grid-template 값 비교 예제로 연결</div>
+                </div>
+            </article>
         </section>
 
         <!-- ===================== 확인 질문 ===================== -->
         <section class="part">
             <h2 id="check"><span class="no">Q</span>확인 질문</h2>
-            <p class="part-lead">7.1 ~ 7.2.3에서 배운 것을 확인하는 질문 22개. 스스로 답해 본 뒤 질문을 눌러 답을 확인한다.</p>
+            <p class="part-lead">7.1 ~ 7.2에서 배운 것을 확인하는 질문 26개. 스스로 답해 본 뒤 질문을 눌러 답을 확인한다.</p>
             <article class="card">
                 <h3>눌러서 답 확인하기</h3>
                 <details class="quiz"><summary>Q1. 1차원 레이아웃과 2차원 레이아웃의 차이는? 각각 무엇으로 설계할까?</summary>
@@ -1979,6 +2436,18 @@ place-self:&lt;align-self&gt; &lt;justify-self&gt;;</div>
                 <details class="quiz"><summary>Q22. 플렉스 박스의 <code>align-items:flex-start</code>와 그리드의 <code>align-items:start</code>는 무엇이 다를까?</summary>
                     <div><p>플렉스 박스는 컨테이너의 교차축 시작 쪽, 그리드는 아이템이 든 <b>셀</b>의 위쪽에 붙는다. 그리드에는 주축 · 교차축이 없어서 값 이름에 flex-가 없다.</p></div>
                 </details>
+                <details class="quiz"><summary>Q23. 열 3개 그리드에서 1열 · 2열 두 칸을 차지하는 grid-column 값 두 가지는?</summary>
+                    <div><p><code>1/3</code>과 <code>1/span 2</code> — 끝 라인은 끝나는 칸 번호보다 1 크다.</p></div>
+                </details>
+                <details class="quiz"><summary>Q24. <code>grid-column:1 3;</code>은 왜 동작하지 않을까?</summary>
+                    <div><p>시작과 끝 사이에 <b>/</b>가 아니라 띄어쓰기를 써서 브라우저가 이 줄을 무시한다. <code>grid-column:1/3;</code></p></div>
+                </details>
+                <details class="quiz"><summary>Q25. <code>"sidebar content content"</code>에서 content는 몇 칸이고, 이 그리드는 몇 열일까?</summary>
+                    <div><p>content는 <b>2칸</b>, 줄 안의 이름이 3개라서 <b>3열</b>.</p></div>
+                </details>
+                <details class="quiz"><summary>Q26. sidebar를 오른쪽으로 옮기려면 HTML과 CSS 중 무엇을 바꿀까?</summary>
+                    <div><p>CSS의 <code>grid-template-areas</code> 문자열만 바꾼다 (<code>"content content sidebar"</code>). HTML 순서는 그대로 둔다.</p></div>
+                </details>
             </article>
         </section>
 
@@ -1988,7 +2457,6 @@ place-self:&lt;align-self&gt; &lt;justify-self&gt;;</div>
             <div class="card">
                 <h3>공부하면 이 페이지에 이어서 정리</h3>
                 <ul>
-                    <li>7.2.4 그리드 배치 속성</li>
                     <li>7.3 미디어 쿼리로 반응형 웹 만들기</li>
                     <li>7장 1분 퀴즈 · 마무리 · 셀프 체크</li>
                 </ul>
