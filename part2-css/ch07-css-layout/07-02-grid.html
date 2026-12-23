@@ -15,7 +15,7 @@
         /* 이 파일에서 연습할 CSS를 여기에 작성 (기본 CSS 는 css/07-02-grid-basic.css 에 있다) */
         /*
             [예제를 나눈 방법] 7.1 과 같다.
-            7.2.2 부터 예제는 모두 같은 선택자 .grid-container 에 속성을 더해 가므로, 이 style 에 모으면
+            7.2.2 · 7.2.3 예제는 모두 같은 선택자 .grid-container 에 속성을 더해 가므로, 이 style 에 모으면
             같은 속성은 덮어쓰고 다른 속성은 합쳐져서 예제끼리 섞인다.
             → 예제 CSS 는 각 [예제 코드] 칸에 주석으로 적고, 실제 실행은 examples 폴더의 예제 파일에서 한다.
         */
@@ -420,15 +420,162 @@
         <h2>7.2.3 그리드 레이아웃의 정렬 속성</h2>
         <!--
             [책 내용 정리]
+            그리드 아이템을 정렬할 수 있는 속성을 살펴본다.
+
+            (1) align-items와 align-self 속성
+            align-items 속성을 사용하면 그리드 셀의 높이가 그리드 아이템보다 클 때 각 그리드 아이템을 각 그리드 셀의 세로 방향으로 정렬할 수 있다.
+            사용하는 속성값은 다음 표와 같다.
+
+            표 7-5 align-items 속성값(속성값 | 설명)
+            1. stretch | 그리드 아이템이 그리드 셀을 꽉 채우도록 크기를 늘린다.
+            2. start | 그리드 아이템을 그리드 셀의 맨 위에 배치한다.
+            3. center | 그리드 아이템을 그리드 셀의 세로 방향 중간에 배치한다.
+            4. end | 그리드 아이템을 그리드 셀의 맨 아래에 배치한다.
+
+            다음은 align-items 속성을 적용한 예제 코드이다.
         -->
 
-        <!-- [예제 코드] -->
+        <!-- 07.02.grid-align-items.html [예제 코드] -->
+        <!--
+            .grid-container{
+                display: grid;
+                grid-template-columns: 100px 100px;
+                grid-template-rows: 100px 100px;
+                align-items: start; /* stretch, center, end */
+            }
+        -->
+        <p><a href="examples/07-02-3-1-align-items.html">▶ 예제 열기 : 7.2.3 #1 align-items:start (책 grid-align-items.html)</a></p>
+        <p><a href="examples/07-02-3-x1-align-items-values.html">▶ 예제 열기 : (보충) 표 7-5 align-items 값 4가지 비교</a></p>
 
         <!--
             [책 내용 정리]
 
+            속성값에 따른 그리드 아이템의 정렬 상태는 다음과 같다.
+
+            그림 7-16 align-items 속성값에 따른 07.02.grid-align-items.html 실행결과 (그림 번호는 책 대조 필요)
+
+            또한, align-items 속성으로 그리드 아이템을 한 번에 정렬하지 않고 그리드 아이템을 각각 정렬하고 싶다면 align-self 속성을 사용한다.
+            속성값은 align-items 속성과 같다.
+
+            [보충] 값 이름이 플렉스 박스(flex-start · flex-end)와 달리 start · end 다.
+                그리드에는 주축 · 교차축이 없어서 "flex-" 가 빠졌다.
+            [보충] 7.2.2 예제에서 아이템이 셀을 꽉 채운 이유 → align-items 기본값이 stretch
+            [보충] 정렬 기준은 컨테이너 전체가 아니라 아이템이 들어 있는 "셀"이다.
+            [보충] align-self 는 아이템에 준다. 책에 예제가 없어서 보충 예제(07-02-3-x3)를 만들었다.
         -->
 
+        <!-- [화면에 보이는 그림] 그림 7-16 (보충 그림) -->
+        <figure class="fig">
+            <img src="images/07-02-fig7-16-align-items.png" alt="100px 셀 네 개에서 align-items 값 stretch, start, center, end에 따라 아이템이 세로로 꽉 차거나 위, 가운데, 아래에 놓인 그림">
+            <figcaption class="fig-caption">그림 7-16 align-items 속성값에 따른 07.02.grid-align-items.html 실행결과 (보충 그림)</figcaption>
+        </figure>
+{LINK('07-02-3-x3-self-values','(보충) align-self · justify-self — 아이템마다 따로 정렬')}
+
+        <!--
+            [책 내용 정리]
+            (2) justify-items와 justify-self 속성
+            justify-items 속성은 그리드 아이템을 각 그리드 셀의 가로 방향으로 정렬한다.
+            사용할 수 있는 속성값은 align-items 속성과 같고 정렬 방향만 다르다.
+
+            표 7-6 justify-items 속성값(속성값 | 설명)
+            1. stretch | 그리드 아이템을 그리드 셀이 꽉 차도록 늘린다.
+            2. start | 그리드 아이템을 그리드 셀의 왼쪽 끝에 배치한다.
+            3. center | 그리드 아이템을 그리드 셀의 가로 방향 중간에 배치한다.
+            4. end | 그리드 아이템을 그리드 셀의 오른쪽 끝에 배치한다.
+
+            다음은 justify-items 속성을 적용한 예제 코드이다.
+        -->
+
+        <!-- 07.02.grid-justify-items.html [예제 코드] -->
+        <!--
+            .grid-container{
+                display: grid;
+                grid-template-columns: 100px 100px;
+                grid-template-rows: 100px 100px;
+                justify-items: center; /* stretch, start, end */
+            }
+        -->
+        <p><a href="examples/07-02-3-2-justify-items.html">▶ 예제 열기 : 7.2.3 #2 justify-items:center (책 grid-justify-items.html)</a></p>
+        <p><a href="examples/07-02-3-x2-justify-items-values.html">▶ 예제 열기 : (보충) 표 7-6 justify-items 값 4가지 비교</a></p>
+
+        <!--
+            [책 내용 정리]
+
+            속성값에 따른 그리드 아이템의 정렬 상태는 다음과 같다.
+
+            그림 7-17 justify-items 속성값에 따른 07.02.grid-justify-items.html 실행결과 (그림 번호는 책 대조 필요)
+
+            justify-self 속성도 그리드 아이템을 개별로 정렬할 때 사용하는 속성이다.
+            align-self 속성과 정렬 방향만 다르다.
+            속성값은 justify-items 속성과 같다.
+
+            [보충] justify = 가로, align = 세로. 플렉스 박스와 달리 flex-direction 에 따라 방향이 바뀌지 않는다.
+        -->
+
+        <!-- [화면에 보이는 그림] 그림 7-17 (보충 그림) -->
+        <figure class="fig">
+            <img src="images/07-02-fig7-17-justify-items.png" alt="100px 셀 네 개에서 justify-items 값 stretch, start, center, end에 따라 아이템이 가로로 꽉 차거나 왼쪽, 가운데, 오른쪽에 놓인 그림">
+            <figcaption class="fig-caption">그림 7-17 justify-items 속성값에 따른 07.02.grid-justify-items.html 실행결과 (보충 그림)</figcaption>
+        </figure>
+
+        <!--
+            [책 내용 정리]
+            (3) place-items와 place-self 속성
+            place-items 속성은 align-items와 justify-items 속성을,
+            place-self 속성은 align-self 속성과 justify-self 속성을 한 번에 사용할 수 있는 단축 속성이다.
+
+            형식
+            place-items:<align-items> <justify-items>;
+            place-self:<align-self> <justify-self>;
+
+            사용 방법은 다음과 같다.
+        -->
+
+        <!-- place-items · place-self [예제 코드] (책 예제 폴더에 파일이 없다 — 파일 이름은 책 대조 필요) -->
+        <!--
+            .grid-container{
+                place-items: center end; /* align-items:center, justify-items:end */
+            }
+            .grid-item:nth-child(1){
+                place-self: center end; /* align-self:center, justify-self:end */
+            }
+
+            ※ place-self 는 아이템에 준다 (self 가 붙은 속성 = 아이템 하나). 컨테이너에 주면 아무 일도 일어나지 않는다.
+        -->
+        <p><a href="examples/07-02-3-3-place-items.html">▶ 예제 열기 : 7.2.3 #3 place-items · place-self</a></p>
+
+        <!--
+            [책 내용 정리]
+
+            [보충] 값 순서 : 앞이 세로(align), 뒤가 가로(justify) → 7.2.2 gap:행 열; 과 같은 "세로 먼저" 순서
+            [보충] 값을 하나만 쓰면 둘 다 같은 값 : place-items:center; = align-items:center; justify-items:center;
+            [보충] 그리드 전체(트랙)를 컨테이너 안에서 정렬하는 justify-content · align-content 도 있다 (책 밖).
+        -->
+
+
+        <!-- ========== 📌 7.2.3 핵심 정리 ========== -->
+        <!--
+            📌 7.2.3 핵심 정리 (복습할 때 이 칸만 읽어도 되도록)
+            ※ 7.2.3 의 정렬 기준은 컨테이너 전체가 아니라 아이템이 들어 있는 "셀"이다.
+
+            1. align-items (세로) / justify-items (가로) : 컨테이너에 준다
+                - 값 : stretch (기본값, 셀을 꽉 채움) · start · center · end
+                - 플렉스 박스와 달리 flex-start 가 아니라 start (그리드에는 주축 · 교차축이 없다)
+                - 7.2.2 예제에서 아이템이 셀을 꽉 채운 이유 → 기본값 stretch
+            2. align-self (세로) / justify-self (가로) : 아이템 하나에 준다
+                - 값은 align-items · justify-items 와 같다
+                - self 가 붙은 속성 = 아이템에 → .grid-item:nth-child(n)
+            3. place-items / place-self : 단축 속성
+                - place-items:<align-items> <justify-items>; → 세로 먼저, 가로 나중 (gap 과 같은 순서)
+                - 값이 하나면 둘 다 같은 값 : place-items:center;
+            4. (책 밖) justify-content · align-content : 그리드 전체를 컨테이너 안에서 정렬
+
+            ⚠️ 틀렸던 것
+            - 예제 CSS 3개를 또 style 에 모음 (7.1.2 · 7.1.3 · 7.2.2 에 이어 네 번째)
+            - place-self 를 컨테이너에 줌 → 아무 일도 일어나지 않는다 (아이템에 줘야 함)
+            - 책 예제 파일 이름 : align-items.html → grid-align-items.html
+            - 오타 : ㅈ거용한, 속성와 / 표 번호 띄어쓰기 (표 7-5)
+        -->
     </section>
 
     <!-- ========== 7.2.4 그리드 레이아웃의 배치 속성 ========== -->

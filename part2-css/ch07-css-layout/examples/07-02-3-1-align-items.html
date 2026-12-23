@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7.2.3 #1 align-items — 셀 안에서 세로 정렬</title>
+    <!--
+        7.2.3 #1 align-items — 셀 안에서 세로 정렬
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (7장 효과적인 레이아웃을 위한 CSS 속성 다루기)
+        07-02-grid.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 07-02-grid.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제 → 가로선 → ✔ 설명 → 책 내용(실행 결과 설명)
+        ※ 기본 스타일(아이템 색)은 link 로 연결한 css/07-02-grid-basic.css 에 있다.
+    -->
+    <!-- ▼▼▼ [예제 CSS · 외부 스타일 시트] 시작 — 책의 07.02.grid-basic.css ▼▼▼ -->
+    <link rel="stylesheet" href="../css/07-02-grid-basic.css">
+    <!-- ▲▲▲ [예제 CSS · 외부 스타일 시트] 끝 ▲▲▲ -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        /* 07.02.grid-align-items.html */
+        .grid-container{
+            display:grid;
+            grid-template-columns:100px 100px;
+            grid-template-rows:100px 100px;
+            align-items:start; /* stretch, center, end */
+        }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분, class 이름은 모두 note 로 시작 ▼▼▼ */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        .note-case{
+            margin:10px 0 4px 0;
+            font-weight:bold;
+            font-family:monospace;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <header>
+        📘 7.2 그리드 레이아웃으로 2차원 레이아웃 설계하기 &gt; 7.2.3 그리드 레이아웃의 정렬 속성 &gt; #1<br>
+        (07-02-grid.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 07-02-grid.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>그리드 아이템을 정렬할 수 있는 속성을 살펴본다.</p>
+        <p>(1) align-items와 align-self 속성<br>align-items 속성을 사용하면 그리드 셀의 높이가 그리드 아이템보다 클 때 각 그리드 아이템을 각 그리드 셀의 세로 방향으로 정렬할 수 있다.</p>
+        <table class="note-table">
+            <caption>표 7-5 align-items 속성값</caption>
+            <thead><tr><th>속성값</th><th>설명</th></tr></thead>
+            <tbody>
+                <tr><td>stretch</td><td>그리드 아이템이 그리드 셀을 꽉 채우도록 크기를 늘린다.</td></tr>
+                <tr><td>start</td><td>그리드 아이템을 그리드 셀의 맨 위에 배치한다.</td></tr>
+                <tr><td>center</td><td>그리드 아이템을 그리드 셀의 세로 방향 중간에 배치한다.</td></tr>
+                <tr><td>end</td><td>그리드 아이템을 그리드 셀의 맨 아래에 배치한다.</td></tr>
+            </tbody>
+        </table>
+        <p>다음은 align-items 속성을 적용한 예제 코드이다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <div class="grid-container">
+        <div class="grid-item">item-1</div>
+        <div class="grid-item">item-2</div>
+        <div class="grid-item">item-3</div>
+        <div class="grid-item">item-4</div>
+    </div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <p>✔ 아이템 높이가 글자만큼 줄고, 각 셀(100px × 100px)의 맨 위에 붙었다</p>
+        <p>✔ 기준은 컨테이너 전체가 아니라 아이템이 들어 있는 "셀"이다</p>
+        <p>✔ 7.2.2 예제에서 아이템이 셀을 가득 채운 이유 → align-items 기본값이 stretch</p>
+        <p>✔ 플렉스 박스(flex-start)와 달리 값 이름이 start — 그리드에는 주축 · 교차축이 없다</p>
+        <p>✔ 주석의 다른 값은 (보충) 07-02-3-x1 에서 4가지를 한 번에 비교</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 실행 결과</h3>
+        <p class="note-figure">🖼 그림 7-16 (책 대조 필요) align-items 속성값에 따른 07.02.grid-align-items.html 실행결과 → 07-02-grid.html 의 보충 그림</p>
+        <p>또한, align-items 속성으로 그리드 아이템을 한 번에 정렬하지 않고 그리드 아이템을 각각 정렬하고 싶다면 align-self 속성을 사용한다. 속성값은 align-items 속성과 같다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
+</body>
+</html>

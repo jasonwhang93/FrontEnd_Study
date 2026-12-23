@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7.2.3 보충 align-self · justify-self — 아이템마다 따로 정렬</title>
+    <!--
+        7.2.3 보충 align-self · justify-self — 아이템마다 따로 정렬
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (7장 효과적인 레이아웃을 위한 CSS 속성 다루기)
+        07-02-grid.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 07-02-grid.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제 → 가로선 → ✔ 설명 → 책 내용(실행 결과 설명)
+        ※ 기본 스타일(아이템 색)은 link 로 연결한 css/07-02-grid-basic.css 에 있다.
+    -->
+    <!-- ▼▼▼ [예제 CSS · 외부 스타일 시트] 시작 — 책의 07.02.grid-basic.css ▼▼▼ -->
+    <link rel="stylesheet" href="../css/07-02-grid-basic.css">
+    <!-- ▲▲▲ [예제 CSS · 외부 스타일 시트] 끝 ▲▲▲ -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        .grid-container{
+            display:grid;
+            grid-template-columns:100px 100px 100px 100px;
+            grid-template-rows:100px;
+            margin-bottom:6px;
+            /* 비교용 (예제와 상관없음) : 100px 셀의 경계선을 점선 대신 보라색 선으로 보이게 */
+            background-image:
+                repeating-linear-gradient(90deg, transparent 0 99px, #7c3aed 99px 100px),
+                repeating-linear-gradient(0deg, transparent 0 99px, #7c3aed 99px 100px);
+            border:1px solid #7c3aed;
+            width:400px;
+        }
+        /* ① align-self : 아이템마다 세로 정렬 */
+        .a-self .grid-item:nth-child(1){ align-self:stretch; }
+        .a-self .grid-item:nth-child(2){ align-self:start; }
+        .a-self .grid-item:nth-child(3){ align-self:center; }
+        .a-self .grid-item:nth-child(4){ align-self:end; }
+        /* ② justify-self : 아이템마다 가로 정렬 */
+        .j-self .grid-item:nth-child(1){ justify-self:stretch; }
+        .j-self .grid-item:nth-child(2){ justify-self:start; }
+        .j-self .grid-item:nth-child(3){ justify-self:center; }
+        .j-self .grid-item:nth-child(4){ justify-self:end; }
+        .note-case{
+            margin:14px 0 4px 0;
+        }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분, class 이름은 모두 note 로 시작 ▼▼▼ */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        .note-case{
+            margin:10px 0 4px 0;
+            font-weight:bold;
+            font-family:monospace;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <header>
+        📘 7.2 그리드 레이아웃으로 2차원 레이아웃 설계하기 &gt; 7.2.3 그리드 레이아웃의 정렬 속성 &gt; 보충<br>
+        (07-02-grid.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 07-02-grid.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>align-items 속성으로 그리드 아이템을 한 번에 정렬하지 않고 그리드 아이템을 각각 정렬하고 싶다면 align-self 속성을 사용한다. 속성값은 align-items 속성과 같다.</p>
+        <p>justify-self 속성도 그리드 아이템을 개별로 정렬할 때 사용하는 속성이다. align-self 속성과 정렬 방향만 다르다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <p class="note-case">① align-self : stretch · start · center · end (item-1 ~ 4)</p>
+    <div class="grid-container a-self">
+        <div class="grid-item">item-1</div>
+        <div class="grid-item">item-2</div>
+        <div class="grid-item">item-3</div>
+        <div class="grid-item">item-4</div>
+    </div>
+
+    <p class="note-case">② justify-self : stretch · start · center · end (item-1 ~ 4)</p>
+    <div class="grid-container j-self">
+        <div class="grid-item">item-1</div>
+        <div class="grid-item">item-2</div>
+        <div class="grid-item">item-3</div>
+        <div class="grid-item">item-4</div>
+    </div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <p>✔ ① 아이템마다 세로 위치가 다르다 — 꽉 채움 · 위 · 가운데 · 아래</p>
+        <p>✔ ② 아이템마다 가로 위치가 다르다 — 꽉 채움 · 왼쪽 · 가운데 · 오른쪽</p>
+        <p>✔ self 가 붙은 속성은 아이템에 준다 → 선택자가 .grid-item:nth-child(n) (5.4.4)</p>
+        <p>✔ 7.1.3 플렉스 박스의 align-self 와 같은 생각이고, 그리드에는 justify-self 도 있다</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 실행 결과</h3>
+        <p>[보충] 책에는 align-self · justify-self 예제가 없다. 설명만 있어서 실행해 볼 수 있게 만든 예제다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
+</body>
+</html>
