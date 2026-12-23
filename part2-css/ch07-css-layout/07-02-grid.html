@@ -177,15 +177,242 @@
         <h2>7.2.2 그리드 레이아웃의 기본 속성</h2>
         <!--
             [책 내용 정리]
+
+            그리드 레이아웃의 핵심은 행과 열이다.
+            HTML에서 표를 만들 때 행과 열을 생각하면 이해하기 쉽다.
+
+            (1) display 속성
+            그리드 레이아웃은 항상 display 속성값을 grid나 inline-grid로 지정하는 것에서 시작한다.
+
+            형식 : display:grid; /* inline-grid */
+
+            해당 속성이 지정된 요소는 그리드 컨테이너가 되고, 자식 요소는 그리드 아이템이 된다.
         -->
 
-        <!-- [예제 코드] -->
+        <!-- 07.02.grid.html [예제 코드] -->
+        <!--
+            .grid-container{
+                display: grid;
+            }
+        -->
+        <p><a href="examples/07-02-2-1-grid.html">▶ 예제 열기 : 7.2.2 #1 display:grid (② inline-grid 비교용 포함)</a></p>
 
         <!--
             [책 내용 정리]
 
+            기본 개념은 플렉스 박스 레이아웃의 display 속성과 같아서 자세한 설명은 생략한다.
+
+            [보충] display:grid 만 주면 겉모습이 거의 그대로다. 열을 정하지 않으면 "1열짜리" 그리드가 되어 아이템이 한 줄씩 쌓인다.
+            (display:flex 만 줘도 가로로 놓였던 플렉스 박스와 가장 다른 점) 행과 열은 (2)의 속성으로 직접 만든다.
+
         -->
 
+        <!--
+            [책 내용 정리]
+            (2) grid-template-columns와 grid-template-rows 속성
+            그리드 컨테이너의 기본 구성 요소는 행과 열이다. 
+            따라서 행과 열을 생성하고 행과 열을 지정해 그리드 셀을 생성해야 한다.
+            열은 grid-template-columns 속성으로, 행은 grid-template-rows 속성으로 생성한다.
+            속성값은 공백으로 구분해 순서대로 작성하는데, 앞에서부터 1행 또는 1열의 값이 된다.
+
+            형식
+            grid-template-columns:<1열값> <2열값> ...;
+            grid-template-rows:<1행값> <2행값> ...;
+
+            예를 들어, 다음과 같이 코드를 작성하면 각각 100px 크기의 행과 열이 2개씩 만들어진다.
+        -->
+
+        <!-- 07.02.grid-template.html #1 [예제 코드] -->
+        <!--
+            .grid-container{
+                display: grid;
+                grid-template-columns: 100px 100px;
+                grid-template-rows: 100px 100px;
+            }
+        -->
+        <p><a href="examples/07-02-2-2-grid-template-px.html">▶ 예제 열기 : 7.2.2 #2 (책 #1) 100px 2행 × 2열</a></p>
+
+        <!--
+            [책 내용 정리]
+
+            그림 7-13 07.02.grid-template.html 실행결과
+        -->
+
+        <!-- [화면에 보이는 그림] 그림 7-13 (보충 그림) : 보라 점선과 번호는 개발자 도구의 그리드 라인 표시 -->
+        <figure class="fig">
+            <img src="images/07-02-fig7-13-grid-template.png" alt="100px 크기 셀 네 개가 2행 2열로 놓이고 세로 라인 1부터 3, 가로 라인 1부터 3 번호가 표시된 그림">
+            <figcaption class="fig-caption">그림 7-13 07.02.grid-template.html 실행결과 (보충 그림)</figcaption>
+        </figure>
+
+        <!--
+            [책 내용 정리] (이어서)
+
+            코드를 실행한 후 개발자 도구로 확인하면 그림과 같이 100px 크기의 2행 * 2열 그리드를 볼 수 있다.
+
+            속성값에 auto 값도 사용할 수 있는데, auto 값을 지정하면 해당하는 행과 열의 크기를 그리드 컨테이너에 맞춰 자동으로 지정한다.
+            따라서 다음과 같이 코드를 작성하면 2열의 너비가 그리드 컨테이너에 맞춰진다.
+
+        -->
+
+        <!-- 07.02.grid-template.html #2 [예제 코드] -->
+        <!--
+            .grid-container{
+                display: grid;
+                grid-template-columns: 100px auto;
+                grid-template-rows: 100px 100px;
+            }
+        -->
+        <p><a href="examples/07-02-2-3-grid-template-auto.html">▶ 예제 열기 : 7.2.2 #3 (책 #2) auto — 남은 너비 채우기</a></p>
+
+        <!--
+            [책 내용 정리]
+
+            그림 7-14 07.02.grid-template.html #2 실행결과
+
+            [보충] auto 는 "남은 공간 전부"를 차지한다. 지금 컨테이너에는 width 가 없어서 화면 너비만큼이므로,
+            브라우저 창 너비를 바꾸면 2열 너비도 함께 바뀐다.
+        -->
+
+        <!-- [화면에 보이는 그림] 그림 7-14 (보충 그림) -->
+        <figure class="fig">
+            <img src="images/07-02-fig7-14-grid-template-auto.png" alt="1열은 100px, 2열은 남은 너비를 모두 차지하는 2행 2열 그리드 그림">
+            <figcaption class="fig-caption">그림 7-14 07.02.grid-template.html #2 실행결과 (보충 그림)</figcaption>
+        </figure>
+
+        <!--
+            [책 내용 정리] (이어서)
+
+            grid-template-columns 속성과 grid-template-rows 속성은 다양한 방법으로 값을 적을 수 있다.
+            예를 들어, 두 열이나 행이 같은 크기일 때는 repeat() 함수로 반복해서 지정할 수 있다.
+
+            [보충] 형식 : repeat(반복 횟수, 크기) — 책에는 형식 줄이 없다. repeat(2, 100px) = 100px 100px
+
+        -->
+
+        <!-- 07.02.grid-template.html #3 [예제 코드] -->
+        <!--
+            .grid-container{
+                display: grid;
+                grid-template-columns: repeat(2, 100px); /* 100px 100px */
+                grid-template-rows: repeat(2, 50px); /* 50px 50px */
+            }
+        -->
+        <p><a href="examples/07-02-2-4-grid-template-repeat.html">▶ 예제 열기 : 7.2.2 #4 (책 #3) repeat()</a></p>
+
+        <!--
+            [책 내용 정리]
+
+            아니면 minmax() 함수로 열 또는 행 크기의 최솟값과 최댓값을 지정할 수도 있다.
+
+            [보충] 형식 : minmax(최솟값, 최댓값) — 책에는 형식 줄이 없다.
+            공간이 넉넉하면 최댓값, 좁아지면 최솟값까지 줄어든다. (브라우저 창을 아주 좁게 줄여 보면 보인다)
+
+        -->
+
+        <!-- 07.02.grid-template.html #4 [예제 코드] -->
+        <!--
+            .grid-container{
+                display: grid;
+                grid-template-columns: minmax(10px, 100px) 100px; /* (최소 10px~최대 100px) 100px */
+                grid-template-rows: minmax(10px, 50px) 50px; /* (최소 10px~최대 50px) 50px */
+            }
+        -->
+        <p><a href="examples/07-02-2-5-grid-template-minmax.html">▶ 예제 열기 : 7.2.2 #5 (책 #4) minmax()</a></p>
+
+        <!--
+            [책 내용 정리]
+            또는 두 함수를 함께 사용할 수도 있다.
+        -->
+
+        <!-- 07.02.grid-template.html #5 [예제 코드] -->
+        <!--
+            .grid-container{
+                display: grid;
+                grid-template-columns: repeat(2, minmax(50px, 100px)); /* 두 열 최소 50px~최대 100px */
+                grid-template-rows: repeat(2, minmax(10px, 50px)); /* 두 행 최소 10px~최대 50px */
+            }
+        -->
+        <p><a href="examples/07-02-2-6-grid-template-repeat-minmax.html">▶ 예제 열기 : 7.2.2 #6 (책 #5) repeat() + minmax()</a></p>
+
+        <!--
+            [책 내용 정리]
+            여러 방법 중에서 하나를 골라 원하는 행과 열의 크기를 지정하면 된다.
+
+            [보충] fr 단위 (책 밖, 실무에서 가장 많이 씀) : 남은 공간을 비율로 나눈다.
+                - grid-template-columns:1fr 2fr; → 1 : 2 로 나눔
+                - grid-template-columns:repeat(3, 1fr); → 같은 너비 3열
+        -->
+        <p><a href="examples/07-02-2-x1-grid-template-values.html">▶ 예제 열기 : (보충) 값 종류 비교 — px · auto · repeat() · minmax() · fr</a></p>
+
+        <!--
+            [책 내용 정리]
+
+            (3) row-gap과 column-gap 속성
+            그림 7-10에 나온 그리드 레이아웃 구성 요소를 보면 그리드 갭이 있다.
+            그리드 갭은 행과 열이 만나 이루어지는 그리드 셀과 그리드 셀 사이의 간격인데,
+            행과 행 사이의 간격은 row-gap, 열과 열 사이의 간격은 column-gap 속성으로 지정할 수 있다.
+
+            형식
+            row-gap:<크기>;
+            column-gap:<크기>;
+
+            다음과 같이 코드를 작성하면 행과 행 사이의 간격은 10px, 열과 열 사이의 간격은 20px이 된다.
+        -->
+
+        <!-- 07.02.grid-gap.html (책 본문은 display · columns · rows 를 (중략)으로 줄임) [예제 코드] -->
+        <!--
+            .grid-container{
+                display: grid;
+                grid-template-columns: 100px 100px;
+                grid-template-rows: 100px 100px;
+                row-gap: 10px;
+                column-gap: 20px;
+            }
+        -->
+        <p><a href="examples/07-02-2-7-gap.html">▶ 예제 열기 : 7.2.2 #7 row-gap · column-gap</a></p>
+        <p><a href="examples/07-02-2-x2-gap-values.html">▶ 예제 열기 : (보충) row-gap · column-gap · gap 단축 속성 비교</a></p>
+
+        <!--
+            [책 내용 정리]
+
+            그림 7-15 실행결과는 07.02.grid-template.html에서 추가된 코드가 있는 실행결과이다.
+
+            TIP : row-gap과 column-gap은 유용한 속성이지만, 아쉽게도 IE에서는 지원하지 않는다.
+
+            [보충] IE 는 2022년에 지원이 끝났고, 지금은 모든 최신 브라우저가 지원한다.
+            [보충] gap 단축 속성 : gap:10px 20px; = row-gap:10px; column-gap:20px; (예전 이름 grid-gap → 책 예제 파일 이름)
+        -->
+
+        <!-- [화면에 보이는 그림] 그림 7-15 (보충 그림) -->
+        <figure class="fig">
+            <img src="images/07-02-fig7-15-grid-gap.png" alt="100px 셀 네 개 사이에 행 간격 10px, 열 간격 20px이 생긴 그림">
+            <figcaption class="fig-caption">그림 7-15 07.02.grid-gap.html 실행결과 (보충 그림)</figcaption>
+        </figure>
+
+
+        <!-- ========== 📌 7.2.2 핵심 정리 ========== -->
+        <!--
+            📌 7.2.2 핵심 정리 (복습할 때 이 칸만 읽어도 되도록)
+            ※ 7.2.2 의 속성은 모두 "그리드 컨테이너(부모)"에 준다.
+
+            1. display:grid | inline-grid
+                - 준 요소 = 그리드 컨테이너, 자식 = 그리드 아이템
+                - display:grid 만 주면 1열이라 겉모습이 그대로다 (플렉스 박스와 다른 점)
+            2. grid-template-columns (열) / grid-template-rows (행)
+                - 값을 공백으로 나열한다 → 값의 개수 = 열(행)의 개수, 앞에서부터 1열(1행)
+                - 아이템은 1행 1열 → 1행 2열 → 2행 1열 … 순서로 채워진다
+            3. 크기 값의 종류
+                - px : 고정 크기 / auto : 남은 공간 전부
+                - repeat(반복 횟수, 크기) : repeat(2, 100px) = 100px 100px
+                - minmax(최솟값, 최댓값) : 넉넉하면 최댓값, 좁으면 최솟값까지
+                - (책 밖) fr : 남은 공간을 비율로 → repeat(3, 1fr) 은 같은 너비 3열
+            4. row-gap (행 사이) / column-gap (열 사이) : 셀과 셀 "사이"의 간격
+                - (보충) gap:10px 20px; = row-gap:10px; column-gap:20px;
+
+            ⚠️ 틀렸던 것
+            - 예제 CSS 7개를 한 style 에 모아 같은 속성은 덮어쓰고 다른 속성은 합쳐짐 → 기본 예제가 #5 + gap 결과로 바뀜 (7.1.2 · 7.1.3 에 이어 세 번째)
+            - 오타 : 지정한다ㅏ, gird-gap
+        -->
     </section>
 
     <!-- ========== 7.2.3 그리드 레이아웃의 정렬 속성 ========== -->

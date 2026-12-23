@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7.2.2 #1 display:grid — 그리드 컨테이너 만들기</title>
+    <!--
+        7.2.2 #1 display:grid — 그리드 컨테이너 만들기
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (7장 효과적인 레이아웃을 위한 CSS 속성 다루기)
+        07-02-grid.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 07-02-grid.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제 → 가로선 → ✔ 설명 → 책 내용(실행 결과 설명)
+        ※ 기본 스타일(아이템 색)은 link 로 연결한 css/07-02-grid-basic.css 에 있다.
+    -->
+    <!-- ▼▼▼ [예제 CSS · 외부 스타일 시트] 시작 — 책의 07.02.grid-basic.css ▼▼▼ -->
+    <link rel="stylesheet" href="../css/07-02-grid-basic.css">
+    <!-- ▲▲▲ [예제 CSS · 외부 스타일 시트] 끝 ▲▲▲ -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        /* 07.02.grid.html */
+        .grid-container{
+            display: grid;
+        }
+        /* ② 비교용 (책에 없음) : inline-grid */
+        .grid-container.inline{
+            display: inline-grid;
+        }
+        .note-case{
+            margin:14px 0 4px 0;
+        }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분, class 이름은 모두 note 로 시작 ▼▼▼ */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        .note-case{
+            margin:10px 0 4px 0;
+            font-weight:bold;
+            font-family:monospace;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <header>
+        📘 7.2 그리드 레이아웃으로 2차원 레이아웃 설계하기 &gt; 7.2.2 그리드 레이아웃의 기본 속성 &gt; #1<br>
+        (07-02-grid.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 07-02-grid.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>그리드 레이아웃의 핵심은 행과 열이다. HTML에서 표를 만들 때 행과 열을 생각하면 이해하기 쉽다.</p>
+        <p>(1) display 속성<br>그리드 레이아웃은 항상 display 속성값을 grid나 inline-grid로 지정하는 것에서 시작한다.</p>
+        <p class="note-format">형식 : display:grid; /* inline-grid */</p>
+        <p>해당 속성이 지정된 요소는 그리드 컨테이너가 되고, 자식 요소는 그리드 아이템이 된다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <div class="grid-container">
+        <div class="grid-item">item-1</div>
+        <div class="grid-item">item-2</div>
+        <div class="grid-item">item-3</div>
+        <div class="grid-item">item-4</div>
+    </div>
+    <p>↑ ① display:grid — 이 문장은 컨테이너 다음 줄에 놓인다</p>
+
+    <div class="grid-container inline">
+        <div class="grid-item">item-1</div>
+        <div class="grid-item">item-2</div>
+        <div class="grid-item">item-3</div>
+        <div class="grid-item">item-4</div>
+    </div>
+    <span>← ② inline-grid — 이 글자는 컨테이너 옆에 놓인다</span>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <p>✔ ① 겉모습은 7.2.1 기본 예제와 거의 같다 — 열을 정하지 않으면 "1열짜리" 그리드가 되어 아이템이 한 줄씩 쌓인다</p>
+        <p>✔ 플렉스 박스(display:flex 만 줘도 가로로 놓임)와 가장 다른 점이다. 행과 열은 7.2.2 (2) 의 속성으로 직접 만든다</p>
+        <p>✔ F12 → Elements 에서 grid-container 옆에 이제 grid 배지가 보인다</p>
+        <p>✔ ② inline-grid : 안의 배치는 같고, 컨테이너가 내용 너비만큼만 차지해서 다음 글자가 옆에 놓인다 (7.1.2 inline-flex 와 같음)</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 실행 결과</h3>
+        <p>기본 개념은 플렉스 박스 레이아웃의 display 속성과 같아서 자세한 설명은 생략한다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
+</body>
+</html>

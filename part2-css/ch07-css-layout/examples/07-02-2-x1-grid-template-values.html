@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7.2.2 보충 grid-template 값 종류 비교 (px · auto · repeat · minmax · fr)</title>
+    <!--
+        7.2.2 보충 grid-template 값 종류 비교 (px · auto · repeat · minmax · fr)
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (7장 효과적인 레이아웃을 위한 CSS 속성 다루기)
+        07-02-grid.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 07-02-grid.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제 → 가로선 → ✔ 설명 → 책 내용(실행 결과 설명)
+        ※ 기본 스타일(아이템 색)은 link 로 연결한 css/07-02-grid-basic.css 에 있다.
+    -->
+    <!-- ▼▼▼ [예제 CSS · 외부 스타일 시트] 시작 — 책의 07.02.grid-basic.css ▼▼▼ -->
+    <link rel="stylesheet" href="../css/07-02-grid-basic.css">
+    <!-- ▲▲▲ [예제 CSS · 외부 스타일 시트] 끝 ▲▲▲ -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        .grid-container{
+            display: grid;
+            grid-template-rows: 60px;  /* 모든 경우 1행 60px — 열 값만 비교 */
+            width: 420px;              /* 비교하기 쉽게 컨테이너 너비를 정함 */
+            background-color: #c4c4c4;
+        }
+        .w-px{ grid-template-columns: 100px 100px; }
+        .w-auto{ grid-template-columns: 100px auto; }
+        .w-repeat{ grid-template-columns: repeat(3, 80px); }
+        .w-minmax{ grid-template-columns: minmax(50px, 150px) 100px; }
+        .w-fr{ grid-template-columns: 1fr 2fr; }
+        .w-repeat-fr{ grid-template-columns: repeat(3, 1fr); }
+        .note-case{
+            margin:14px 0 4px 0;
+        }
+        .note-case b{
+            font-family:monospace;
+        }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분, class 이름은 모두 note 로 시작 ▼▼▼ */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        .note-case{
+            margin:10px 0 4px 0;
+            font-weight:bold;
+            font-family:monospace;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <header>
+        📘 7.2 그리드 레이아웃으로 2차원 레이아웃 설계하기 &gt; 7.2.2 그리드 레이아웃의 기본 속성 &gt; 보충<br>
+        (07-02-grid.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 07-02-grid.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>(2) grid-template-columns와 grid-template-rows 속성<br>그리드 컨테이너의 기본 구성 요소는 행과 열이다. 따라서 행과 열을 생성하고 행과 열을 지정해 그리드 셀을 생성해야 한다.<br>열은 grid-template-columns 속성으로, 행은 grid-template-rows 속성으로 생성한다.<br>속성값은 공백으로 구분해 순서대로 작성하는데, 앞에서부터 1행 또는 1열의 값이 된다.</p>
+        <p class="note-format">형식 : grid-template-columns:&lt;1열값&gt; &lt;2열값&gt; ...;<br>grid-template-rows:&lt;1행값&gt; &lt;2행값&gt; ...;</p>
+        <table class="note-table">
+            <caption>(보충) grid-template-columns · rows 에 쓸 수 있는 값</caption>
+            <thead><tr><th>속성값</th><th>설명</th></tr></thead>
+            <tbody>
+                <tr><td>px 같은 크기</td><td>고정 크기 (책 #1)</td></tr>
+                <tr><td>auto</td><td>그리드 컨테이너에 맞춰 자동으로 (책 #2)</td></tr>
+                <tr><td>repeat(반복 횟수, 크기)</td><td>같은 크기를 반복 (책 #3)</td></tr>
+                <tr><td>minmax(최솟값, 최댓값)</td><td>크기의 최솟값과 최댓값 (책 #4)</td></tr>
+                <tr><td>fr (책 밖)</td><td>남은 공간을 비율로 나눔 — 실무에서 가장 많이 씀</td></tr>
+            </tbody>
+        </table>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <p class="note-case"><b>grid-template-columns: 100px 100px;</b> — px (고정 크기)</p>
+    <div class="grid-container w-px">
+        <div class="grid-item">item-1</div>
+        <div class="grid-item">item-2</div>
+    </div>
+
+    <p class="note-case"><b>grid-template-columns: 100px auto;</b> — auto (남은 공간)</p>
+    <div class="grid-container w-auto">
+        <div class="grid-item">item-1</div>
+        <div class="grid-item">item-2</div>
+    </div>
+
+    <p class="note-case"><b>grid-template-columns: repeat(3, 80px);</b> — repeat() 함수</p>
+    <div class="grid-container w-repeat">
+        <div class="grid-item">item-1</div>
+        <div class="grid-item">item-2</div>
+        <div class="grid-item">item-3</div>
+    </div>
+
+    <p class="note-case"><b>grid-template-columns: minmax(50px, 150px) 100px;</b> — minmax() 함수</p>
+    <div class="grid-container w-minmax">
+        <div class="grid-item">item-1</div>
+        <div class="grid-item">item-2</div>
+    </div>
+
+    <p class="note-case"><b>grid-template-columns: 1fr 2fr;</b> — fr (보충, 남은 공간 비율)</p>
+    <div class="grid-container w-fr">
+        <div class="grid-item">item-1</div>
+        <div class="grid-item">item-2</div>
+    </div>
+
+    <p class="note-case"><b>grid-template-columns: repeat(3, 1fr);</b> — repeat() + fr (보충)</p>
+    <div class="grid-container w-repeat-fr">
+        <div class="grid-item">item-1</div>
+        <div class="grid-item">item-2</div>
+        <div class="grid-item">item-3</div>
+    </div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <p>✔ px : 컨테이너 너비(420px)와 상관없이 100px 씩 — 오른쪽 남는 공간은 회색 배경</p>
+        <p>✔ auto : 2열이 남은 320px 을 모두 차지한다</p>
+        <p>✔ repeat(3, 80px) : 80px 열이 3개 (아이템 3개로 바꿨다)</p>
+        <p>✔ minmax(50px, 150px) : 공간이 넉넉해서 최댓값 150px</p>
+        <p>✔ 1fr 2fr : 420px 을 1 : 2 로 나눠 140px · 280px → 비율로 나누는 단위 (fraction 의 줄임말)</p>
+        <p>✔ repeat(3, 1fr) : 같은 너비 3열 — 카드 목록에서 가장 많이 쓰는 모양</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 실행 결과</h3>
+        <p>[보충] 책은 px · auto · repeat() · minmax() 네 가지를 소개한다. fr 단위는 책에 없지만 실무에서 가장 많이 써서 함께 비교했다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
+</body>
+</html>
