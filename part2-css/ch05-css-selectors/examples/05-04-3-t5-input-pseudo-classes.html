@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5.4.3 표 5-5 입력 요소 가상 클래스 4가지 비교</title>
+    <!--
+        5.4.3 표 5-5 입력 요소 가상 클래스 4가지 비교
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (5장 CSS 선택자 다루기)
+        05-04-pseudo-class-selectors.html 에서 링크로 연결된 예제 페이지 — 표의 모든 값을 한 화면에서 확인하는 값 활용 예제
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 05-04-pseudo-class-selectors.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제 → 가로선 → ✔ 설명 → 책 내용(실행 결과 설명)
+        ※ 예제 CSS 는 책 내용 영역과 섞이지 않도록 예제를 감싼 div(class="cases …") 안에서만 적용되게 썼다.
+    -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        .cases{
+            padding:10px;
+        }
+        .case-name{
+            margin:14px 0 4px 0;
+            font-weight:bold;
+            font-family:monospace;
+        }
+        .cases{
+            font-family:"Malgun Gothic", sans-serif; /* lang 속성이 달라도 같은 글꼴로 보이게 */
+        }
+        .cases .case-name{
+            color:black; /* 상자 제목 */
+        }
+        .case-input input:focus{ color:red; outline:2px solid red; }          /* 커서가 들어가면 */
+        .case-input input:checked + label{ color:blue; font-weight:bold; }    /* 체크하면 바로 옆 label */
+        .case-input .group-de input:disabled,
+        .case-input .group-de button:disabled{ background-color:#ccc; }       /* 비활성화 */
+        .case-input .group-de input:enabled,
+        .case-input .group-de button:enabled{ background-color:#ffe08a; }     /* 활성화 */
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분, class 이름은 모두 note 로 시작 ▼▼▼ */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        .note-case{
+            margin:10px 0 4px 0;
+            font-weight:bold;
+            font-family:monospace;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <header>
+        📘 5.4 가상 클래스 선택자 사용하기 &gt; 5.4.3 입력 요소 가상 클래스 선택자 &gt; 표 5-5 값 활용 예제<br>
+        (05-04-pseudo-class-selectors.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 05-04-pseudo-class-selectors.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>입력 요소의 특정 상태를 이용해 선택자로 지정하는 방법이다. 여러 종류가 있지만, 여기서는 자주 사용하는 4가지만 다룬다.</p>
+        <table class="note-table">
+            <caption>표 5-5 입력 요소 가상 클래스 선택자</caption>
+            <thead><tr><th>선택자</th><th>설명</th></tr></thead>
+            <tbody>
+                <tr><td>:focus</td><td>입력 요소에 커서가 활성화되면 선택자로 지정한다.</td></tr>
+                <tr><td>:checked</td><td>체크박스가 표시되어 있으면 선택자로 지정한다.</td></tr>
+                <tr><td>:disabled</td><td>상호작용 요소가 비활성화되면(disabled 속성이 사용되면) 선택자로 지정한다.</td></tr>
+                <tr><td>:enabled</td><td>상호작용 요소가 활성화되면(disabled 속성이 사용되지 않은 상태면) 선택자로 지정한다.</td></tr>
+            </tbody>
+        </table>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <div class="cases case-input">
+        <p class="case-name">① :focus — 입력칸을 눌러 글자를 입력해 보자 (처음에는 첫 칸에 커서가 있음)</p>
+        <input type="text" value="커서가 있으면 빨강" autofocus>
+        <input type="text" value="눌러 보세요">
+
+        <p class="case-name">② :checked + label — 체크하면 옆 글자가 파랑</p>
+        <input type="checkbox" id="c1" checked><label for="c1">체크된 상태 (처음부터 checked)</label><br>
+        <input type="checkbox" id="c2"><label for="c2">체크 안 된 상태 — 눌러 보세요</label>
+
+        <div class="group-de">
+            <p class="case-name">③ :disabled (회색) / ④ :enabled (연노랑)</p>
+            <input type="text" value="disabled 입력칸" disabled>
+            <button disabled>disabled 버튼</button><br>
+            <input type="text" value="enabled 입력칸">
+            <button>enabled 버튼</button>
+        </div>
+    </div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <p>✔ ① 커서가 들어간 입력칸만 빨강 테두리 · 빨간 글자 → 다른 칸을 누르면 그 칸으로 옮겨 간다</p>
+        <p>✔ ② :checked 는 체크박스 자신을 고르므로, 옆 글자를 꾸미려면 인접 형제 선택자 + (5.2.4) 로 label 을 고른다</p>
+        <p>✔ ③ disabled 속성이 있는 요소는 눌러지지 않고 회색 / ④ disabled 가 없으면 :enabled 로 연노랑</p>
+        <p>✔ 책은 :disabled · :enabled 모두 #ccc 지만, 차이가 보이게 :enabled 를 연노랑으로 바꿨다</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 실행 결과</h3>
+        <p class="note-callout">TIP : 표 5-5에서는 입력 요소와 상호작용 요소, 체크박스를 구분해서 설명한다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
+</body>
+</html>

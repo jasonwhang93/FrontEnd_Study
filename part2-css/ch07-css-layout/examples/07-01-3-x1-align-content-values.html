@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7.1.3 보충 align-content 속성값 7가지 비교</title>
+    <!--
+        7.1.3 보충 align-content 속성값 7가지 비교
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (7장 효과적인 레이아웃을 위한 CSS 속성 다루기)
+        07-01-flexbox.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 07-01-flexbox.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제 → 가로선 → ✔ 설명 → 책 내용(실행 결과 설명)
+        ※ 기본 스타일(크기 · 색)은 link 로 연결한 css/07-01-flex-basic.css 에 있다.
+    -->
+    <!-- ▼▼▼ [예제 CSS · 외부 스타일 시트] 시작 — 책의 07.01.flex-basic.css ▼▼▼ -->
+    <link rel="stylesheet" href="../css/07-01-flex-basic.css">
+    <!-- ▲▲▲ [예제 CSS · 외부 스타일 시트] 끝 ▲▲▲ -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        .flex-container{
+            display:flex;
+            flex-wrap:wrap; /* 두 줄 이상이 되어야 align-content 가 동작한다 */
+        }
+        .ac-flex-start{ align-content:flex-start; }
+        .ac-flex-end{ align-content:flex-end; }
+        .ac-center{ align-content:center; }
+        .ac-space-between{ align-content:space-between; }
+        .ac-space-around{ align-content:space-around; }
+        .ac-space-evenly{ align-content:space-evenly; }
+        .ac-stretch{ align-content:stretch; }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분, class 이름은 모두 note 로 시작 ▼▼▼ */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        .note-case{
+            margin:10px 0 4px 0;
+            font-weight:bold;
+            font-family:monospace;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <header>
+        📘 7.1 플렉스 박스 레이아웃으로 1차원 레이아웃 설계하기 &gt; 7.1.3 플렉스 박스 레이아웃의 정렬 속성 &gt; 보충<br>
+        (07-01-flexbox.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 07-01-flexbox.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>align-content 속성도 플렉스 아이템을 교차축 방향으로 정렬할 때 사용한다.<br>그러나 align-items 속성과 다르게 플렉스 아이템이 flex-wrap 속성 때문에 두 줄 이상이 됐을 때만 사용한다.</p>
+        <table class="note-table">
+            <caption>(보충) align-content 속성값 — 책 대조 필요</caption>
+            <thead><tr><th>속성값</th><th>설명</th></tr></thead>
+            <tbody>
+                <tr><td>flex-start</td><td>줄 묶음을 교차축의 시작(위)에 모은다.</td></tr>
+                <tr><td>flex-end</td><td>줄 묶음을 교차축의 끝(아래)에 모은다.</td></tr>
+                <tr><td>center</td><td>줄 묶음을 교차축의 가운데에 모은다.</td></tr>
+                <tr><td>space-between</td><td>첫 줄은 위, 마지막 줄은 아래에 붙이고 줄 사이를 같은 간격으로 띄운다.</td></tr>
+                <tr><td>space-around</td><td>줄마다 위아래에 같은 여백을 둔다.</td></tr>
+                <tr><td>space-evenly</td><td>위 · 아래 끝과 줄 사이의 간격을 모두 같게 한다.</td></tr>
+                <tr><td>stretch</td><td>줄들이 남은 높이를 나눠 가져 늘어난다. (값을 주지 않았을 때와 같음)</td></tr>
+            </tbody>
+        </table>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <p class="note-case">align-content: flex-start</p>
+    <div class="flex-container ac-flex-start">
+        <div class="flex-item">item-1</div>
+        <div class="flex-item">item-2</div>
+        <div class="flex-item">item-3</div>
+        <div class="flex-item">item-4</div>
+        <div class="flex-item">item-5</div>
+        <div class="flex-item">item-6</div>
+        <div class="flex-item">item-7</div>
+        <div class="flex-item">item-8</div>
+        <div class="flex-item">item-9</div>
+        <div class="flex-item">item-10</div>
+        <div class="flex-item">item-11</div>
+    </div>
+
+    <p class="note-case">align-content: flex-end</p>
+    <div class="flex-container ac-flex-end">
+        <div class="flex-item">item-1</div>
+        <div class="flex-item">item-2</div>
+        <div class="flex-item">item-3</div>
+        <div class="flex-item">item-4</div>
+        <div class="flex-item">item-5</div>
+        <div class="flex-item">item-6</div>
+        <div class="flex-item">item-7</div>
+        <div class="flex-item">item-8</div>
+        <div class="flex-item">item-9</div>
+        <div class="flex-item">item-10</div>
+        <div class="flex-item">item-11</div>
+    </div>
+
+    <p class="note-case">align-content: center</p>
+    <div class="flex-container ac-center">
+        <div class="flex-item">item-1</div>
+        <div class="flex-item">item-2</div>
+        <div class="flex-item">item-3</div>
+        <div class="flex-item">item-4</div>
+        <div class="flex-item">item-5</div>
+        <div class="flex-item">item-6</div>
+        <div class="flex-item">item-7</div>
+        <div class="flex-item">item-8</div>
+        <div class="flex-item">item-9</div>
+        <div class="flex-item">item-10</div>
+        <div class="flex-item">item-11</div>
+    </div>
+
+    <p class="note-case">align-content: space-between</p>
+    <div class="flex-container ac-space-between">
+        <div class="flex-item">item-1</div>
+        <div class="flex-item">item-2</div>
+        <div class="flex-item">item-3</div>
+        <div class="flex-item">item-4</div>
+        <div class="flex-item">item-5</div>
+        <div class="flex-item">item-6</div>
+        <div class="flex-item">item-7</div>
+        <div class="flex-item">item-8</div>
+        <div class="flex-item">item-9</div>
+        <div class="flex-item">item-10</div>
+        <div class="flex-item">item-11</div>
+    </div>
+
+    <p class="note-case">align-content: space-around</p>
+    <div class="flex-container ac-space-around">
+        <div class="flex-item">item-1</div>
+        <div class="flex-item">item-2</div>
+        <div class="flex-item">item-3</div>
+        <div class="flex-item">item-4</div>
+        <div class="flex-item">item-5</div>
+        <div class="flex-item">item-6</div>
+        <div class="flex-item">item-7</div>
+        <div class="flex-item">item-8</div>
+        <div class="flex-item">item-9</div>
+        <div class="flex-item">item-10</div>
+        <div class="flex-item">item-11</div>
+    </div>
+
+    <p class="note-case">align-content: space-evenly</p>
+    <div class="flex-container ac-space-evenly">
+        <div class="flex-item">item-1</div>
+        <div class="flex-item">item-2</div>
+        <div class="flex-item">item-3</div>
+        <div class="flex-item">item-4</div>
+        <div class="flex-item">item-5</div>
+        <div class="flex-item">item-6</div>
+        <div class="flex-item">item-7</div>
+        <div class="flex-item">item-8</div>
+        <div class="flex-item">item-9</div>
+        <div class="flex-item">item-10</div>
+        <div class="flex-item">item-11</div>
+    </div>
+
+    <p class="note-case">align-content: stretch</p>
+    <div class="flex-container ac-stretch">
+        <div class="flex-item">item-1</div>
+        <div class="flex-item">item-2</div>
+        <div class="flex-item">item-3</div>
+        <div class="flex-item">item-4</div>
+        <div class="flex-item">item-5</div>
+        <div class="flex-item">item-6</div>
+        <div class="flex-item">item-7</div>
+        <div class="flex-item">item-8</div>
+        <div class="flex-item">item-9</div>
+        <div class="flex-item">item-10</div>
+        <div class="flex-item">item-11</div>
+    </div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <p>✔ 아이템 11개가 3줄이 되고, 값마다 "줄 묶음 전체"가 교차축(세로)에서 놓이는 자리가 달라진다</p>
+        <p>✔ flex-start · flex-end · center : 3줄이 한 덩어리로 위 · 아래 · 가운데</p>
+        <p>✔ space-between · space-around · space-evenly : justify-content 의 같은 이름 값과 같은 방식으로 줄 사이를 띄운다 (방향만 세로)</p>
+        <p>✔ stretch : 줄들이 컨테이너 높이를 나눠 가져 아이템이 늘어난다 → align-content 를 안 줬을 때(7.1.2 flex-wrap:wrap)와 같은 모습</p>
+        <p>✔ 값 이름이 justify-content 와 거의 같다 → "줄 묶음을 세로로 justify 한다"고 생각하면 쉽다</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 실행 결과</h3>
+        <p>[보충] 책에 align-content 값 표가 따로 있는지 확인이 필요하다. 있으면 표 번호와 설명을 책대로 바꾼다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
+</body>
+</html>

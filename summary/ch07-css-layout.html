@@ -716,6 +716,143 @@
 </script>
                     <div class="demo-note">✔ ① 3줄이 한 덩어리로 컨테이너의 세로 가운데에 모였다<br>✔ ② align-content 가 없으면 3줄이 컨테이너 높이를 나눠 가져 아이템 높이가 늘어난다 (7.1.2 flex-wrap:wrap)<br>✔ align-items 는 "한 줄 안에서", align-content 는 "줄 묶음 전체"를 정렬한다</div>
                 </div>
+                <div class="demo stack" data-title="(보충) align-content 값 7가지 비교" data-ex="07-01-3-x1-align-content-values">
+<script type="text/plain" class="css">
+.flex-container{
+    width: 300px;
+    height: 200px;
+    background-color: #c4c4c4;
+    border: 1px solid black;
+}
+.flex-item{
+    color : white;
+    background-color: #ff5252;
+}
+.flex-item:nth-child(2n){
+    background-color: #bf5e5e;
+}
+/* ▲ 기본 CSS (css/07-01-flex-basic.css) · ▼ 이 예제 */
+.flex-container{
+    display:flex;
+    flex-wrap:wrap; /* 두 줄 이상이 되어야 align-content 가 동작한다 */
+}
+.ac-flex-start{ align-content:flex-start; }
+.ac-flex-end{ align-content:flex-end; }
+.ac-center{ align-content:center; }
+.ac-space-between{ align-content:space-between; }
+.ac-space-around{ align-content:space-around; }
+.ac-space-evenly{ align-content:space-evenly; }
+.ac-stretch{ align-content:stretch; }
+.note-case{ margin:12px 0 4px; font:bold 14px monospace; }
+</script>
+<script type="text/plain" class="html">
+<p class="note-case">align-content: flex-start</p>
+<div class="flex-container ac-flex-start">
+    <div class="flex-item">item-1</div>
+    <div class="flex-item">item-2</div>
+    <div class="flex-item">item-3</div>
+    <div class="flex-item">item-4</div>
+    <div class="flex-item">item-5</div>
+    <div class="flex-item">item-6</div>
+    <div class="flex-item">item-7</div>
+    <div class="flex-item">item-8</div>
+    <div class="flex-item">item-9</div>
+    <div class="flex-item">item-10</div>
+    <div class="flex-item">item-11</div>
+</div>
+
+<p class="note-case">align-content: flex-end</p>
+<div class="flex-container ac-flex-end">
+    <div class="flex-item">item-1</div>
+    <div class="flex-item">item-2</div>
+    <div class="flex-item">item-3</div>
+    <div class="flex-item">item-4</div>
+    <div class="flex-item">item-5</div>
+    <div class="flex-item">item-6</div>
+    <div class="flex-item">item-7</div>
+    <div class="flex-item">item-8</div>
+    <div class="flex-item">item-9</div>
+    <div class="flex-item">item-10</div>
+    <div class="flex-item">item-11</div>
+</div>
+
+<p class="note-case">align-content: center</p>
+<div class="flex-container ac-center">
+    <div class="flex-item">item-1</div>
+    <div class="flex-item">item-2</div>
+    <div class="flex-item">item-3</div>
+    <div class="flex-item">item-4</div>
+    <div class="flex-item">item-5</div>
+    <div class="flex-item">item-6</div>
+    <div class="flex-item">item-7</div>
+    <div class="flex-item">item-8</div>
+    <div class="flex-item">item-9</div>
+    <div class="flex-item">item-10</div>
+    <div class="flex-item">item-11</div>
+</div>
+
+<p class="note-case">align-content: space-between</p>
+<div class="flex-container ac-space-between">
+    <div class="flex-item">item-1</div>
+    <div class="flex-item">item-2</div>
+    <div class="flex-item">item-3</div>
+    <div class="flex-item">item-4</div>
+    <div class="flex-item">item-5</div>
+    <div class="flex-item">item-6</div>
+    <div class="flex-item">item-7</div>
+    <div class="flex-item">item-8</div>
+    <div class="flex-item">item-9</div>
+    <div class="flex-item">item-10</div>
+    <div class="flex-item">item-11</div>
+</div>
+
+<p class="note-case">align-content: space-around</p>
+<div class="flex-container ac-space-around">
+    <div class="flex-item">item-1</div>
+    <div class="flex-item">item-2</div>
+    <div class="flex-item">item-3</div>
+    <div class="flex-item">item-4</div>
+    <div class="flex-item">item-5</div>
+    <div class="flex-item">item-6</div>
+    <div class="flex-item">item-7</div>
+    <div class="flex-item">item-8</div>
+    <div class="flex-item">item-9</div>
+    <div class="flex-item">item-10</div>
+    <div class="flex-item">item-11</div>
+</div>
+
+<p class="note-case">align-content: space-evenly</p>
+<div class="flex-container ac-space-evenly">
+    <div class="flex-item">item-1</div>
+    <div class="flex-item">item-2</div>
+    <div class="flex-item">item-3</div>
+    <div class="flex-item">item-4</div>
+    <div class="flex-item">item-5</div>
+    <div class="flex-item">item-6</div>
+    <div class="flex-item">item-7</div>
+    <div class="flex-item">item-8</div>
+    <div class="flex-item">item-9</div>
+    <div class="flex-item">item-10</div>
+    <div class="flex-item">item-11</div>
+</div>
+
+<p class="note-case">align-content: stretch</p>
+<div class="flex-container ac-stretch">
+    <div class="flex-item">item-1</div>
+    <div class="flex-item">item-2</div>
+    <div class="flex-item">item-3</div>
+    <div class="flex-item">item-4</div>
+    <div class="flex-item">item-5</div>
+    <div class="flex-item">item-6</div>
+    <div class="flex-item">item-7</div>
+    <div class="flex-item">item-8</div>
+    <div class="flex-item">item-9</div>
+    <div class="flex-item">item-10</div>
+    <div class="flex-item">item-11</div>
+</div>
+</script>
+                    <div class="demo-note">✔ 값마다 3줄 묶음이 교차축(세로)에서 놓이는 자리가 달라진다<br>✔ space 세 값은 justify-content 와 같은 방식, stretch 는 값을 주지 않았을 때와 같다<br>✔ 책에 값 표가 있는지 확인 필요</div>
+                </div>
                 <p>또한 align-items 속성으로 플렉스 아이템을 한 번에 정렬하지 않고 <b>각각</b> 정렬하고 싶을 때는 <b>align-self</b> 속성을 사용하면 된다.</p>
                 <div class="demo stack" data-title="7.1.3 #4 · align-self — 아이템마다 다르게" data-ex="07-01-3-4-align-self">
 <script type="text/plain" class="css">
@@ -758,6 +895,47 @@
 </div>
 </script>
                     <div class="demo-note">✔ item-1 위, item-2 아래, item-3 가운데 — 아이템마다 교차축 위치가 다르다<br>✔ item-4 의 baseline 은 글자 크기가 같아서 item-1(flex-start)과 같은 위치<br>✔ align-self 는 <b>아이템</b>에 준다 → 선택자가 .flex-item:nth-child(n) (5.4.4)<br>✔ 값은 align-items 와 같고, 그 아이템에만 align-items 를 덮어쓴다</div>
+                </div>
+                <div class="demo stack" data-title="(보충) align-self 값 5가지 비교 (stretch 포함)" data-ex="07-01-3-x2-align-self-values">
+<script type="text/plain" class="css">
+.flex-container{
+    width: 300px;
+    height: 200px;
+    background-color: #c4c4c4;
+    border: 1px solid black;
+}
+.flex-item{
+    color : white;
+    background-color: #ff5252;
+}
+.flex-item:nth-child(2n){
+    background-color: #bf5e5e;
+}
+/* ▲ 기본 CSS (css/07-01-flex-basic.css) · ▼ 이 예제 */
+.flex-container{
+    display:flex;
+    align-items:center; /* 비교용 : 컨테이너는 가운데 정렬 → align-self 가 이것을 덮어쓰는지 보기 */
+    width:600px;        /* 아이템 5개가 들어가게 넓힘 (기본 300px) */
+}
+.as-stretch{ align-self:stretch; }
+.as-flex-start{ align-self:flex-start; }
+.as-flex-end{ align-self:flex-end; }
+.as-center{ align-self:center; }
+.as-baseline{ align-self:baseline; }
+.flex-item{ font-size:14px; }
+.note-case{ margin:12px 0 4px; font:bold 14px monospace; }
+</script>
+<script type="text/plain" class="html">
+<div class="flex-container">
+    <div class="flex-item as-stretch">item-1 stretch</div>
+    <div class="flex-item as-flex-start">item-2 flex-start</div>
+    <div class="flex-item as-flex-end">item-3 flex-end</div>
+    <div class="flex-item as-center">item-4 center</div>
+    <div class="flex-item as-baseline">item-5 baseline</div>
+    <div class="flex-item">item-6 (값 없음)</div>
+</div>
+</script>
+                    <div class="demo-note">✔ 컨테이너는 align-items:center, 아이템마다 align-self 로 덮어썼다<br>✔ item-6 은 값이 없어서 컨테이너의 center 를 따른다</div>
                 </div>
                 <div class="callout advice"><b>🧑‍🏫 수코딩의 조언</b>
                     <p>플렉스 박스 레이아웃 속성은 책에 소개한 속성 말고도 <code>flex-basis</code>, <code>flex-grow</code>, <code>flex-shrink</code> 속성이 있지만, 자주 사용하지 않는다. 나머지 속성도 궁금하다면 <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox" target="_blank" rel="noopener">MDN 사이트</a>를 참고하면 된다.</p>

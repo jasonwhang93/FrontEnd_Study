@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5.4.1 표 5-3 링크 가상 클래스 :link · :visited 비교</title>
+    <!--
+        5.4.1 표 5-3 링크 가상 클래스 :link · :visited 비교
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (5장 CSS 선택자 다루기)
+        05-04-pseudo-class-selectors.html 에서 링크로 연결된 예제 페이지 — 표의 모든 값을 한 화면에서 확인하는 값 활용 예제
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 05-04-pseudo-class-selectors.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제 → 가로선 → ✔ 설명 → 책 내용(실행 결과 설명)
+        ※ 예제 CSS 는 책 내용 영역과 섞이지 않도록 예제를 감싼 div(class="cases …") 안에서만 적용되게 썼다.
+    -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        .cases{
+            padding:10px;
+        }
+        .case-name{
+            margin:14px 0 4px 0;
+            font-weight:bold;
+            font-family:monospace;
+        }
+        .cases{
+            font-family:"Malgun Gothic", sans-serif; /* lang 속성이 달라도 같은 글꼴로 보이게 */
+        }
+        .cases .case-name{
+            color:black; /* 상자 제목 */
+        }
+        .cases a{
+            display:block;
+            margin:4px 0;
+        }
+        .case-link a:link{ color:orange; }     /* 한 번도 방문하지 않은 링크 */
+        .case-link a:visited{ color:green; }   /* 한 번이라도 방문한 링크 */
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분, class 이름은 모두 note 로 시작 ▼▼▼ */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        .note-case{
+            margin:10px 0 4px 0;
+            font-weight:bold;
+            font-family:monospace;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <header>
+        📘 5.4 가상 클래스 선택자 사용하기 &gt; 5.4.1 링크 가상 클래스 선택자 &gt; 표 5-3 값 활용 예제<br>
+        (05-04-pseudo-class-selectors.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 05-04-pseudo-class-selectors.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>링크 가상 클래스 선택자는 a 태그에서 발생할 수 있는 링크 상태를 이용해 선택하는 방법이다.</p>
+        <table class="note-table">
+            <caption>표 5-3 링크 가상 클래스 선택자</caption>
+            <thead><tr><th>선택자</th><th>설명</th></tr></thead>
+            <tbody>
+                <tr><td>:link</td><td>한 번도 방문하지 않은 링크일 때 선택한다.</td></tr>
+                <tr><td>:visited</td><td>한 번이라도 방문한 적이 있는 링크일 때 선택한다.</td></tr>
+            </tbody>
+        </table>
+        <p class="note-callout">TIP : 예제 코드를 실행했을 때 링크 색상이 전부 초록색으로 보인다면 한 번이라도 방문한 적이 있는 링크이다. 웹 브라우저는 사용자의 방문 기록을 웹 브라우저에서 저장한다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <div class="cases case-link">
+        <p class="case-name">a:link (주황) / a:visited (초록)</p>
+        <a href="#never-visited-link-5-4-1">:link → 이 주소(#never-visited-…)는 아직 간 적이 없어서 주황</a>
+        <a href="05-04-1-t3-link-pseudo-classes.html">:visited → 지금 보고 있는 이 페이지 주소라서 이미 방문한 링크 → 초록</a>
+    </div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <p>✔ 주황 링크 : 방문 기록에 없는 주소 → :link</p>
+        <p>✔ 초록 링크 : 지금 이 페이지의 주소 → 방금 방문했으므로 :visited (처음 열었을 때 주황이면 새로 고침 한 번)</p>
+        <p>✔ 주황 링크를 한 번 누른 뒤 새로 고침하면 그 링크도 초록으로 바뀐다 (방문 기록에 저장됨 — 책의 TIP)</p>
+        <p>✔ :visited 에는 개인정보 보호 때문에 color 같은 일부 속성만 적용된다 (보충)</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 실행 결과</h3>
+        <p>[보충] 방문 기록을 지우면(크롬 설정 → 인터넷 사용 기록 삭제) 다시 주황으로 돌아간다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
+</body>
+</html>

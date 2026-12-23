@@ -202,6 +202,74 @@ a[href$=".pdf"]{ color:brown; }   /* .pdf로 끝 */
 <a href="http://example.com">둘 다 아님 → 기본 링크색</a>
 </script>
                 </div>
+                <div class="demo stack" data-title="표 5-1 값 활용 · 문자열 속성 선택자 5가지 비교 (보충)" data-src="../part2-css/ch05-css-selectors/examples/05-01-6-t1-string-attribute-selectors.html">
+<script type="text/plain" class="css">
+.cases{
+    padding:10px;
+}
+.case-name{
+    margin:14px 0 4px 0;
+    font-weight:bold;
+    font-family:monospace;
+}
+.cases{
+    font-family:"Malgun Gothic", sans-serif; /* lang 속성이 달라도 같은 글꼴로 보이게 */
+}
+.cases .case-name{
+    color:black; /* 상자 제목 */
+}
+.cases p, .cases a{
+    display:block;
+    margin:3px 0;
+    color:#888;
+}
+/* ① ~= : title 속성값을 띄어쓰기로 나눈 "단어" 중에 sale 이 있으면 */
+.case-tilde p[title~="sale"]{ color:red; font-weight:bold; }
+/* ② |= : lang 속성값이 en 이거나 en- 으로 시작하면 */
+.case-bar p[lang|="en"]{ color:blue; font-weight:bold; }
+/* ③ ^= : href 속성값이 https 로 시작하면 */
+.case-start a[href^="https"]{ color:green; font-weight:bold; }
+/* ④ $= : href 속성값이 .pdf 로 끝나면 */
+.case-end a[href$=".pdf"]{ color:brown; font-weight:bold; }
+/* ⑤ *= : href 속성값 어딘가에 naver 가 들어 있으면 */
+.case-star a[href*="naver"]{ color:purple; font-weight:bold; }
+</script>
+<script type="text/plain" class="html">
+<div class="cases">
+    <div class="case-tilde">
+        <p class="case-name">① p[title~="sale"] — 단어 기준 포함</p>
+        <p title="spring sale">✔ title="spring sale" → 단어 "sale" 이 있음</p>
+        <p title="sale">✔ title="sale" → 값 전체가 단어 "sale"</p>
+        <p title="presale">✘ title="presale" → "sale" 이 단어가 아니라 단어의 일부</p>
+        <p title="sales">✘ title="sales" → 단어가 "sales" (sale 과 다름)</p>
+    </div>
+    <div class="case-bar">
+        <p class="case-name">② p[lang|="en"] — 같거나 en- 으로 시작</p>
+        <p lang="en">✔ lang="en" → 값이 en 과 같음</p>
+        <p lang="en-US">✔ lang="en-US" → en- (하이픈)으로 시작</p>
+        <p lang="english">✘ lang="english" → en 으로 시작하지만 하이픈이 없음</p>
+        <p lang="ko">✘ lang="ko"</p>
+    </div>
+    <div class="case-start">
+        <p class="case-name">③ a[href^="https"] — 시작</p>
+        <a href="https://www.naver.com">✔ href="https://www.naver.com" → https 로 시작</a>
+        <a href="http://example.com">✘ href="http://example.com" → http 로 시작 (s 가 없음)</a>
+    </div>
+    <div class="case-end">
+        <p class="case-name">④ a[href$=".pdf"] — 끝</p>
+        <a href="guide.pdf">✔ href="guide.pdf" → .pdf 로 끝남</a>
+        <a href="guide.pdf.html">✘ href="guide.pdf.html" → .pdf 가 중간에 있고 .html 로 끝남</a>
+    </div>
+    <div class="case-star">
+        <p class="case-name">⑤ a[href*="naver"] — 전체 값 기준 포함</p>
+        <a href="https://www.naver.com">✔ href="https://www.naver.com" → naver 가 들어 있음</a>
+        <a href="https://map.naver.com">✔ href="https://map.naver.com" → 어디에 있든 들어 있으면 선택</a>
+        <a href="https://www.google.com">✘ href="https://www.google.com"</a>
+    </div>
+</div>
+</script>
+                    <div class="demo-note">✔ 굵은 색 글자가 선택된 요소, 회색은 선택되지 않은 요소<br>✔ ~= 는 띄어쓰기로 나눈 "단어"가 같아야 하고, *= 는 글자가 어디든 들어 있으면 된다 (presale)<br>✔ |= 는 lang 속성(en, en-US)처럼 하이픈으로 나뉜 값에 쓴다</div>
+                </div>
                 <div class="callout"><b>💡 TIP</b><p>자세한 내용은 MDN의 <a href="https://developer.mozilla.org/ko/docs/Web/CSS/Reference/Selectors/Attribute_selectors" target="_blank" rel="noopener">Attribute selectors</a> 문서에서 확인할 수 있다.</p></div>
             </article>
 
@@ -417,6 +485,57 @@ h5 ~ h6{
                         <tr><td><code>::after</code></td><td class="wrap">콘텐츠 <b>뒤</b>의 공간을 선택한다</td></tr>
                     </tbody>
                 </table></div>
+                <div class="demo stack" data-title="표 5-2 값 활용 · ::before · ::after 비교" data-src="../part2-css/ch05-css-selectors/examples/05-03-0-t2-pseudo-elements.html">
+<script type="text/plain" class="css">
+.cases{
+    padding:10px;
+}
+.case-name{
+    margin:14px 0 4px 0;
+    font-weight:bold;
+    font-family:monospace;
+}
+.cases{
+    font-family:"Malgun Gothic", sans-serif; /* lang 속성이 달라도 같은 글꼴로 보이게 */
+}
+.cases .case-name{
+    color:black; /* 상자 제목 */
+}
+/* ① ::before 만 */
+.case-before p::before{ content:'<before>'; color:red; }
+/* ② ::after 만 */
+.case-after p::after{ content:'<after>'; color:blue; }
+/* ③ 둘 다 (책 예제 + Note 의 color) */
+.case-both p::before{ content:'<before>'; color:red; }
+.case-both p::after{ content:'<after>'; color:blue; }
+/* ④ 응용 (보충) : 아이콘처럼 쓰기 */
+.case-use p::before{ content:'✔ '; color:green; }
+.case-use p::after{ content:' (필수)'; color:#888; font-size:12px; }
+</script>
+<script type="text/plain" class="html">
+<div class="cases">
+    <div class="case-before">
+        <div class="case-name">① p::before — 콘텐츠 앞</div>
+        <p>문장, 코드</p>
+    </div>
+    <div class="case-after">
+        <div class="case-name">② p::after — 콘텐츠 뒤</div>
+        <p>문장, 코드</p>
+    </div>
+    <div class="case-both">
+        <div class="case-name">③ p::before + p::after — 앞과 뒤 (책 예제)</div>
+        <p>문장, 코드</p>
+    </div>
+    <div class="case-use">
+        <div class="case-name">④ 응용 (보충) — 목록 앞에 기호, 뒤에 안내 붙이기</div>
+        <p>이름</p>
+        <p>이메일</p>
+    </div>
+</div>
+</script>
+                    <div class="demo-note">✔ ::before 는 콘텐츠 앞, ::after 는 콘텐츠 뒤 — 요소 안쪽의 처음과 끝<br>✔ content 로 넣은 글자도 color · font-size 를 함께 쓸 수 있다</div>
+                </div>
+
                 <p><code>content</code> 속성은 <b>::before와 ::after에서만 쓰는 속성</b>으로, 새로운 콘텐츠를 만들거나 추가한다.</p>
                 <div class="demo" data-title="p::before / p::after 로 앞뒤에 글자 추가">
 <script type="text/plain" class="css">
@@ -494,6 +613,39 @@ p::after{ content:'<after>'; }
                         <tr><td><code>:visited</code></td><td class="wrap">한 번이라도 방문한 적이 있는 링크일 때 선택</td></tr>
                     </tbody>
                 </table></div>
+                <div class="demo stack" data-title="표 5-3 값 활용 · :link · :visited 비교" data-src="../part2-css/ch05-css-selectors/examples/05-04-1-t3-link-pseudo-classes.html">
+<script type="text/plain" class="css">
+.cases{
+    padding:10px;
+}
+.case-name{
+    margin:14px 0 4px 0;
+    font-weight:bold;
+    font-family:monospace;
+}
+.cases{
+    font-family:"Malgun Gothic", sans-serif; /* lang 속성이 달라도 같은 글꼴로 보이게 */
+}
+.cases .case-name{
+    color:black; /* 상자 제목 */
+}
+.cases a{
+    display:block;
+    margin:4px 0;
+}
+.case-link a:link{ color:orange; }     /* 한 번도 방문하지 않은 링크 */
+.case-link a:visited{ color:green; }   /* 한 번이라도 방문한 링크 */
+</script>
+<script type="text/plain" class="html">
+<div class="cases case-link">
+    <p class="case-name">a:link (주황) / a:visited (초록)</p>
+    <a href="#never-visited-link-5-4-1">:link → 이 주소(#never-visited-…)는 아직 간 적이 없어서 주황</a>
+    <a href="05-04-1-t3-link-pseudo-classes.html">:visited → 지금 보고 있는 이 페이지 주소라서 이미 방문한 링크 → 초록</a>
+</div>
+</script>
+                    <div class="demo-note">✔ 방문 기록에 없는 주소는 주황(:link), 방문한 주소는 초록(:visited)<br>✔ 이 정리 페이지 안의 결과 화면에서는 두 링크 모두 주황일 수 있다 → 원본 예제를 열어 확인</div>
+                </div>
+
                 <div class="demo" data-title="a:link (주황) / a:visited (초록)">
 <script type="text/plain" class="css">
 a:link{
@@ -522,6 +674,46 @@ a:visited{
                         <tr><td><code>:active</code></td><td class="wrap">요소를 마우스로 <b>클릭하고 있는 동안</b> 선택</td></tr>
                     </tbody>
                 </table></div>
+                <div class="demo stack" data-title="표 5-4 값 활용 · :hover · :active 비교" data-src="../part2-css/ch05-css-selectors/examples/05-04-2-t4-dynamic-pseudo-classes.html">
+<script type="text/plain" class="css">
+.cases{
+    padding:10px;
+}
+.case-name{
+    margin:14px 0 4px 0;
+    font-weight:bold;
+    font-family:monospace;
+}
+.cases{
+    font-family:"Malgun Gothic", sans-serif; /* lang 속성이 달라도 같은 글꼴로 보이게 */
+}
+.cases .case-name{
+    color:black; /* 상자 제목 */
+}
+.case-dyn .box{
+    display:inline-block;
+    width:200px;
+    margin:5px;
+    padding:15px;
+    border:2px solid #999;
+    text-align:center;
+}
+.case-dyn .hover:hover{ color:white; background-color:red; }     /* 마우스를 올리면 */
+.case-dyn .active:active{ color:white; background-color:blue; }  /* 누르고 있는 동안 */
+.case-dyn .both:hover{ background-color:#ffd6d6; }               /* 올리면 연분홍 */
+.case-dyn .both:active{ background-color:#c7d7ff; }              /* 누르면 연파랑 */
+</script>
+<script type="text/plain" class="html">
+<div class="cases case-dyn">
+    <p class="case-name">마우스를 올려 보고, 눌러 보자</p>
+    <div class="box hover">:hover<br>올리면 빨강</div>
+    <div class="box active">:active<br>누르고 있으면 파랑</div>
+    <div class="box both">:hover + :active<br>올리면 연분홍, 누르면 연파랑</div>
+</div>
+</script>
+                    <div class="demo-note">✔ 마우스를 올려 보고(:hover) 눌러 보자(:active)<br>✔ 세 번째 상자는 누르는 순간 :hover 와 :active 가 함께 맞아서, 나중에 쓴 :active 가 이긴다</div>
+                </div>
+
                 <div class="demo" data-title="p:hover (올리면 빨강) / button:active (누르는 동안 파랑)">
 <script type="text/plain" class="css">
 p:hover{
@@ -551,6 +743,51 @@ button:active{
                         <tr><td><code>:enabled</code></td><td class="wrap">상호작용 요소가 <b>활성화</b> 상태면(disabled 속성이 없으면) 선택</td></tr>
                     </tbody>
                 </table></div>
+                <div class="demo stack" data-title="표 5-5 값 활용 · 입력 요소 가상 클래스 4가지" data-src="../part2-css/ch05-css-selectors/examples/05-04-3-t5-input-pseudo-classes.html">
+<script type="text/plain" class="css">
+.cases{
+    padding:10px;
+}
+.case-name{
+    margin:14px 0 4px 0;
+    font-weight:bold;
+    font-family:monospace;
+}
+.cases{
+    font-family:"Malgun Gothic", sans-serif; /* lang 속성이 달라도 같은 글꼴로 보이게 */
+}
+.cases .case-name{
+    color:black; /* 상자 제목 */
+}
+.case-input input:focus{ color:red; outline:2px solid red; }          /* 커서가 들어가면 */
+.case-input input:checked + label{ color:blue; font-weight:bold; }    /* 체크하면 바로 옆 label */
+.case-input .group-de input:disabled,
+.case-input .group-de button:disabled{ background-color:#ccc; }       /* 비활성화 */
+.case-input .group-de input:enabled,
+.case-input .group-de button:enabled{ background-color:#ffe08a; }     /* 활성화 */
+</script>
+<script type="text/plain" class="html">
+<div class="cases case-input">
+    <p class="case-name">① :focus — 입력칸을 눌러 글자를 입력해 보자 (처음에는 첫 칸에 커서가 있음)</p>
+    <input type="text" value="커서가 있으면 빨강" autofocus>
+    <input type="text" value="눌러 보세요">
+
+    <p class="case-name">② :checked + label — 체크하면 옆 글자가 파랑</p>
+    <input type="checkbox" id="c1" checked><label for="c1">체크된 상태 (처음부터 checked)</label><br>
+    <input type="checkbox" id="c2"><label for="c2">체크 안 된 상태 — 눌러 보세요</label>
+
+    <div class="group-de">
+        <p class="case-name">③ :disabled (회색) / ④ :enabled (연노랑)</p>
+        <input type="text" value="disabled 입력칸" disabled>
+        <button disabled>disabled 버튼</button><br>
+        <input type="text" value="enabled 입력칸">
+        <button>enabled 버튼</button>
+    </div>
+</div>
+</script>
+                    <div class="demo-note">✔ :focus 빨강 테두리 · :checked + label 파랑 · :disabled 회색 · :enabled 연노랑<br>✔ 체크박스 옆 글자를 꾸밀 때는 인접 형제 선택자 + 를 함께 쓴다</div>
+                </div>
+
                 <div class="callout"><b>💡 TIP · 용어 구분</b>
                     <ul>
                         <li><b>입력 요소</b> — 텍스트를 입력하는 input, textarea 태그로 만든 요소</li>
@@ -615,6 +852,148 @@ input:enabled, button:enabled{
                         <tr><td><code>E:last-of-type</code></td><td class="wrap">부모의 자식 요소 중 <b>마지막으로 등장하는 E</b> 요소를 선택</td></tr>
                     </tbody>
                 </table></div>
+                <div class="demo stack" data-title="표 5-6 값 활용 · 구조적 가상 클래스 8가지를 같은 HTML 에서" data-src="../part2-css/ch05-css-selectors/examples/05-04-4-t6-structural-pseudo-classes.html">
+<script type="text/plain" class="css">
+.cases{
+    padding:10px;
+}
+.case-name{
+    margin:14px 0 4px 0;
+    font-weight:bold;
+    font-family:monospace;
+}
+.cases{
+    font-family:"Malgun Gothic", sans-serif; /* lang 속성이 달라도 같은 글꼴로 보이게 */
+}
+.cases .case-name{
+    color:black; /* 상자 제목 */
+}
+.case-struct{
+    display:inline-block;
+    width:300px;
+    margin:5px;
+    padding:5px 10px;
+    border:1px solid #bbb;
+    vertical-align:top;
+}
+.case-struct h4, .case-struct p, .case-struct span{
+    display:block;
+    margin:2px 0;
+    color:#888;
+    font-size:14px;
+    font-weight:normal;
+}
+.case-box{
+    display:inline-block;
+    width:330px;
+    vertical-align:top;
+}
+.case-box .case-name{ font-size:13px; }
+.s1 p:first-child{ color:red; font-weight:bold; }
+.s2 p:last-child{ color:red; font-weight:bold; }
+.s3 p:nth-child(2){ color:red; font-weight:bold; }
+.s4 p:nth-last-child(2){ color:red; font-weight:bold; }
+.s5 p:nth-of-type(2){ color:red; font-weight:bold; }
+.s6 p:nth-last-of-type(2){ color:red; font-weight:bold; }
+.s7 p:first-of-type{ color:red; font-weight:bold; }
+.s8 p:last-of-type{ color:red; font-weight:bold; }
+</script>
+<script type="text/plain" class="html">
+<div class="cases">
+    <p>아래 8개 상자 안의 자식은 모두 같다 (h4 · p · p · span · p · p). 빨간 글자가 그 선택자에 선택된 요소.</p>
+    <div class="case-box">
+        <p class="case-name">1) p:first-child — p 가 1번째 자식이 아니라서 선택 없음 (1번째 자식은 h4)</p>
+        <div class="case-struct s1">
+            <h4>h4 (1번째 자식)</h4>
+            <p>p (2번째 자식 · p 중 1번째)</p>
+            <p>p (3번째 자식 · p 중 2번째)</p>
+            <span>span (4번째 자식)</span>
+            <p>p (5번째 자식 · p 중 3번째)</p>
+            <p>p (6번째 자식 · p 중 4번째 · 마지막 자식)</p>
+        </div>
+    </div>
+    <div class="case-box">
+        <p class="case-name">2) p:last-child — 6번째(마지막) 자식이 p 라서 선택</p>
+        <div class="case-struct s2">
+            <h4>h4 (1번째 자식)</h4>
+            <p>p (2번째 자식 · p 중 1번째)</p>
+            <p>p (3번째 자식 · p 중 2번째)</p>
+            <span>span (4번째 자식)</span>
+            <p>p (5번째 자식 · p 중 3번째)</p>
+            <p>p (6번째 자식 · p 중 4번째 · 마지막 자식)</p>
+        </div>
+    </div>
+    <div class="case-box">
+        <p class="case-name">3) p:nth-child(2) — 2번째 자식이 p 라서 선택</p>
+        <div class="case-struct s3">
+            <h4>h4 (1번째 자식)</h4>
+            <p>p (2번째 자식 · p 중 1번째)</p>
+            <p>p (3번째 자식 · p 중 2번째)</p>
+            <span>span (4번째 자식)</span>
+            <p>p (5번째 자식 · p 중 3번째)</p>
+            <p>p (6번째 자식 · p 중 4번째 · 마지막 자식)</p>
+        </div>
+    </div>
+    <div class="case-box">
+        <p class="case-name">4) p:nth-last-child(2) — 끝에서 2번째 자식은 5번째 p</p>
+        <div class="case-struct s4">
+            <h4>h4 (1번째 자식)</h4>
+            <p>p (2번째 자식 · p 중 1번째)</p>
+            <p>p (3번째 자식 · p 중 2번째)</p>
+            <span>span (4번째 자식)</span>
+            <p>p (5번째 자식 · p 중 3번째)</p>
+            <p>p (6번째 자식 · p 중 4번째 · 마지막 자식)</p>
+        </div>
+    </div>
+    <div class="case-box">
+        <p class="case-name">5) p:nth-of-type(2) — p 들 중 2번째 = 3번째 자식</p>
+        <div class="case-struct s5">
+            <h4>h4 (1번째 자식)</h4>
+            <p>p (2번째 자식 · p 중 1번째)</p>
+            <p>p (3번째 자식 · p 중 2번째)</p>
+            <span>span (4번째 자식)</span>
+            <p>p (5번째 자식 · p 중 3번째)</p>
+            <p>p (6번째 자식 · p 중 4번째 · 마지막 자식)</p>
+        </div>
+    </div>
+    <div class="case-box">
+        <p class="case-name">6) p:nth-last-of-type(2) — p 들 중 끝에서 2번째 = 5번째 자식</p>
+        <div class="case-struct s6">
+            <h4>h4 (1번째 자식)</h4>
+            <p>p (2번째 자식 · p 중 1번째)</p>
+            <p>p (3번째 자식 · p 중 2번째)</p>
+            <span>span (4번째 자식)</span>
+            <p>p (5번째 자식 · p 중 3번째)</p>
+            <p>p (6번째 자식 · p 중 4번째 · 마지막 자식)</p>
+        </div>
+    </div>
+    <div class="case-box">
+        <p class="case-name">7) p:first-of-type — p 들 중 처음 = 2번째 자식</p>
+        <div class="case-struct s7">
+            <h4>h4 (1번째 자식)</h4>
+            <p>p (2번째 자식 · p 중 1번째)</p>
+            <p>p (3번째 자식 · p 중 2번째)</p>
+            <span>span (4번째 자식)</span>
+            <p>p (5번째 자식 · p 중 3번째)</p>
+            <p>p (6번째 자식 · p 중 4번째 · 마지막 자식)</p>
+        </div>
+    </div>
+    <div class="case-box">
+        <p class="case-name">8) p:last-of-type — p 들 중 마지막 = 6번째 자식</p>
+        <div class="case-struct s8">
+            <h4>h4 (1번째 자식)</h4>
+            <p>p (2번째 자식 · p 중 1번째)</p>
+            <p>p (3번째 자식 · p 중 2번째)</p>
+            <span>span (4번째 자식)</span>
+            <p>p (5번째 자식 · p 중 3번째)</p>
+            <p>p (6번째 자식 · p 중 4번째 · 마지막 자식)</p>
+        </div>
+    </div>
+</div>
+</script>
+                    <div class="demo-note">✔ -child 는 모든 자식 중 몇 번째, -of-type 은 같은 태그(p) 중 몇 번째<br>✔ p:first-child 는 1번째 자식이 h4 라서 아무것도 고르지 않는다</div>
+                </div>
+
                 <div class="callout mine"><b>✍️ 내가 이해한 점 · first-child의 정확한 의미</b>
                     <p><code>E:first-child</code>는 "E의 첫 번째 자식"이 아니라 <b>"자기 부모의 첫 번째 자식인 E"</b>를 선택한다. 예) <code>li:first-child</code> → ul의 자식 중 첫 번째가 li이면 그 li.</p>
                     <p><code>-child</code> 선택자는 모두 <b>"E 자신이 부모의 몇 번째 자식인가"</b>를 기준으로 판단한다.</p>

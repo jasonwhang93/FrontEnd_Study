@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5.1.6 표 5-1 문자열 속성 선택자 5가지 비교</title>
+    <!--
+        5.1.6 표 5-1 문자열 속성 선택자 5가지 비교
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (5장 CSS 선택자 다루기)
+        05-01-basic-selectors.html 에서 링크로 연결된 예제 페이지 — 표의 모든 값을 한 화면에서 확인하는 값 활용 예제
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 05-01-basic-selectors.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제 → 가로선 → ✔ 설명 → 책 내용(실행 결과 설명)
+        ※ 예제 CSS 는 책 내용 영역과 섞이지 않도록 예제를 감싼 div(class="cases …") 안에서만 적용되게 썼다.
+    -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        .cases{
+            padding:10px;
+        }
+        .case-name{
+            margin:14px 0 4px 0;
+            font-weight:bold;
+            font-family:monospace;
+        }
+        .cases{
+            font-family:"Malgun Gothic", sans-serif; /* lang 속성이 달라도 같은 글꼴로 보이게 */
+        }
+        .cases .case-name{
+            color:black; /* 상자 제목 */
+        }
+        .cases p, .cases a{
+            display:block;
+            margin:3px 0;
+            color:#888;
+        }
+        /* ① ~= : title 속성값을 띄어쓰기로 나눈 "단어" 중에 sale 이 있으면 */
+        .case-tilde p[title~="sale"]{ color:red; font-weight:bold; }
+        /* ② |= : lang 속성값이 en 이거나 en- 으로 시작하면 */
+        .case-bar p[lang|="en"]{ color:blue; font-weight:bold; }
+        /* ③ ^= : href 속성값이 https 로 시작하면 */
+        .case-start a[href^="https"]{ color:green; font-weight:bold; }
+        /* ④ $= : href 속성값이 .pdf 로 끝나면 */
+        .case-end a[href$=".pdf"]{ color:brown; font-weight:bold; }
+        /* ⑤ *= : href 속성값 어딘가에 naver 가 들어 있으면 */
+        .case-star a[href*="naver"]{ color:purple; font-weight:bold; }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분, class 이름은 모두 note 로 시작 ▼▼▼ */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        .note-case{
+            margin:10px 0 4px 0;
+            font-weight:bold;
+            font-family:monospace;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <header>
+        📘 5.1 기본 선택자 사용하기 &gt; 5.1.6 문자열 속성 선택자 &gt; 표 5-1 값 활용 예제<br>
+        (05-01-basic-selectors.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 05-01-basic-selectors.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>문자열 속성 선택자는 태그가 가진 속성값이 특정한 문자열과 일치하는 요소를 선택자로 지정하는 방법이다.<br>기본 원리는 기본 속성 선택자와 비슷하지만 선택 방법이 조금 다르다.<br>다만, 기본 속성 선택자와 다르게 많이 사용되지 않아서 이 책에서는 자세히 언급하지 않는다.</p>
+        <table class="note-table">
+            <caption>표 5-1 문자열 속성 선택자 형식</caption>
+            <thead><tr><th>형식</th><th>설명</th></tr></thead>
+            <tbody>
+                <tr><td>[속성~=문자열]</td><td>속성값에 문자열이 포함되어 있으면 선택한다(단어 기준).</td></tr>
+                <tr><td>[속성|=문자열]</td><td>속성값이 문자열과 같거나 문자열-(하이픈)으로 시작하면 선택한다.</td></tr>
+                <tr><td>[속성^=문자열]</td><td>속성값이 문자열로 시작하면 선택한다.</td></tr>
+                <tr><td>[속성$=문자열]</td><td>속성값이 문자열로 끝나면 선택한다.</td></tr>
+                <tr><td>[속성*=문자열]</td><td>속성값에 문자열이 포함되면 선택한다(전체 값 기준).</td></tr>
+            </tbody>
+        </table>
+        <p class="note-callout">TIP : 문자열 속성 선택자는 MDN 사이트(https://developer.mozilla.org/ko/docs/Web/CSS/Reference/Selectors/Attribute_selectors)에서 자세한 정보를 확인할 수 있다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <div class="cases">
+        <div class="case-tilde">
+            <p class="case-name">① p[title~="sale"] — 단어 기준 포함</p>
+            <p title="spring sale">✔ title="spring sale" → 단어 "sale" 이 있음</p>
+            <p title="sale">✔ title="sale" → 값 전체가 단어 "sale"</p>
+            <p title="presale">✘ title="presale" → "sale" 이 단어가 아니라 단어의 일부</p>
+            <p title="sales">✘ title="sales" → 단어가 "sales" (sale 과 다름)</p>
+        </div>
+        <div class="case-bar">
+            <p class="case-name">② p[lang|="en"] — 같거나 en- 으로 시작</p>
+            <p lang="en">✔ lang="en" → 값이 en 과 같음</p>
+            <p lang="en-US">✔ lang="en-US" → en- (하이픈)으로 시작</p>
+            <p lang="english">✘ lang="english" → en 으로 시작하지만 하이픈이 없음</p>
+            <p lang="ko">✘ lang="ko"</p>
+        </div>
+        <div class="case-start">
+            <p class="case-name">③ a[href^="https"] — 시작</p>
+            <a href="https://www.naver.com">✔ href="https://www.naver.com" → https 로 시작</a>
+            <a href="http://example.com">✘ href="http://example.com" → http 로 시작 (s 가 없음)</a>
+        </div>
+        <div class="case-end">
+            <p class="case-name">④ a[href$=".pdf"] — 끝</p>
+            <a href="guide.pdf">✔ href="guide.pdf" → .pdf 로 끝남</a>
+            <a href="guide.pdf.html">✘ href="guide.pdf.html" → .pdf 가 중간에 있고 .html 로 끝남</a>
+        </div>
+        <div class="case-star">
+            <p class="case-name">⑤ a[href*="naver"] — 전체 값 기준 포함</p>
+            <a href="https://www.naver.com">✔ href="https://www.naver.com" → naver 가 들어 있음</a>
+            <a href="https://map.naver.com">✔ href="https://map.naver.com" → 어디에 있든 들어 있으면 선택</a>
+            <a href="https://www.google.com">✘ href="https://www.google.com"</a>
+        </div>
+    </div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <p>✔ 굵은 색 글자가 선택된 요소, 회색 글자가 선택되지 않은 요소 (비교용)</p>
+        <p>✔ ~= 와 *= 의 차이 : ~= 는 띄어쓰기로 나눈 "단어"가 같아야 하고, *= 는 글자가 어디에든 들어 있기만 하면 된다 → title="presale" 은 ~= 로는 ✘ , *= 로는 ✔</p>
+        <p>✔ |= 는 주로 lang 속성(언어 코드 en, en-US, ko-KR)처럼 하이픈으로 나뉜 값에 쓴다</p>
+        <p>✔ ^= · $= 는 링크 주소(https 로 시작, .pdf 로 끝)를 고를 때 실무에서 가끔 쓴다 (5.5 조합 예제에서도 사용)</p>
+        <p>✔ 책에는 예제 코드가 없는 표라서 값 5개를 직접 비교하는 예제를 만들었다 (보충)</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 실행 결과</h3>
+        <p>[보충] 책은 이 표의 예제 코드를 싣지 않았다. "이런 문자열 속성 선택자가 있다는 것만 가볍게 보고 넘어가면 된다."</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
+</body>
+</html>

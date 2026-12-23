@@ -78,6 +78,20 @@
         .last-of-type-test p:last-of-type{ /* 부모의 자식 중 마지막으로 등장하는 p (분홍) */
             color:deeppink;
         }
+
+        /* ▼▼▼ [실행결과 그림을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분, class 이름은 fig 로 시작 ▼▼▼ */
+        .fig-shot{
+            margin:10px 0;
+        }
+        .fig-shot img{
+            max-width:100%;
+            border:1px solid #ccc;
+        }
+        .fig-shot figcaption{
+            color:#555;
+            font-size:14px;
+        }
+        /* ▲▲▲ [실행결과 그림을 보여 주기 위한 CSS] 끝 ▲▲▲ */
     </style>
 </head>
 <body>
@@ -112,6 +126,15 @@
             코드를 실행한 웹 브라우저로 한 번이라도 접속한 적이 있다면 방문한 링크(초록색)라고 표시된다.
         -->
 
+        <!-- [표 값 활용 예제] 표 5-3 값 활용 예제 — :link · :visited 비교 -->
+        <p><a href="examples/05-04-1-t3-link-pseudo-classes.html">▶ 예제 열기 : 표 5-3 값 활용 예제 — :link · :visited 비교</a></p>
+        <!-- [화면에 보이는 그림] 위 예제의 실행결과 -->
+        <figure class="fig-shot">
+            <img src="images/05-04-1-t3-link-result.png" alt="방문하지 않은 링크는 주황, 방문한 링크는 초록으로 보이는 실행결과">
+            <figcaption>표 5-3 값 활용 예제 실행결과 — 주황 :link, 초록 :visited</figcaption>
+        </figure>
+
+
         <!-- [예제 코드] -->
         <h3>예제 : a:link (주황) / a:visited (초록)</h3>
         <div class="link-test">
@@ -136,6 +159,15 @@
             :hover 선택자는 요소에 마우스를 올리면 해당 요소가 선택자로 지정되므로
             다음 코드는 p 태그로 작성한 요소에 마우스를 올렸을 때 콘텐츠의 텍스트가 빨간색이 된다.
         -->
+
+        <!-- [표 값 활용 예제] 표 5-4 값 활용 예제 — :hover · :active 비교 -->
+        <p><a href="examples/05-04-2-t4-dynamic-pseudo-classes.html">▶ 예제 열기 : 표 5-4 값 활용 예제 — :hover · :active 비교</a></p>
+        <!-- [화면에 보이는 그림] 위 예제의 실행결과 -->
+        <figure class="fig-shot">
+            <img src="images/05-04-2-t4-dynamic-result.png" alt="첫 번째 상자에 마우스를 올려 빨간 배경이 된 실행결과">
+            <figcaption>표 5-4 값 활용 예제 실행결과 — 첫 번째 상자에 마우스를 올린 순간</figcaption>
+        </figure>
+
 
         <!-- [예제 코드] -->
         <h3>예제 : p:hover (마우스를 올리면 빨강)</h3>
@@ -177,6 +209,15 @@
             그리고 상호작용 요소는 입력 요소와 체크박스를 포함하는 모든 상호작용이 가능한 요소를 의미한다.
             그리고 체크박스는 input 태그의 type 속성값이 checkbox인 요소를 말한다.
         -->
+
+        <!-- [표 값 활용 예제] 표 5-5 값 활용 예제 — :focus · :checked · :disabled · :enabled 비교 -->
+        <p><a href="examples/05-04-3-t5-input-pseudo-classes.html">▶ 예제 열기 : 표 5-5 값 활용 예제 — :focus · :checked · :disabled · :enabled 비교</a></p>
+        <!-- [화면에 보이는 그림] 위 예제의 실행결과 -->
+        <figure class="fig-shot">
+            <img src="images/05-04-3-t5-input-result.png" alt="커서가 있는 입력칸은 빨간 테두리, 체크된 체크박스 옆 글자는 파랑, 비활성화 요소는 회색, 활성화 요소는 연노랑인 실행결과">
+            <figcaption>표 5-5 값 활용 예제 실행결과</figcaption>
+        </figure>
+
 
         <!--
             [책 내용 정리]
@@ -266,6 +307,15 @@
             - "p 중 n번째" : p 태그끼리만 센 순서 → -of-type 선택자의 기준
             - [span] p가 아닌 태그 : -child와 -of-type의 차이를 보여 주려고 끼워 넣은 다른 태그
         -->
+
+        <!-- [표 값 활용 예제] 표 5-6 값 활용 예제 — 구조적 가상 클래스 8가지를 같은 HTML 에서 비교 -->
+        <p><a href="examples/05-04-4-t6-structural-pseudo-classes.html">▶ 예제 열기 : 표 5-6 값 활용 예제 — 구조적 가상 클래스 8가지를 같은 HTML 에서 비교</a></p>
+        <!-- [화면에 보이는 그림] 위 예제의 실행결과 -->
+        <figure class="fig-shot">
+            <img src="images/05-04-4-t6-structural-result.png" alt="같은 자식 구성의 상자 8개에서 선택자마다 선택된 요소가 빨간 글자로 보이는 실행결과">
+            <figcaption>표 5-6 값 활용 예제 실행결과 — 빨간 글자가 선택된 요소</figcaption>
+        </figure>
+
 
         <!--
             [책 내용 정리]

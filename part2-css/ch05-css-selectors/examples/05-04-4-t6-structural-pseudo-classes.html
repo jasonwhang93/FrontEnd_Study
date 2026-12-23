@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5.4.4 표 5-6 구조적 가상 클래스 8가지 비교</title>
+    <!--
+        5.4.4 표 5-6 구조적 가상 클래스 8가지 비교
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (5장 CSS 선택자 다루기)
+        05-04-pseudo-class-selectors.html 에서 링크로 연결된 예제 페이지 — 표의 모든 값을 한 화면에서 확인하는 값 활용 예제
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 05-04-pseudo-class-selectors.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제 → 가로선 → ✔ 설명 → 책 내용(실행 결과 설명)
+        ※ 예제 CSS 는 책 내용 영역과 섞이지 않도록 예제를 감싼 div(class="cases …") 안에서만 적용되게 썼다.
+    -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        .cases{
+            padding:10px;
+        }
+        .case-name{
+            margin:14px 0 4px 0;
+            font-weight:bold;
+            font-family:monospace;
+        }
+        .cases{
+            font-family:"Malgun Gothic", sans-serif; /* lang 속성이 달라도 같은 글꼴로 보이게 */
+        }
+        .cases .case-name{
+            color:black; /* 상자 제목 */
+        }
+        .case-struct{
+            display:inline-block;
+            width:300px;
+            margin:5px;
+            padding:5px 10px;
+            border:1px solid #bbb;
+            vertical-align:top;
+        }
+        .case-struct h4, .case-struct p, .case-struct span{
+            display:block;
+            margin:2px 0;
+            color:#888;
+            font-size:14px;
+            font-weight:normal;
+        }
+        .case-box{
+            display:inline-block;
+            width:330px;
+            vertical-align:top;
+        }
+        .case-box .case-name{ font-size:13px; }
+        .s1 p:first-child{ color:red; font-weight:bold; }
+        .s2 p:last-child{ color:red; font-weight:bold; }
+        .s3 p:nth-child(2){ color:red; font-weight:bold; }
+        .s4 p:nth-last-child(2){ color:red; font-weight:bold; }
+        .s5 p:nth-of-type(2){ color:red; font-weight:bold; }
+        .s6 p:nth-last-of-type(2){ color:red; font-weight:bold; }
+        .s7 p:first-of-type{ color:red; font-weight:bold; }
+        .s8 p:last-of-type{ color:red; font-weight:bold; }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분, class 이름은 모두 note 로 시작 ▼▼▼ */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        .note-case{
+            margin:10px 0 4px 0;
+            font-weight:bold;
+            font-family:monospace;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <header>
+        📘 5.4 가상 클래스 선택자 사용하기 &gt; 5.4.4 구조적 가상 클래스 선택자 &gt; 표 5-6 값 활용 예제<br>
+        (05-04-pseudo-class-selectors.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 05-04-pseudo-class-selectors.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>구조적 가상 클래스 선택자는 HTML 태그의 사용 위치, 다른 태그와의 관계에 따라 요소를 선택하는 방법이다.</p>
+        <table class="note-table">
+            <caption>표 5-6 구조적 가상 클래스 선택자</caption>
+            <thead><tr><th>선택자</th><th>설명</th></tr></thead>
+            <tbody>
+                <tr><td>E:first-child</td><td>E 요소의 첫 번째 자식 요소를 선택자로 지정한다.</td></tr>
+                <tr><td>E:last-child</td><td>E 요소의 마지막 자식 요소를 선택자로 지정한다.</td></tr>
+                <tr><td>E:nth-child(n)</td><td>E 요소가 부모 요소의 자식 요소 중 n번째 순서가 맞으면 선택한다.</td></tr>
+                <tr><td>E:nth-last-child(n)</td><td>E 요소가 부모 요소의 자식 요소 중 마지막에서 n번째 순서가 맞으면 선택한다.</td></tr>
+                <tr><td>E:nth-of-type(n)</td><td>부모 요소의 자식 요소 중 n번째로 등장하는 E 요소를 선택한다.</td></tr>
+                <tr><td>E:nth-last-of-type(n)</td><td>부모 요소의 자식 요소 중 마지막에서 n번째로 등장하는 E 요소를 선택한다.</td></tr>
+                <tr><td>E:first-of-type</td><td>부모 요소의 자식 요소 중 첫 번째로 등장하는 E 요소를 선택한다.</td></tr>
+                <tr><td>E:last-of-type</td><td>부모 요소의 자식 요소 중 마지막으로 등장하는 E 요소를 선택한다.</td></tr>
+            </tbody>
+        </table>
+        <p>[내가 이해한 점] E:first-child는 "E의 첫 번째 자식"이 아니라 "자기 부모의 첫 번째 자식인 E"를 선택한다. -child 선택자는 모두 "E 자신이 부모의 몇 번째 자식인가"를 기준으로 판단한다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <div class="cases">
+        <p>아래 8개 상자 안의 자식은 모두 같다 (h4 · p · p · span · p · p). 빨간 글자가 그 선택자에 선택된 요소.</p>
+        <div class="case-box">
+            <p class="case-name">1) p:first-child — p 가 1번째 자식이 아니라서 선택 없음 (1번째 자식은 h4)</p>
+            <div class="case-struct s1">
+                <h4>h4 (1번째 자식)</h4>
+                <p>p (2번째 자식 · p 중 1번째)</p>
+                <p>p (3번째 자식 · p 중 2번째)</p>
+                <span>span (4번째 자식)</span>
+                <p>p (5번째 자식 · p 중 3번째)</p>
+                <p>p (6번째 자식 · p 중 4번째 · 마지막 자식)</p>
+            </div>
+        </div>
+        <div class="case-box">
+            <p class="case-name">2) p:last-child — 6번째(마지막) 자식이 p 라서 선택</p>
+            <div class="case-struct s2">
+                <h4>h4 (1번째 자식)</h4>
+                <p>p (2번째 자식 · p 중 1번째)</p>
+                <p>p (3번째 자식 · p 중 2번째)</p>
+                <span>span (4번째 자식)</span>
+                <p>p (5번째 자식 · p 중 3번째)</p>
+                <p>p (6번째 자식 · p 중 4번째 · 마지막 자식)</p>
+            </div>
+        </div>
+        <div class="case-box">
+            <p class="case-name">3) p:nth-child(2) — 2번째 자식이 p 라서 선택</p>
+            <div class="case-struct s3">
+                <h4>h4 (1번째 자식)</h4>
+                <p>p (2번째 자식 · p 중 1번째)</p>
+                <p>p (3번째 자식 · p 중 2번째)</p>
+                <span>span (4번째 자식)</span>
+                <p>p (5번째 자식 · p 중 3번째)</p>
+                <p>p (6번째 자식 · p 중 4번째 · 마지막 자식)</p>
+            </div>
+        </div>
+        <div class="case-box">
+            <p class="case-name">4) p:nth-last-child(2) — 끝에서 2번째 자식은 5번째 p</p>
+            <div class="case-struct s4">
+                <h4>h4 (1번째 자식)</h4>
+                <p>p (2번째 자식 · p 중 1번째)</p>
+                <p>p (3번째 자식 · p 중 2번째)</p>
+                <span>span (4번째 자식)</span>
+                <p>p (5번째 자식 · p 중 3번째)</p>
+                <p>p (6번째 자식 · p 중 4번째 · 마지막 자식)</p>
+            </div>
+        </div>
+        <div class="case-box">
+            <p class="case-name">5) p:nth-of-type(2) — p 들 중 2번째 = 3번째 자식</p>
+            <div class="case-struct s5">
+                <h4>h4 (1번째 자식)</h4>
+                <p>p (2번째 자식 · p 중 1번째)</p>
+                <p>p (3번째 자식 · p 중 2번째)</p>
+                <span>span (4번째 자식)</span>
+                <p>p (5번째 자식 · p 중 3번째)</p>
+                <p>p (6번째 자식 · p 중 4번째 · 마지막 자식)</p>
+            </div>
+        </div>
+        <div class="case-box">
+            <p class="case-name">6) p:nth-last-of-type(2) — p 들 중 끝에서 2번째 = 5번째 자식</p>
+            <div class="case-struct s6">
+                <h4>h4 (1번째 자식)</h4>
+                <p>p (2번째 자식 · p 중 1번째)</p>
+                <p>p (3번째 자식 · p 중 2번째)</p>
+                <span>span (4번째 자식)</span>
+                <p>p (5번째 자식 · p 중 3번째)</p>
+                <p>p (6번째 자식 · p 중 4번째 · 마지막 자식)</p>
+            </div>
+        </div>
+        <div class="case-box">
+            <p class="case-name">7) p:first-of-type — p 들 중 처음 = 2번째 자식</p>
+            <div class="case-struct s7">
+                <h4>h4 (1번째 자식)</h4>
+                <p>p (2번째 자식 · p 중 1번째)</p>
+                <p>p (3번째 자식 · p 중 2번째)</p>
+                <span>span (4번째 자식)</span>
+                <p>p (5번째 자식 · p 중 3번째)</p>
+                <p>p (6번째 자식 · p 중 4번째 · 마지막 자식)</p>
+            </div>
+        </div>
+        <div class="case-box">
+            <p class="case-name">8) p:last-of-type — p 들 중 마지막 = 6번째 자식</p>
+            <div class="case-struct s8">
+                <h4>h4 (1번째 자식)</h4>
+                <p>p (2번째 자식 · p 중 1번째)</p>
+                <p>p (3번째 자식 · p 중 2번째)</p>
+                <span>span (4번째 자식)</span>
+                <p>p (5번째 자식 · p 중 3번째)</p>
+                <p>p (6번째 자식 · p 중 4번째 · 마지막 자식)</p>
+            </div>
+        </div>
+    </div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <p>✔ -child 는 "모든 자식" 중 몇 번째인지를 센다 → 1) p:first-child 는 1번째 자식이 h4 라서 아무것도 선택되지 않는다</p>
+        <p>✔ -of-type 은 "같은 태그(p)" 중 몇 번째인지를 센다 → 7) p:first-of-type 은 h4 를 건너뛰고 첫 p 를 고른다</p>
+        <p>✔ 3) nth-child(2) 와 5) nth-of-type(2) 는 숫자가 같아도 다른 요소를 고른다 (2번째 자식 vs p 중 2번째)</p>
+        <p>✔ span 은 p 가 아니라서 -of-type 셈에서 빠지고, -child 셈에는 들어간다</p>
+        <p>✔ 상자마다 class(s1 ~ s8)를 붙여 선택자를 하나씩만 적용했다 (예제끼리 섞이지 않게)</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 실행 결과</h3>
+        <p>[보충] 책의 예제는 선택자 하나씩 따로 보여 준다. 여기서는 같은 HTML 에 8가지를 나란히 적용해 차이를 비교했다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
+</body>
+</html>

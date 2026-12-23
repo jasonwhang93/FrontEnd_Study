@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7.1.3 보충 align-self 속성값 5가지 비교 (stretch 포함)</title>
+    <!--
+        7.1.3 보충 align-self 속성값 5가지 비교 (stretch 포함)
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (7장 효과적인 레이아웃을 위한 CSS 속성 다루기)
+        07-01-flexbox.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 07-01-flexbox.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제 → 가로선 → ✔ 설명 → 책 내용(실행 결과 설명)
+        ※ 기본 스타일(크기 · 색)은 link 로 연결한 css/07-01-flex-basic.css 에 있다.
+    -->
+    <!-- ▼▼▼ [예제 CSS · 외부 스타일 시트] 시작 — 책의 07.01.flex-basic.css ▼▼▼ -->
+    <link rel="stylesheet" href="../css/07-01-flex-basic.css">
+    <!-- ▲▲▲ [예제 CSS · 외부 스타일 시트] 끝 ▲▲▲ -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        .flex-container{
+            display:flex;
+            align-items:center; /* 비교용 : 컨테이너는 가운데 정렬 → align-self 가 이것을 덮어쓰는지 보기 */
+            width:600px;        /* 아이템 5개가 들어가게 넓힘 (기본 300px) */
+        }
+        .as-stretch{ align-self:stretch; }
+        .as-flex-start{ align-self:flex-start; }
+        .as-flex-end{ align-self:flex-end; }
+        .as-center{ align-self:center; }
+        .as-baseline{ align-self:baseline; }
+        .flex-item{ font-size:14px; }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분, class 이름은 모두 note 로 시작 ▼▼▼ */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        .note-case{
+            margin:10px 0 4px 0;
+            font-weight:bold;
+            font-family:monospace;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <header>
+        📘 7.1 플렉스 박스 레이아웃으로 1차원 레이아웃 설계하기 &gt; 7.1.3 플렉스 박스 레이아웃의 정렬 속성 &gt; 보충<br>
+        (07-01-flexbox.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 07-01-flexbox.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>또한, align-items 속성으로 플렉스 아이템을 한 번에 정렬하지 않고 각각 정렬하고 싶을 때는 align-self 속성을 사용하면 된다.</p>
+        <table class="note-table">
+            <caption>(보충) align-self 속성값 — align-items 와 같은 값 (책 대조 필요)</caption>
+            <thead><tr><th>속성값</th><th>설명</th></tr></thead>
+            <tbody>
+                <tr><td>stretch</td><td>교차축 방향으로 늘어난다.</td></tr>
+                <tr><td>flex-start</td><td>교차축의 시작(위)에 놓는다.</td></tr>
+                <tr><td>flex-end</td><td>교차축의 끝(아래)에 놓는다.</td></tr>
+                <tr><td>center</td><td>교차축의 가운데에 놓는다.</td></tr>
+                <tr><td>baseline</td><td>글자 밑줄(baseline)을 다른 baseline 아이템과 맞춘다.</td></tr>
+            </tbody>
+        </table>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <div class="flex-container">
+        <div class="flex-item as-stretch">item-1 stretch</div>
+        <div class="flex-item as-flex-start">item-2 flex-start</div>
+        <div class="flex-item as-flex-end">item-3 flex-end</div>
+        <div class="flex-item as-center">item-4 center</div>
+        <div class="flex-item as-baseline">item-5 baseline</div>
+        <div class="flex-item">item-6 (값 없음)</div>
+    </div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <p>✔ 컨테이너는 align-items:center 인데, align-self 를 준 아이템은 자기 값으로 덮어썼다</p>
+        <p>✔ item-1 stretch : 위에서 아래까지 늘어난다 (7.1.3 #4 에 없던 값)</p>
+        <p>✔ item-2 위 · item-3 아래 · item-4 가운데 · item-5 baseline(글자 밑줄 맞춤)</p>
+        <p>✔ item-6 은 align-self 가 없어서 컨테이너의 align-items:center 를 따른다</p>
+        <p>✔ align-self 는 아이템에 준다 → 선택자가 .as-값 (아이템의 class)</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 실행 결과</h3>
+        <p>[보충] 책의 07.01.align-self.html 은 flex-start · flex-end · center · baseline 4개를 쓴다. 여기서는 stretch 까지 5개를 비교했다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.2.3 보충 font-weight 숫자 표기법 100 ~ 900 모두 비교</title>
+    <!--
+        6.2.3 보충 font-weight 숫자 표기법 100 ~ 900 모두 비교
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (6장 CSS 필수 속성 다루기)
+        06-02-text-properties.html 에서 링크로 연결된 예제 페이지 — 표의 모든 값을 한 화면에서 확인하는 값 활용 예제
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 06-02-text-properties.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제 → 가로선 → ✔ 설명 → 책 내용(실행 결과 설명)
+        ※ 예제 CSS 는 책 내용 영역과 섞이지 않도록 예제를 감싼 div(class="cases …") 안에서만 적용되게 썼다.
+    -->
+    <!-- ▼▼▼ [예제 CSS · head 태그 안] 시작 — 9가지 굵기를 모두 가진 웹 폰트 Noto Sans KR 불러오기 (6.9.1 방법) ▼▼▼ -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap">
+    <!-- ▲▲▲ [예제 CSS · head 태그 안] 끝 ▲▲▲ -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        .cases{
+            padding:10px;
+            /* 시스템 글꼴(맑은 고딕)은 굵기가 3가지뿐이라 100 ~ 900 이 다 구분되지 않는다 → 9가지 굵기가 있는 웹 폰트 사용 */
+            font-family:"Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+            font-size:22px;
+        }
+        .cases p{
+            margin:4px 0;
+        }
+        .w100{ font-weight:100; }
+        .w200{ font-weight:200; }
+        .w300{ font-weight:300; }
+        .w400{ font-weight:400; }  /* = normal */
+        .w500{ font-weight:500; }
+        .w600{ font-weight:600; }
+        .w700{ font-weight:700; }  /* = bold */
+        .w800{ font-weight:800; }
+        .w900{ font-weight:900; }
+        .cases .sys{
+            font-family:"Malgun Gothic", sans-serif; /* ② 비교용 : 시스템 글꼴 */
+        }
+        .cases .case-name{
+            margin-top:14px;
+            font-size:14px;
+            font-weight:bold;
+            font-family:monospace;
+        }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분, class 이름은 모두 note 로 시작 ▼▼▼ */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        .note-case{
+            margin:10px 0 4px 0;
+            font-weight:bold;
+            font-family:monospace;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <header>
+        📘 6.2 텍스트 속성으로 텍스트 꾸미기 &gt; 6.2.3 font-weight 속성 &gt; 숫자 값 활용 예제 (보충)<br>
+        (06-02-text-properties.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 06-02-text-properties.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>font-weight 속성은 텍스트의 굵기를 지정한다. 숫자 표기법과 키워드 표기법이 있다.</p>
+        <p class="note-format">형식 : font-weight:&lt;숫자 표기법&gt;|&lt;키워드 표기법&gt;;</p>
+        <table class="note-table">
+            <caption>font-weight 속성값 (6.2.3)</caption>
+            <thead><tr><th>표기법</th><th>값</th></tr></thead>
+            <tbody>
+                <tr><td>숫자</td><td>100 ~ 900 (100 단위, 100이 가장 얇음)</td></tr>
+                <tr><td>키워드</td><td>normal(= 400), bold(= 700), lighter, bolder (부모 기준)</td></tr>
+            </tbody>
+        </table>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <div class="cases">
+        <p class="case-name">① 웹 폰트 Noto Sans KR (100 ~ 900 모두 있음)</p>
+        <p class="w100">font-weight:100 — 가나다라 ABC abc 123</p>
+        <p class="w200">font-weight:200 — 가나다라 ABC abc 123</p>
+        <p class="w300">font-weight:300 — 가나다라 ABC abc 123</p>
+        <p class="w400">font-weight:400 (normal) — 가나다라 ABC abc 123</p>
+        <p class="w500">font-weight:500 — 가나다라 ABC abc 123</p>
+        <p class="w600">font-weight:600 — 가나다라 ABC abc 123</p>
+        <p class="w700">font-weight:700 (bold) — 가나다라 ABC abc 123</p>
+        <p class="w800">font-weight:800 — 가나다라 ABC abc 123</p>
+        <p class="w900">font-weight:900 — 가나다라 ABC abc 123</p>
+
+        <p class="case-name">② 비교용 : 시스템 글꼴 맑은 고딕</p>
+        <p class="sys w100">font-weight:100 — 가나다라 ABC abc 123</p>
+        <p class="sys w200">font-weight:200 — 가나다라 ABC abc 123</p>
+        <p class="sys w300">font-weight:300 — 가나다라 ABC abc 123</p>
+        <p class="sys w400">font-weight:400 — 가나다라 ABC abc 123</p>
+        <p class="sys w500">font-weight:500 — 가나다라 ABC abc 123</p>
+        <p class="sys w600">font-weight:600 — 가나다라 ABC abc 123</p>
+        <p class="sys w700">font-weight:700 — 가나다라 ABC abc 123</p>
+        <p class="sys w800">font-weight:800 — 가나다라 ABC abc 123</p>
+        <p class="sys w900">font-weight:900 — 가나다라 ABC abc 123</p>
+    </div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <p>✔ ① 100(가장 얇음) → 900(가장 굵음)으로 한 단계씩 굵어진다. 400 = normal, 700 = bold</p>
+        <p>✔ ② 같은 값인데 맑은 고딕은 몇 단계만 달라 보인다 → 글꼴에 그 굵기 파일이 없으면 가장 가까운 굵기로 보여 주기 때문</p>
+        <p>✔ 그래서 6.9 웹 폰트처럼 굵기를 골라 불러올 때는 실제로 쓸 굵기만 고른다 (6.9.1 Poppins 400 · 800)</p>
+        <p>✔ ① 은 인터넷에 연결되어 있어야 웹 폰트가 보인다 (head 의 link 태그)</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 실행 결과</h3>
+        <p>[보충] 책은 100 과 900 두 값만 예제로 보여 준다. 숫자 표기법의 9가지 값을 모두 비교하려고 만든 예제이다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
+</body>
+</html>

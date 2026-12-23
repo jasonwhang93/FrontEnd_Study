@@ -479,6 +479,66 @@ p{
 <p class="bolder">bolder</p>
 </script>
                 </div>
+                <div class="demo stack" data-title="6.2.3 보충 · 숫자 표기법 100 ~ 900 모두 비교" data-ex="06-02-3-x1-font-weight-numbers">
+<script type="text/plain" class="head">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap">
+</script>
+<script type="text/plain" class="css">
+.cases{
+    padding:10px;
+    /* 시스템 글꼴(맑은 고딕)은 굵기가 3가지뿐이라 100 ~ 900 이 다 구분되지 않는다 → 9가지 굵기가 있는 웹 폰트 사용 */
+    font-family:"Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+    font-size:22px;
+}
+.cases p{
+    margin:4px 0;
+}
+.w100{ font-weight:100; }
+.w200{ font-weight:200; }
+.w300{ font-weight:300; }
+.w400{ font-weight:400; }  /* = normal */
+.w500{ font-weight:500; }
+.w600{ font-weight:600; }
+.w700{ font-weight:700; }  /* = bold */
+.w800{ font-weight:800; }
+.w900{ font-weight:900; }
+.cases .sys{
+    font-family:"Malgun Gothic", sans-serif; /* ② 비교용 : 시스템 글꼴 */
+}
+.cases .case-name{
+    margin-top:14px;
+    font-size:14px;
+    font-weight:bold;
+    font-family:monospace;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="cases">
+    <p class="case-name">① 웹 폰트 Noto Sans KR (100 ~ 900 모두 있음)</p>
+    <p class="w100">font-weight:100 — 가나다라 ABC abc 123</p>
+    <p class="w200">font-weight:200 — 가나다라 ABC abc 123</p>
+    <p class="w300">font-weight:300 — 가나다라 ABC abc 123</p>
+    <p class="w400">font-weight:400 (normal) — 가나다라 ABC abc 123</p>
+    <p class="w500">font-weight:500 — 가나다라 ABC abc 123</p>
+    <p class="w600">font-weight:600 — 가나다라 ABC abc 123</p>
+    <p class="w700">font-weight:700 (bold) — 가나다라 ABC abc 123</p>
+    <p class="w800">font-weight:800 — 가나다라 ABC abc 123</p>
+    <p class="w900">font-weight:900 — 가나다라 ABC abc 123</p>
+
+    <p class="case-name">② 비교용 : 시스템 글꼴 맑은 고딕</p>
+    <p class="sys w100">font-weight:100 — 가나다라 ABC abc 123</p>
+    <p class="sys w200">font-weight:200 — 가나다라 ABC abc 123</p>
+    <p class="sys w300">font-weight:300 — 가나다라 ABC abc 123</p>
+    <p class="sys w400">font-weight:400 — 가나다라 ABC abc 123</p>
+    <p class="sys w500">font-weight:500 — 가나다라 ABC abc 123</p>
+    <p class="sys w600">font-weight:600 — 가나다라 ABC abc 123</p>
+    <p class="sys w700">font-weight:700 — 가나다라 ABC abc 123</p>
+    <p class="sys w800">font-weight:800 — 가나다라 ABC abc 123</p>
+    <p class="sys w900">font-weight:900 — 가나다라 ABC abc 123</p>
+</div>
+</script>
+                    <div class="demo-note">✔ ① 웹 폰트 Noto Sans KR 은 9가지 굵기가 모두 있어서 한 단계씩 굵어진다 (인터넷 연결 필요)<br>✔ ② 맑은 고딕은 굵기 파일이 몇 개뿐이라 몇 단계만 달라 보인다 → 가장 가까운 굵기로 표시</div>
+                </div>
                 <p>lighter와 bolder는 <b>부모 요소의 굵기를 기준</b>으로 한 상대값이다. 실무에서는 <mark>normal과 bold</mark>를 주로 쓴다.</p>
             </article>
 

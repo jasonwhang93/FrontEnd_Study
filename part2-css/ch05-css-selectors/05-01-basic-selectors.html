@@ -38,6 +38,20 @@
         a[target="_blank"]{
             color:brown;
         }
+
+        /* ▼▼▼ [실행결과 그림을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분, class 이름은 fig 로 시작 ▼▼▼ */
+        .fig-shot{
+            margin:10px 0;
+        }
+        .fig-shot img{
+            max-width:100%;
+            border:1px solid #ccc;
+        }
+        .fig-shot figcaption{
+            color:#555;
+            font-size:14px;
+        }
+        /* ▲▲▲ [실행결과 그림을 보여 주기 위한 CSS] 끝 ▲▲▲ */
     </style>
 </head>
 <body>
@@ -232,6 +246,15 @@
             형식 4) [속성$=문자열] : 속성값이 문자열로 끝나면 선택한다.
             형식 5) [속성*=문자열] : 속성값에 문자열이 포함되면 선택한다(전체 값 기준).
         -->
+
+        <!-- [표 값 활용 예제] 표 5-1 값 활용 예제 — 문자열 속성 선택자 5가지 비교 (책에 없는 예제, 보충) -->
+        <p><a href="examples/05-01-6-t1-string-attribute-selectors.html">▶ 예제 열기 : 표 5-1 값 활용 예제 — 문자열 속성 선택자 5가지 비교 (책에 없는 예제, 보충)</a></p>
+        <!-- [화면에 보이는 그림] 위 예제의 실행결과 -->
+        <figure class="fig-shot">
+            <img src="images/05-01-6-t1-string-attribute-result.png" alt="문자열 속성 선택자 다섯 가지로 선택된 요소는 굵은 색 글자, 선택되지 않은 요소는 회색으로 보이는 실행결과">
+            <figcaption>표 5-1 값 활용 예제 실행결과 — 굵은 색 글자가 선택된 요소, 회색이 선택되지 않은 요소</figcaption>
+        </figure>
+
 
     </section>
 

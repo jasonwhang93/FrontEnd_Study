@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5.4.2 표 5-4 동적 가상 클래스 :hover · :active 비교</title>
+    <!--
+        5.4.2 표 5-4 동적 가상 클래스 :hover · :active 비교
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (5장 CSS 선택자 다루기)
+        05-04-pseudo-class-selectors.html 에서 링크로 연결된 예제 페이지 — 표의 모든 값을 한 화면에서 확인하는 값 활용 예제
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 05-04-pseudo-class-selectors.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제 → 가로선 → ✔ 설명 → 책 내용(실행 결과 설명)
+        ※ 예제 CSS 는 책 내용 영역과 섞이지 않도록 예제를 감싼 div(class="cases …") 안에서만 적용되게 썼다.
+    -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        .cases{
+            padding:10px;
+        }
+        .case-name{
+            margin:14px 0 4px 0;
+            font-weight:bold;
+            font-family:monospace;
+        }
+        .cases{
+            font-family:"Malgun Gothic", sans-serif; /* lang 속성이 달라도 같은 글꼴로 보이게 */
+        }
+        .cases .case-name{
+            color:black; /* 상자 제목 */
+        }
+        .case-dyn .box{
+            display:inline-block;
+            width:200px;
+            margin:5px;
+            padding:15px;
+            border:2px solid #999;
+            text-align:center;
+        }
+        .case-dyn .hover:hover{ color:white; background-color:red; }     /* 마우스를 올리면 */
+        .case-dyn .active:active{ color:white; background-color:blue; }  /* 누르고 있는 동안 */
+        .case-dyn .both:hover{ background-color:#ffd6d6; }               /* 올리면 연분홍 */
+        .case-dyn .both:active{ background-color:#c7d7ff; }              /* 누르면 연파랑 */
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분, class 이름은 모두 note 로 시작 ▼▼▼ */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        .note-case{
+            margin:10px 0 4px 0;
+            font-weight:bold;
+            font-family:monospace;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <header>
+        📘 5.4 가상 클래스 선택자 사용하기 &gt; 5.4.2 동적 가상 클래스 선택자 &gt; 표 5-4 값 활용 예제<br>
+        (05-04-pseudo-class-selectors.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 05-04-pseudo-class-selectors.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>동적 가상 클래스 선택자는 사용자의 어떤 행동에 따라 동적으로 변하는 상태를 이용해 선택자를 지정하는 방법이다. 대표적으로 두 가지 동적 상태가 있다.</p>
+        <table class="note-table">
+            <caption>표 5-4 동적 가상 클래스 선택자</caption>
+            <thead><tr><th>선택자</th><th>설명</th></tr></thead>
+            <tbody>
+                <tr><td>:hover</td><td>요소에 마우스를 올리면 해당 태그가 선택자로 지정된다.</td></tr>
+                <tr><td>:active</td><td>요소를 마우스로 클릭하고 있는 동안 해당 태그가 선택자로 지정된다.</td></tr>
+            </tbody>
+        </table>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <div class="cases case-dyn">
+        <p class="case-name">마우스를 올려 보고, 눌러 보자</p>
+        <div class="box hover">:hover<br>올리면 빨강</div>
+        <div class="box active">:active<br>누르고 있으면 파랑</div>
+        <div class="box both">:hover + :active<br>올리면 연분홍, 누르면 연파랑</div>
+    </div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <p>✔ :hover 는 마우스가 요소 위에 "있는 동안", :active 는 마우스 버튼을 "누르고 있는 동안"만 적용된다</p>
+        <p>✔ 세 번째 상자 : 누르는 순간에는 마우스도 올라가 있으므로 :hover 와 :active 가 함께 맞는다 → 나중에 쓴 :active 규칙이 이긴다 (6.1.2 같은 점수면 나중에 쓴 것)</p>
+        <p>✔ 실무에서는 버튼 · 링크 · 카드에 :hover 를 가장 많이 쓴다 (6.6 전환 효과와 함께)</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 실행 결과</h3>
+        <p>[보충] 그림(실행결과 이미지)은 첫 번째 상자에 마우스를 올린 순간을 찍은 것이다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
+</body>
+</html>

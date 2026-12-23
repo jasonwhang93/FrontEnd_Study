@@ -72,6 +72,20 @@
         .fig15-t1{ left:275px; top:21px; }
         .fig15-t2{ left:275px; top:60px; }
         .fig15-t3{ left:275px; top:101px; }
+
+        /* ▼▼▼ [실행결과 그림을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분, class 이름은 fig 로 시작 ▼▼▼ */
+        .fig-shot{
+            margin:10px 0;
+        }
+        .fig-shot img{
+            max-width:100%;
+            border:1px solid #ccc;
+        }
+        .fig-shot figcaption{
+            color:#555;
+            font-size:14px;
+        }
+        /* ▲▲▲ [실행결과 그림을 보여 주기 위한 CSS] 끝 ▲▲▲ */
     </style>
 </head>
 <body>
@@ -213,6 +227,14 @@
             }
         -->
         <p><a href="examples/06-02-3-2-font-weight-keyword.html">▶ 예제 열기 : 6.2.3 #2 키워드 표기법 lighter, normal, bold, bolder</a></p>
+
+        <!-- [표 값 활용 예제] 6.2.3 보충 — 숫자 표기법 100 ~ 900 모두 비교 (웹 폰트 Noto Sans KR + 맑은 고딕 비교용) -->
+        <p><a href="examples/06-02-3-x1-font-weight-numbers.html">▶ 예제 열기 : 6.2.3 보충 — 숫자 표기법 100 ~ 900 모두 비교 (웹 폰트 Noto Sans KR + 맑은 고딕 비교용)</a></p>
+        <!-- [화면에 보이는 그림] 위 예제의 실행결과 -->
+        <figure class="fig-shot">
+            <img src="images/06-02-3-x1-font-weight-result.png" alt="font-weight 100부터 900까지 한 단계씩 굵어지는 글자 아홉 줄">
+            <figcaption>숫자 값 활용 예제 실행결과 — 100(가장 얇음) → 900(가장 굵음)</figcaption>
+        </figure>
 
         <!--
             [책 내용 정리]
