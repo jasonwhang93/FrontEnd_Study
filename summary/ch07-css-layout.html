@@ -16,13 +16,13 @@
         <header class="hero" data-no="07">
             <div class="eyebrow">Part 2 · CSS — Chapter 07</div>
             <h1>효과적인 레이아웃을 위한 CSS 속성 다루기</h1>
-            <p>6장까지 요소 하나하나를 꾸몄다면, 7장은 요소들을 화면에 <b>어떻게 배치할지</b>다. 플렉스 박스, 그리드, 미디어 쿼리를 배운다. 지금은 7.1 플렉스 박스(7.1.1 ~ 7.1.3)까지 정리했다.</p>
+            <p>6장까지 요소 하나하나를 꾸몄다면, 7장은 요소들을 화면에 <b>어떻게 배치할지</b>다. 플렉스 박스, 그리드, 미디어 쿼리를 배운다. 지금은 7.1 플렉스 박스와 7.2.1 그리드 살펴보기까지 정리했다.</p>
             <div class="hero-meta">
                 <span>📅 2026-12-22 ~ 12-23</span>
                 <span>📂 part2-css/ch07-css-layout</span>
-                <span>⏳ 7.1까지 정리 (하위 절 10개 중 3개)</span>
+                <span>⏳ 7.2.1까지 정리 (하위 절 10개 중 4개)</span>
             </div>
-            <div class="hero-bar" title="진행률 3/10"><i style="width:30%"></i></div>
+            <div class="hero-bar" title="진행률 4/10"><i style="width:40%"></i></div>
         </header>
 
         <!-- ===================== 7장 도입 ===================== -->
@@ -54,7 +54,7 @@
                     <li>✅ <code>7.1.1</code> 플렉스 박스 살펴보기</li>
                     <li>✅ <code>7.1.2</code> 플렉스 기본 속성</li>
                     <li>✅ <code>7.1.3</code> 플렉스 정렬 속성</li>
-                    <li>⬜ <code>7.2.1</code> 그리드 살펴보기</li>
+                    <li>✅ <code>7.2.1</code> 그리드 살펴보기</li>
                     <li>⬜ <code>7.2.2</code> 그리드 기본 속성</li>
                     <li>⬜ <code>7.2.3</code> 그리드 정렬 속성</li>
                     <li>⬜ <code>7.2.4</code> 그리드 배치 속성</li>
@@ -1018,10 +1018,121 @@
             </article>
         </section>
 
+        <!-- ===================== 7.2 ===================== -->
+        <section class="part">
+            <h2 id="s72"><span class="no">7.2</span>그리드 레이아웃으로 2차원 레이아웃 설계하기</h2>
+            <p class="part-lead"><b>그리드 레이아웃(grid layout)</b>은 웹 페이지에서 <b>2차원 방식</b>으로 레이아웃을 설계할 수 있도록 고안된 스타일 속성이다. 2차원 방식은 가로(row)와 세로(column)를 <b>같이</b> 사용해 설계하는 방식. 1차원인 플렉스 박스보다 더 폭넓게 레이아웃을 설계할 수 있다.</p>
+            <div class="src-links">
+                <a href="../part2-css/ch07-css-layout/07-02-grid.html">📄 내 공부 파일 07-02-grid.html</a>
+                <a href="../part2-css/ch07-css-layout/css/07-02-grid-basic.css">🎨 기본 CSS 07-02-grid-basic.css</a>
+            </div>
+            <div class="callout note"><b>💡 TIP</b>
+                <p>플렉스 박스 레이아웃과 그리드 레이아웃은 서로 비슷한 속성이 많아서, 플렉스 박스 레이아웃 속성을 알고 있다면 이해하기 쉽다.</p>
+            </div>
+
+            <article class="card">
+                <h3 id="s721"><span class="no">7.2.1</span>그리드 레이아웃 살펴보기</h3>
+                <p>그리드 레이아웃을 배우기 전에 미리 알아 둘 내용 세 가지: 구성 요소, 레이아웃 확인 방법, 기본 예제 코드.</p>
+
+                <h4>(1) 구성 요소</h4>
+                <figure class="curve">
+                    <img src="../part2-css/ch07-css-layout/images/07-02-fig7-10-grid-parts.png" alt="2행 3열 그리드에 행, 열, 셀, 갭, 아이템, 라인과 번호, 컨테이너를 표시한 그림" loading="lazy">
+                    <figcaption>그림 7-10 (보충 그림) 그리드 레이아웃 구성 요소 — 2행 × 3열 그리드 (열 라인 1 ~ 4, 행 라인 1 ~ 3)</figcaption>
+                </figure>
+                <div class="tbl-wrap"><table>
+                    <caption>그리드 레이아웃의 구성 요소</caption>
+                    <thead><tr><th>구성 요소</th><th>설명</th><th>한마디로</th></tr></thead>
+                    <tbody>
+                        <tr><td>행 (row)</td><td class="wrap">그리드 레이아웃에서 가로줄을 의미한다.</td><td class="wrap">가로줄</td></tr>
+                        <tr><td>열 (column)</td><td class="wrap">그리드 레이아웃에서 세로줄을 의미한다.</td><td class="wrap">세로줄</td></tr>
+                        <tr><td>그리드 셀 (grid cell)</td><td class="wrap">행과 열이 만나 이루어지는 하나의 공간을 나타낸다.</td><td class="wrap"><b>칸</b></td></tr>
+                        <tr><td>그리드 갭 (grid gap)</td><td class="wrap">그리드 셀과 그리드 셀 사이의 간격을 나타낸다.</td><td class="wrap">칸 사이 간격</td></tr>
+                        <tr><td>그리드 아이템 (grid item)</td><td class="wrap">그리드 셀 안에서 표시되는 콘텐츠를 의미한다.</td><td class="wrap">칸에 든 <b>내용</b> (자식 요소)</td></tr>
+                        <tr><td>그리드 라인 (grid line)</td><td class="wrap">그리드 행과 열을 그리는 선을 의미한다.</td><td class="wrap">선</td></tr>
+                        <tr><td>그리드 넘버 (grid number)</td><td class="wrap">그리드 라인에 붙는 번호이다.</td><td class="wrap"><b>1부터</b> 센다</td></tr>
+                        <tr><td>그리드 컨테이너 (grid container)</td><td class="wrap">그리드 레이아웃의 전체 내용을 담고 있는 최상위 부모 요소이다. 그리드와 관련된 내용은 모두 그리드 컨테이너 안에 표현된다.</td><td class="wrap"><b>부모</b> (display:grid)</td></tr>
+                    </tbody>
+                </table></div>
+                <div class="callout note"><b>💡 TIP</b>
+                    <p>행과 열은 포괄적인 용어로 <b>그리드 트랙(grid track)</b>이라고 하기도 한다. 그러나 이 책에서는 행과 열로 정확히 구분해서 부른다.</p>
+                </div>
+                <div class="callout observe"><b>🔎 보충</b>
+                    <p>그리드 넘버는 1부터 센다. 열이 3개면 세로 라인은 4개(1 ~ 4), 행이 2개면 가로 라인은 3개(1 ~ 3)다. 7.2.4 배치 속성에서 이 번호로 아이템의 자리를 정한다. 셀은 행과 열이 만든 "칸", 아이템은 그 칸에 들어가는 "내용"이다.</p>
+                </div>
+
+                <h4>(2) 레이아웃 확인 방법</h4>
+                <p>그리드 레이아웃도 플렉스 박스처럼 크롬 브라우저의 <b>개발자 도구</b>로 시각적으로 확인한다. Elements 탭에서 그리드 컨테이너로 지정된 태그를 보면 <b>grid 아이콘</b>이 보이고, 이 아이콘을 누르면 파란색으로 바뀌면서 웹 브라우저에서 그리드 레이아웃의 구성 요소를 확인할 수 있다.</p>
+                <figure class="curve">
+                    <img src="../part2-css/ch07-css-layout/images/07-02-fig7-11-devtools.png" alt="개발자 도구 Elements 탭의 grid 배지를 누르면 화면에 그리드 라인과 번호가 표시되는 그림" loading="lazy">
+                    <figcaption>그림 7-11 (보충 그림) 크롬 브라우저에서 그리드 레이아웃 확인 — display:grid 가 적용된 요소에만 grid 배지가 보인다</figcaption>
+                </figure>
+
+                <h4>(3) 기본 예제 코드</h4>
+                <p>앞으로 그리드 레이아웃을 학습할 때 사용할 기본 예제 코드다. 플렉스 박스 레이아웃의 기본 예제 코드와 <b>클래스명만 다르고 거의 같다</b>. 그리드 레이아웃에서도 HTML 파일과 CSS 파일을 분리하고, CSS는 초기 레이아웃을 보여 주기 위한 기본 스타일만 있다.</p>
+                <div class="demo stack" data-title="7.2.1 #1 · 그리드 기본 예제 코드 (07.02.grid-basic.html + .css)" data-ex="07-02-1-1-grid-basic">
+<script type="text/plain" class="css" data-label="CSS · css/07-02-grid-basic.css">
+.grid-item{
+    color: white;
+    background-color: #ff5252; /* 기본 배경색 */
+}
+.grid-item:nth-child(2n){
+    background-color: #bf5e5e;
+}
+</script>
+<script type="text/plain" class="html">
+<div class="grid-container">
+    <div class="grid-item">item-1</div>
+    <div class="grid-item">item-2</div>
+    <div class="grid-item">item-3</div>
+    <div class="grid-item">item-4</div>
+</div>
+</script>
+                    <div class="demo-note">✔ 아이템 색이 번갈아 칠해진다 (그림 7-12, :nth-child(2n))<br>✔ 아직 display:grid 가 없어서 블록처럼 한 줄씩 쌓인다<br>✔ 7.1 기본 예제와 달리 컨테이너 크기 · 배경색이 없어서 아이템이 화면 너비만큼 늘어난다<br>✔ 7.2.2 에서 .grid-container 에 display:grid 를 준다</div>
+                </div>
+                <div class="tbl-wrap"><table>
+                    <caption>(보충) 플렉스 박스와 그리드 비교</caption>
+                    <thead><tr><th></th><th>플렉스 박스 (7.1)</th><th>그리드 (7.2)</th></tr></thead>
+                    <tbody>
+                        <tr><td>차원</td><td>1차원 (가로 <b>또는</b> 세로)</td><td>2차원 (가로 <b>와</b> 세로)</td></tr>
+                        <tr><td>기준</td><td>주축 · 교차축</td><td>행 · 열 · 라인</td></tr>
+                        <tr><td>부모 · 자식</td><td>플렉스 컨테이너 · 아이템</td><td>그리드 컨테이너 · 아이템</td></tr>
+                        <tr><td>개발자 도구</td><td>flex 배지</td><td>grid 배지</td></tr>
+                        <tr><td>기본 CSS</td><td>컨테이너 300×200 + 아이템 색</td><td>아이템 색만</td></tr>
+                    </tbody>
+                </table></div>
+                <div class="callout mine"><b>✍️ 정리하면서 고친 것</b>
+                    <ul>
+                        <li>7.1.1과 같은 실수: head의 link가 없는 파일(<code>grid-basic.css</code>)을 가리키고, 같은 CSS가 style에도 있었다 → <code>css/07-02-grid-basic.css</code>로 옮겼다.</li>
+                        <li>link가 머리 주석보다 위에 있었고, 공부한 날이 12-22, 번호 표기가 1. 2. 3.이었다.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="card keys">
+                <h3>📌 7.2.1 핵심 정리</h3>
+                <dl class="kw">
+                    <div><dt>그리드 레이아웃</dt><dd>가로(행)와 세로(열)를 같이 쓰는 2차원 레이아웃</dd></div>
+                    <div><dt>행 · 열</dt><dd>가로줄 · 세로줄 (합쳐서 그리드 트랙)</dd></div>
+                    <div><dt>그리드 셀</dt><dd>행과 열이 만나는 한 칸</dd></div>
+                    <div><dt>그리드 아이템</dt><dd>셀 안의 콘텐츠 (컨테이너의 자식)</dd></div>
+                    <div><dt>그리드 갭</dt><dd>셀과 셀 사이의 간격</dd></div>
+                    <div><dt>그리드 라인 · 넘버</dt><dd>행과 열을 그리는 선과 번호 (1부터)</dd></div>
+                    <div><dt>그리드 컨테이너</dt><dd>전체를 담는 최상위 부모 (display:grid)</dd></div>
+                </dl>
+                <ol class="remember">
+                    <li>플렉스 박스는 1차원, 그리드는 2차원.</li>
+                    <li>셀은 "칸", 아이템은 그 칸에 든 "내용".</li>
+                    <li>라인 번호는 1부터, 열 개수보다 하나 많다 (열 3개 → 세로 라인 1 ~ 4).</li>
+                    <li>grid 배지는 display:grid가 있는 요소에만 보인다.</li>
+                    <li>그리드 기본 CSS에는 컨테이너 크기가 없다 → 아이템이 화면 너비만큼 쌓인다.</li>
+                </ol>
+            </article>
+        </section>
+
         <!-- ===================== 확인 질문 ===================== -->
         <section class="part">
             <h2 id="check"><span class="no">Q</span>확인 질문</h2>
-            <p class="part-lead">7.1에서 배운 것을 확인하는 질문 11개. 스스로 답해 본 뒤 질문을 눌러 답을 확인한다.</p>
+            <p class="part-lead">7.1 ~ 7.2.1에서 배운 것을 확인하는 질문 14개. 스스로 답해 본 뒤 질문을 눌러 답을 확인한다.</p>
             <article class="card">
                 <h3>눌러서 답 확인하기</h3>
                 <details class="quiz"><summary>Q1. 1차원 레이아웃과 2차원 레이아웃의 차이는? 각각 무엇으로 설계할까?</summary>
@@ -1057,6 +1168,15 @@
                 <details class="quiz"><summary>Q11. 상자 안 글자를 가로 · 세로 가운데에 놓는 코드는?</summary>
                     <div><p><code>display:flex; justify-content:center; align-items:center;</code></p></div>
                 </details>
+                <details class="quiz"><summary>Q12. 플렉스 박스와 그리드 레이아웃의 차이는?</summary>
+                    <div><p>플렉스 박스는 가로 <b>또는</b> 세로 한 방향의 1차원, 그리드는 가로 <b>와</b> 세로를 같이 쓰는 2차원.</p></div>
+                </details>
+                <details class="quiz"><summary>Q13. 2행 × 3열 그리드에서 셀은 몇 개이고, 세로 라인 번호는 몇까지 있을까?</summary>
+                    <div><p>셀은 <b>6개</b>, 세로 라인은 <b>1 ~ 4</b> (열 개수보다 하나 많다). 가로 라인은 1 ~ 3.</p></div>
+                </details>
+                <details class="quiz"><summary>Q14. 그리드 셀과 그리드 아이템은 어떻게 다를까?</summary>
+                    <div><p>셀은 행과 열이 만난 <b>칸</b>, 아이템은 그 칸 안에 표시되는 <b>콘텐츠</b>(컨테이너의 자식 요소).</p></div>
+                </details>
             </article>
         </section>
 
@@ -1066,7 +1186,7 @@
             <div class="card">
                 <h3>공부하면 이 페이지에 이어서 정리</h3>
                 <ul>
-                    <li>7.2 그리드 레이아웃으로 2차원 레이아웃 설계하기</li>
+                    <li>7.2.2 그리드 기본 속성 · 7.2.3 정렬 속성 · 7.2.4 배치 속성</li>
                     <li>7.3 미디어 쿼리로 반응형 웹 만들기</li>
                     <li>7장 1분 퀴즈 · 마무리 · 셀프 체크</li>
                 </ul>
