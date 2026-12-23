@@ -1,0 +1,14 @@
+/*
+    07-02-grid-basic.css
+    7.2 그리드 레이아웃 — 기본 예제 코드에 쓰는 외부 스타일 시트 (책의 07.02.grid-basic.css)
+    그리드 속성은 넣지 않는다. 아이템 색만 있다. (7.1 의 flex-basic.css 와 달리 컨테이너 크기가 없다)
+    연결 : 07-02-grid.html          → <link rel="stylesheet" href="css/07-02-grid-basic.css">
+           examples/07-02-*.html    → <link rel="stylesheet" href="../css/07-02-grid-basic.css">
+*/
+.grid-item{
+    color: white;
+    background-color: #ff5252; /* 기본 배경색 */
+}
+.grid-item:nth-child(2n){
+    background-color: #bf5e5e;
+}

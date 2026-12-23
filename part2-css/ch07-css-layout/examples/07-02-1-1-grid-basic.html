@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7.2.1 #1 그리드 기본 예제 코드</title>
+    <!--
+        7.2.1 #1 그리드 기본 예제 코드
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (7장 효과적인 레이아웃을 위한 CSS 속성 다루기)
+        07-02-grid.html 에서 링크로 연결된 예제 페이지
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 07-02-grid.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제 → 가로선 → ✔ 설명 → 책 내용(실행 결과 설명)
+        ※ 기본 스타일(색)은 link 로 연결한 css/07-02-grid-basic.css 에 있다.
+    -->
+    <!-- ▼▼▼ [예제 CSS · 외부 스타일 시트] 시작 — 책의 07.02.grid-basic.css ▼▼▼ -->
+    <link rel="stylesheet" href="../css/07-02-grid-basic.css">
+    <!-- ▲▲▲ [예제 CSS · 외부 스타일 시트] 끝 ▲▲▲ -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        /* 이 예제에는 그리드 속성이 아직 없다. 기본 스타일은 위 link 로 연결한 css/07-02-grid-basic.css 에 있다 */
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분, class 이름은 모두 note 로 시작 ▼▼▼ */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        .note-case{
+            margin:10px 0 4px 0;
+            font-weight:bold;
+            font-family:monospace;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <header>
+        📘 7.2 그리드 레이아웃으로 2차원 레이아웃 설계하기 &gt; 7.2.1 그리드 레이아웃 살펴보기 &gt; 예제 #1<br>
+        (07-02-grid.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 07-02-grid.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>(3) 기본 예제 코드<br>앞으로 그리드 레이아웃을 학습할 때 사용할 기본 예제 코드를 소개한다.<br>코드를 보면 알겠지만, 플렉스 박스 레이아웃의 기본 예제 코드와 클래스명만 다르고 거의 같다.</p>
+        <p>그리드 레이아웃에서도 HTML 파일과 CSS 파일을 분리한다.<br>CSS도 단순히 초기 레이아웃을 보여 주기 위한 기본적인 스타일 속성이 정의되어 있다.</p>
+        <p class="note-format">.grid-item{ color:white; background-color:#ff5252; }<br>.grid-item:nth-child(2n){ background-color:#bf5e5e; }</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <div class="grid-container">
+        <div class="grid-item">item-1</div>
+        <div class="grid-item">item-2</div>
+        <div class="grid-item">item-3</div>
+        <div class="grid-item">item-4</div>
+    </div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <p>✔ 아이템 4개의 색이 번갈아 칠해졌다 — 홀수 번째 #ff5252, 짝수 번째 #bf5e5e (:nth-child(2n), 5.4.4)</p>
+        <p>✔ 아직 display:grid 가 없어서 그리드 레이아웃이 아니다. div(블록 요소)라서 한 줄씩 쌓인다</p>
+        <p>✔ 7.1 기본 예제와 달리 컨테이너에 width · height · 배경색이 없다 → 아이템이 화면 너비만큼 늘어나고 회색 상자도 보이지 않는다</p>
+        <p>✔ 개발자 도구에 grid 배지가 없는 것도 정상 → 7.2.2 에서 display:grid 를 주면 보인다</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 실행 결과</h3>
+        <p class="note-figure">🖼 그림 7-12 07.02.grid-basic.css 실행결과 → 위의 화면</p>
+        <p>기본 예제 코드를 실행하면 그리드 아이템에 번갈아가면서 색상이 적용된다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
+</body>
+</html>
