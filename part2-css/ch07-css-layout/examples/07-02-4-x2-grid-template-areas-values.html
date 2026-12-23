@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7.2.4 보충 grid-template-areas 문자열만 바꿔 레이아웃 바꾸기</title>
+    <!--
+        7.2.4 보충 grid-template-areas 문자열만 바꿔 레이아웃 바꾸기
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (7장 효과적인 레이아웃을 위한 CSS 속성 다루기)
+        07-02-grid.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 07-02-grid.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제 → 가로선 → ✔ 설명 → 책 내용(실행 결과 설명)
+        ※ 기본 스타일(아이템 색)은 link 로 연결한 css/07-02-grid-basic.css 에 있다.
+    -->
+    <!-- ▼▼▼ [예제 CSS · 외부 스타일 시트] 시작 — 책의 07.02.grid-basic.css ▼▼▼ -->
+    <link rel="stylesheet" href="../css/07-02-grid-basic.css">
+    <!-- ▲▲▲ [예제 CSS · 외부 스타일 시트] 끝 ▲▲▲ -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        .grid-container{
+            display: grid;
+            grid-template-columns: 100px 1fr 1fr;
+            grid-template-rows: 40px 80px 40px;
+            width: 420px;
+            margin-bottom: 6px;
+            background-color: #c4c4c4; /* 비교용 : 빈칸이 회색으로 보이게 */
+        }
+        .grid-item{
+            margin: 0; /* 비교용 : p 의 기본 margin 없애기 */
+        }
+        .a1{
+            grid-template-areas:
+                "header header header"
+                "sidebar content content"
+                "footer footer footer";
+        }
+        .a2{
+            grid-template-areas:
+                "header header header"
+                "content content sidebar"
+                "footer footer footer";
+        }
+        .a3{
+            grid-template-areas:
+                "header header header"
+                "sidebar content ."
+                "footer footer footer";
+        }
+        .a4{
+            grid-template-areas:
+                "sidebar header header"
+                "sidebar content content"
+                "sidebar footer footer";
+        }
+        #header{
+            grid-area: header;
+        }
+        #sidebar{
+            grid-area: sidebar;
+        }
+        #content{
+            grid-area: content;
+        }
+        #footer{
+            grid-area: footer;
+        }
+        .note-case{
+            margin:14px 0 4px 0;
+        }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분, class 이름은 모두 note 로 시작 ▼▼▼ */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        .note-case{
+            margin:10px 0 4px 0;
+            font-weight:bold;
+            font-family:monospace;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <header>
+        📘 7.2 그리드 레이아웃으로 2차원 레이아웃 설계하기 &gt; 7.2.4 그리드 레이아웃의 배치 속성 &gt; 보충<br>
+        (07-02-grid.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 07-02-grid.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>grid-template-areas 속성으로 이름을 지정하고 나면 grid-area 속성으로 이름을 그리드 아이템에 배치할 수 있다.</p>
+        <p class="note-format">형식 : grid-area:&lt;영역 이름&gt;; (책 대조 필요)</p>
+        <p>따라서 그림 7-18처럼 그리드 레이아웃을 만들려면 다음과 같이 코드를 작성한다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <p class="note-case">책 예제</p>
+    <div class="grid-container a1">
+        <p id="header" class="grid-item">header</p>
+        <p id="sidebar" class="grid-item">sidebar</p>
+        <p id="content" class="grid-item">content</p>
+        <p id="footer" class="grid-item">footer</p>
+    </div>
+
+    <p class="note-case">sidebar 를 오른쪽으로 — 문자열만 바꿈</p>
+    <div class="grid-container a2">
+        <p id="header" class="grid-item">header</p>
+        <p id="sidebar" class="grid-item">sidebar</p>
+        <p id="content" class="grid-item">content</p>
+        <p id="footer" class="grid-item">footer</p>
+    </div>
+
+    <p class="note-case">. = 빈칸 (이름 없는 셀)</p>
+    <div class="grid-container a3">
+        <p id="header" class="grid-item">header</p>
+        <p id="sidebar" class="grid-item">sidebar</p>
+        <p id="content" class="grid-item">content</p>
+        <p id="footer" class="grid-item">footer</p>
+    </div>
+
+    <p class="note-case">sidebar 가 세로 3행 전체</p>
+    <div class="grid-container a4">
+        <p id="header" class="grid-item">header</p>
+        <p id="sidebar" class="grid-item">sidebar</p>
+        <p id="content" class="grid-item">content</p>
+        <p id="footer" class="grid-item">footer</p>
+    </div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <p>✔ HTML 과 grid-area 는 그대로 두고 grid-template-areas 문자열만 바꿨는데 레이아웃이 바뀐다</p>
+        <p>✔ ② sidebar 를 오른쪽으로 옮겨도 HTML 순서는 그대로다</p>
+        <p>✔ ③ . (점) 은 이름 없는 빈칸 → 회색 배경이 보인다</p>
+        <p>✔ ④ 같은 이름을 위아래로 쓰면 여러 행을 차지한다</p>
+        <p>✔ 열 너비는 grid-template-columns(100px 1fr 1fr), 행 높이는 grid-template-rows 로 함께 정했다</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 실행 결과</h3>
+        <p>[보충] 책에는 이 비교가 없다. 7.3 미디어 쿼리에서 화면 크기에 따라 이 문자열만 바꾸면 반응형 레이아웃이 된다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
+</body>
+</html>

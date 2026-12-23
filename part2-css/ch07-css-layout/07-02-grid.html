@@ -15,7 +15,7 @@
         /* 이 파일에서 연습할 CSS를 여기에 작성 (기본 CSS 는 css/07-02-grid-basic.css 에 있다) */
         /*
             [예제를 나눈 방법] 7.1 과 같다.
-            7.2.2 · 7.2.3 예제는 모두 같은 선택자 .grid-container 에 속성을 더해 가므로, 이 style 에 모으면
+            7.2.2 ~ 7.2.4 예제는 모두 같은 선택자 .grid-container 에 속성을 더해 가므로, 이 style 에 모으면
             같은 속성은 덮어쓰고 다른 속성은 합쳐져서 예제끼리 섞인다.
             → 예제 CSS 는 각 [예제 코드] 칸에 주석으로 적고, 실제 실행은 examples 폴더의 예제 파일에서 한다.
         */
@@ -583,15 +583,259 @@
         <h2>7.2.4 그리드 레이아웃의 배치 속성</h2>
         <!--
             [책 내용 정리]
+            (1) grid-template-areas와 grid-area 속성
+            grid-template-areas 속성은 그리드 레이아웃의 행과 열을 이름으로 지정할 수 있다.
+            다음과 같이 배치된 그리드 레이아웃을 만든다고 하자.
+
+            그림 7-18 그리드 레이아웃 예시 (아래 보충 그림)
+
+            이때 다음처럼 grid-template-areas 속성을 사용하면 그리드 컨테이너에 그리드 레이아웃에 표시된 행 이름을 지정할 수 있다.
         -->
 
-        <!-- [예제 코드] -->
+        <!-- [화면에 보이는 그림] 그림 7-18 (보충 그림) -->
+        <figure class="fig">
+            <img src="images/07-02-fig7-18-grid-areas.png" alt="header가 맨 위 3칸, sidebar와 content가 가운데 줄 1칸과 2칸, footer가 맨 아래 3칸을 차지한 그리드 레이아웃과 grid-template-areas 코드">
+            <figcaption class="fig-caption">그림 7-18 그리드 레이아웃 예시 (보충 그림)</figcaption>
+        </figure>
+
+        <!-- 07.02.grid-template-areas.html #1 [예제 코드] (책 본문 : 이름 지정까지) -->
+        <!--
+            .grid-container{
+                display: grid;
+                grid-template-areas:
+                    "header header header"
+                    "sidebar content content"
+                    "footer footer footer";
+            }
+        -->
+        <p><a href="examples/07-02-4-1-grid-template-areas.html">▶ 예제 열기 : 7.2.4 #1 grid-template-areas — 이름 지정만</a></p>
 
         <!--
             [책 내용 정리]
 
+            grid-template-areas 속성으로 이름을 지정하고 나면 grid-area 속성으로 이름을 그리드 아이템에 배치할 수 있다.
+
+            형식 : grid-area:<영역 이름>; (속성 이름은 grid-area — s 없음, 형식 줄은 책 대조 필요)
+
+            따라서 그림 7-18처럼 그리드 레이아웃을 만들려면 다음과 같이 코드를 작성한다.
         -->
 
+        <!-- 07.02.grid-template-areas.html #2 [예제 코드] -->
+        <!--
+            .grid-container{
+                display: grid;
+                grid-template-areas:
+                    "header header header"
+                    "sidebar content content"
+                    "footer footer footer";
+            }
+            #header{
+                grid-area: header;
+            }
+            #sidebar{
+                grid-area: sidebar;
+            }
+            #content{
+                grid-area: content;
+            }
+            #footer{
+                grid-area: footer;
+            }
+
+            <div class="grid-container">
+                <p id="header" class="grid-item">header</p>
+                <p id="sidebar" class="grid-item">sidebar</p>
+                <p id="content" class="grid-item">content</p>
+                <p id="footer" class="grid-item">footer</p>
+            </div>
+
+            ※ 예제 HTML 도 주석 안에 적는다. 주석 밖에 두면 공부 파일 화면에 진짜로 나타난다.
+        -->
+        <p><a href="examples/07-02-4-2-grid-area.html">▶ 예제 열기 : 7.2.4 #2 grid-area — 이름으로 아이템 배치 (책 grid-template-areas.html)</a></p>
+        <p><a href="examples/07-02-4-x2-grid-template-areas-values.html">▶ 예제 열기 : (보충) grid-template-areas 문자열만 바꿔 레이아웃 바꾸기 · . 빈칸</a></p>
+
+        <!--
+            [책 내용 정리]
+
+            [보충] 따옴표 한 줄 = 행 하나, 줄 안의 이름 하나 = 열 하나 → 이 예제는 3행 × 3열
+            [보충] 같은 이름을 여러 번 쓰면 그만큼 칸을 차지한다 (content content = 2칸)
+            [보충] grid-template-areas 는 컨테이너에, grid-area 는 아이템에 준다
+            [보충] 영역은 사각형이어야 한다. 빈칸은 . (점) 으로 쓴다
+        -->
+
+        <!--
+            [책 내용 정리]
+            (2) grid-column-start, grid-column-end, grid-row-start, grid-row-end 속성
+            그리드 컨테이너를 구성하는 행과 열을 그리는 선을 그리드 라인이라고 한다.
+            그리드 라인에는 각각 고유한 번호가 있는데, 이를 그리드 넘버라고 한다.
+            다음 그림에서 1~4까지의 숫자가 그리드 넘버이다.
+
+            그림 7-19 그리드 넘버 (아래 보충 그림)
+
+            grid-column-start, grid-column-end 속성은 그리드 넘버를 이용해 그리드 아이템의 열 시작 위치와 종료 위치를 지정한다.
+            그리고 grid-row-start, grid-row-end 속성은 그리드 아이템의 행 시작 위치와 종료 위치를 지정한다.
+            그러면 4가지 속성을 조합해 그리드 아이템의 배치를 지정할 수 있다.
+            만약 앞의 그림처럼 그리드 아이템을 배치하고 싶다면 다음과 같이 코드를 작성한다.
+        -->
+
+        <!-- 07.02.grid-line.html [예제 코드] -->
+        <!--
+            .grid-container{
+                display: grid;
+                grid-template-columns: 100px 100px 100px;
+                grid-template-rows: 100px 100px 100px;
+            }
+            .grid-item:nth-child(1){
+                grid-column-start: 1;
+                grid-column-end: 3;
+            }
+            .grid-item:nth-child(2){
+                grid-column-start: 3;
+                grid-column-end: 4;
+            }
+            .grid-item:nth-child(3){
+                grid-row-start: 2;
+                grid-row-end: 4;
+                background-color: orange;
+            }
+            .grid-item:nth-child(4){
+                grid-column-start: 2;
+                grid-column-end: 4;
+                grid-row-start: 2;
+                grid-row-end: 4;
+                background-color: blue;
+            }
+        -->
+        <p><a href="examples/07-02-4-3-grid-line.html">▶ 예제 열기 : 7.2.4 #3 라인 번호로 배치 (책 grid-line.html)</a></p>
+
+        <!-- [화면에 보이는 그림] 그림 7-19 (보충 그림) -->
+        <figure class="fig">
+            <img src="images/07-02-fig7-19-grid-number.png" alt="3행 3열 그리드에 세로 · 가로 라인 번호 1부터 4까지를 표시하고 아이템 4개의 자리를 보여 주는 그림">
+            <figcaption class="fig-caption">그림 7-19 그리드 넘버 (보충 그림)</figcaption>
+        </figure>
+
+        <!--
+            [책 내용 정리]
+
+            [보충] 끝 라인 번호 = 끝나는 칸 번호 + 1 (1열 · 2열 두 칸 → 1 에서 3)
+            [보충] 3번 아이템은 열을 정하지 않아서 비어 있는 1열에 자동으로 들어갔다
+            [보충] 자리를 정하는 속성은 모두 아이템(.grid-item:nth-child(n))에 준다
+        -->
+
+        <!--
+            [책 내용 정리]
+            (3) grid-column과 grid-row 속성
+            grid-column 속성은 grid-column-start, grid-column-end 속성을,
+            grid-row 속성은 grid-row-start, grid-row-end 속성을 한 번에 사용할 수 있는 단축 속성이다.
+
+            형식
+            grid-column:<start>/<end>;
+            grid-row:<start>/<end>;
+            ※ start 와 end 사이는 띄어쓰기가 아니라 / (띄어쓰면 이 줄이 무시된다)
+
+            또는 시작 번호부터 몇 개의 그리드 셀을 차지할지를 적어도 된다.
+
+            형식
+            grid-column:<start>/span <열 개수>;
+            grid-row:<start>/span <행 개수>;
+
+            다음과 같이 grid-column-start와 grid-column-end 속성, grid-row-start와 grid-row-end 속성을 모두 사용한 코드가 있다고 하자.
+        -->
+
+        <!-- grid-column · grid-row #1 [예제 코드] (책 본문 코드 — 책 예제 폴더에 파일 없음) -->
+        <!--
+            .grid-item:nth-child(1){      ← 자리를 정하는 속성이라 아이템에 준다
+                grid-column-start: 1;
+                grid-column-end: 3;
+                grid-row-start: 1;
+                grid-row-end: 3;
+            }
+        -->
+        <p><a href="examples/07-02-4-4-grid-column-row-long.html">▶ 예제 열기 : 7.2.4 #4 start · end 속성 4개를 모두 쓴 코드</a></p>
+
+        <!--
+            [책 내용 정리]
+
+            이 코드를 다음처럼 간단하게 작성할 수 있다.
+        -->
+
+        <!-- grid-column · grid-row #2 [예제 코드] (책 본문 코드 — 책 예제 폴더에 파일 없음) -->
+        <!--
+            .grid-item:nth-child(1){
+                grid-column: 1/3; /* 또는 grid-column:1/span 2; */
+                grid-row: 1/3;    /* 또는 grid-row:1/span 2; */
+            }
+        -->
+        <p><a href="examples/07-02-4-5-grid-column-row.html">▶ 예제 열기 : 7.2.4 #5 grid-column · grid-row 단축 속성 (/ 와 span)</a></p>
+        <p><a href="examples/07-02-4-x1-grid-line-values.html">▶ 예제 열기 : (보충) grid-column · grid-row 값 6가지 비교 (span 만, 시작만, -1)</a></p>
+
+        <!--
+            [책 내용 정리]
+            수코딩의 조언
+            그리드 레이아웃에는 책에서 나열한 속성 외에도 많은 속성이 있다.
+            나머지 속성도 알고 싶다면 MDN 사이트를 참고하자.
+
+            [보충] 책의 주소( https://developer.mozilla.org/ko/docs/Web/CSS/grid )가 열리지 않아 대체 주소로 바꿨다 (2026-12-24)
+                - 그리드 기본 개념 : https://developer.mozilla.org/ko/docs/Web/CSS/CSS_Grid_Layout/Basic_concepts_of_grid_layout
+                - 그리드 학습 문서 : https://developer.mozilla.org/ko/docs/Learn_web_development/Core/CSS_layout/Grids
+        -->
+        <p><a href="https://developer.mozilla.org/ko/docs/Web/CSS/CSS_Grid_Layout/Basic_concepts_of_grid_layout" target="_blank" rel="noopener">▶ MDN : 그리드 레이아웃의 기본 개념</a></p>
+        <p><a href="https://developer.mozilla.org/ko/docs/Learn_web_development/Core/CSS_layout/Grids" target="_blank" rel="noopener">▶ MDN : CSS 그리드 레이아웃 (학습 문서)</a></p>
+
+
+        <!-- ========== 📌 7.2.4 핵심 정리 ========== -->
+        <!--
+            📌 7.2.4 핵심 정리 (복습할 때 이 칸만 읽어도 되도록)
+            ※ 자리를 "이름"으로 정하는 방법과 "라인 번호"로 정하는 방법 두 가지
+
+            1. grid-template-areas (컨테이너) + grid-area (아이템)
+                - 따옴표 한 줄 = 행 하나, 줄 안의 이름 하나 = 열 하나
+                - 같은 이름을 여러 번 쓰면 그만큼 칸을 차지한다 / 빈칸은 . / 영역은 사각형
+                - grid-area 를 주지 않으면 이름과 상관없이 1행 1열부터 차례로 들어간다
+            2. grid-column-start · end / grid-row-start · end (아이템)
+                - 그리드 라인 번호(그리드 넘버)로 시작 · 끝 위치를 정한다
+                - 끝 라인 = 끝나는 칸 번호 + 1 (1열 · 2열 두 칸 → 1 에서 3)
+                - 정하지 않은 방향은 빈칸에 자동으로 들어간다
+            3. grid-column · grid-row : 단축 속성 (아이템)
+                - grid-column:<start>/<end>; → 사이는 / (띄어쓰기 아님)
+                - grid-column:<start>/span <개수>; → 시작부터 몇 칸
+                - (보충) 1/-1 = 처음부터 마지막 라인까지 (한 행 전체)
+
+            ⚠️ 틀렸던 것
+            - 예제 CSS 를 또 style 에 모음 (다섯 번째) → 이번에는 7.2.1 기본 예제가 grid 로 바뀜
+            - 예제 HTML 을 주석 밖에 둠 → 공부 파일 화면에 진짜로 나타남, class="grid-item" 도 빠짐
+            - 단축 속성 형식을 <start> <end> (띄어쓰기) 로 적음 → <start>/<end>
+            - grid-column · grid-row 를 컨테이너에 줌 → 아이템에 줘야 함 (7.2.3 place-self 와 같은 실수)
+            - grid-line.html 3번 아이템 값 · 배경색, grid-areas(→ grid-area), #1 중복, 파일 이름 &
+        -->
+    </section>
+    <!-- ========== 7.2 핵심 정리 ========== -->
+    <section>
+        <h2>📌 7.2 핵심 정리</h2>
+        <!--
+            [핵심 키워드]
+            - 그리드 레이아웃 : 가로(행)와 세로(열)를 함께 쓰는 2차원 레이아웃
+            - 그리드 컨테이너 : display:grid 또는 inline-grid 를 준 부모
+            - 그리드 아이템 : 그리드 컨테이너의 자식
+            - 그리드 셀 : 행과 열이 만나는 한 칸 / 그리드 갭 : 셀 사이 간격
+            - 그리드 라인 · 넘버 : 행과 열을 그리는 선과 그 번호 (1부터)
+
+            [이것만 기억하기] 7.2 속성을 "누구에게 · 무엇을" 로 나누기
+            1. 컨테이너에 주는 속성
+                - display:grid                                   → 그리드 시작 (열을 정하지 않으면 1열)
+                - grid-template-columns / grid-template-rows    → 열 · 행의 개수와 크기 (px · auto · repeat() · minmax() · fr)
+                - row-gap / column-gap (gap)                     → 셀 사이 간격
+                - align-items / justify-items (place-items)      → 모든 아이템을 셀 안에서 정렬
+                - grid-template-areas                            → 영역에 이름 붙이기
+            2. 아이템에 주는 속성
+                - align-self / justify-self (place-self)         → 아이템 하나만 셀 안에서 정렬
+                - grid-area                                      → 이름으로 자리 정하기
+                - grid-column / grid-row (-start · -end)         → 라인 번호로 자리 정하기
+            3. 단축 속성의 값 순서는 세로 먼저 : gap:행 열; place-items:세로 가로;
+            4. 그리드에서는 justify = 가로, align = 세로로 고정 (플렉스 박스처럼 바뀌지 않는다)
+            5. 자주 쓰는 3열 카드 목록
+                .grid-container{ display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; }
+        -->
     </section>
 </body>
 </html>
