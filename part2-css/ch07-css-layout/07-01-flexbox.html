@@ -28,6 +28,14 @@
             font-size:14px;
         }
         /* ▲▲▲ [그림을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+
+
+        /*
+            [7.1.2 부터 예제를 나눈 방법]
+            7.1.2 예제는 모두 같은 선택자 .flex-container 에 속성을 더해 가므로, 이 style 에 모으면
+            나중에 쓴 규칙이 앞의 규칙을 덮어써서(6.1.2) 마지막 예제 결과만 보인다.
+            → 예제 CSS 는 각 [예제 코드] 칸에 주석으로 적고, 실제 실행은 examples 폴더의 예제 파일에서 한다.
+        */
     </style>
 </head>
 <body>
@@ -185,18 +193,18 @@
             📌 7.1.1 핵심 정리 (복습할 때 이 칸만 읽어도 되도록)
 
             1. 플렉스 박스 레이아웃 = 1차원 레이아웃 : 가로(row) 또는 세로(column) 한 방향으로만 배치한다.
-               (2차원 = 가로·세로 동시 → 7.2 그리드)
+                (2차원 = 가로·세로 동시 → 7.2 그리드)
             2. 구성 요소 4가지
-               - 플렉스 컨테이너 : display:flex 또는 inline-flex 를 준 "부모"
-               - 플렉스 아이템   : 플렉스 컨테이너의 "자식" 요소 (손자는 아님)
-               - 주축(main axis)  : 아이템이 놓이는 방향의 축 (기본은 가로)
-               - 교차축(cross axis): 주축과 수직인 축
+                - 플렉스 컨테이너 : display:flex 또는 inline-flex 를 준 "부모"
+                - 플렉스 아이템   : 플렉스 컨테이너의 "자식" 요소 (손자는 아님)
+                - 주축(main axis)  : 아이템이 놓이는 방향의 축 (기본은 가로)
+                - 교차축(cross axis): 주축과 수직인 축
             3. 확인 방법 : F12 → Elements 탭 → 요소 옆 flex 배지 클릭 → 화면에 점선으로 표시
-               (display:flex 가 있는 요소에만 배지가 보인다)
+                (display:flex 가 있는 요소에만 배지가 보인다)
             4. 기본 예제 : .flex-container 안에 .flex-item 4개.
-               display:flex 가 없으면 div(블록 요소)라서 세로로 쌓인다 → 7.1.2 에서 flex 를 준다.
+                display:flex 가 없으면 div(블록 요소)라서 세로로 쌓인다 → 7.1.2 에서 flex 를 준다.
             5. 이 장의 공부 방식 : 기본 CSS 는 외부 스타일 시트(css/07-01-flex-basic.css)에,
-               배울 플렉스 박스 속성만 내부 스타일(style)에 써서 집중한다.
+                배울 플렉스 박스 속성만 내부 스타일(style)에 써서 집중한다.
 
             ⚠️ 주의 : display:flex 는 "부모(컨테이너)"에 준다. 아이템에 주면 그 아이템이 또 다른 컨테이너가 된다.
         -->
@@ -207,15 +215,231 @@
         <h2>7.1.2 플렉스 박스 레이아웃의 기본 속성</h2>
         <!--
             [책 내용 정리]
+            플렉스 박스 레이아웃에 적용할 수 있는 기본 속성을 살펴본다.
+            (1) display 속성
+            모든 플렉스 박스 레이아웃은 display 속성값을 flex나 inline-flex로 지정하는 것에서 시작한다.
+
+            형식 : display:flex; /* inline-flex */
+
+            flex는 적용된 요소의 다음 요소가 항상 줄 바꿈되고, inline-flex는 다음 요소가 주변에 배치되게 한다.
+            그리고 display 속성이 지정된 요소는 플렉스 컨테이너가 되고, 자식 요소는 플렉스 아이템이 된다.
+            기본 예제 코드에 다음 코드를 추가하고 실행해 보자.
         -->
 
-        <!-- [예제 코드] -->
+        <!-- 07.01.flex.html [예제 코드] -->
+        <!--
+            .flex-container{
+                display:flex;
+            }
+        -->
+        <p><a href="examples/07-01-2-1-flex.html">▶ 예제 열기 : 7.1.2 #1 display:flex (② inline-flex 비교용 포함)</a></p>
 
         <!--
             [책 내용 정리]
 
+            실행결과처럼 플렉스 박스 레이아웃의 기본 특징은 플렉스 아이템이 수직(세로)에서 수평(가로) 방향으로 배치된다는 것이다.
+            이때, 플렉스 아이템이 원래 가지고 있던 박스 성격(인라인/인라인 블록/블록)은 무시된다.
+
+            [보충] flex 와 inline-flex 의 차이는 컨테이너 "바깥"에서 보인다.
+            컨테이너 안의 아이템 배치는 같고, 컨테이너 자신이 블록처럼 한 줄을 차지하는지(flex)
+            인라인 블록처럼 다음 요소를 옆에 두는지(inline-flex)만 다르다. (6.3.5)
+            아이템의 높이가 컨테이너 높이만큼 늘어나는 것은 7.1.3 align-items 에서 배운다.
         -->
 
+        <!-- [화면에 보이는 그림] 그림 7-4 (보충 그림) : 왼쪽은 비교용(display:flex 전), 오른쪽이 실행결과 -->
+        <figure class="fig">
+            <img src="images/07-01-fig7-4-flex.png" alt="display:flex 전에는 아이템이 세로로 쌓이고, display:flex 후에는 아이템 4개가 가로로 나란히 놓이고 높이가 컨테이너만큼 늘어난 그림">
+            <figcaption class="fig-caption">그림 7-4 07.01.flex.html 실행결과 (보충 그림)</figcaption>
+        </figure>
+
+        <!--
+            [책 내용 정리]
+            (2) flex-direction 속성
+            flex-direction 속성은 플렉스 박스 레이아웃의 주축 방향을 결정한다.
+
+            형식 : flex-direction:<속성값>;
+
+            사용하는 속성값은 다음과 같다.
+
+            표 7-1 flex-direction 속성값(속성값 | 설명)
+            1. row | 주축 방향을 왼쪽에서 오른쪽으로 지정한다.
+            2. row-reverse | 주축 방향을 오른쪽에서 왼쪽으로 지정한다.
+            3. column | 주축 방향을 위쪽에서 아래쪽으로 지정한다.
+            4. column-reverse | 주축 방향을 아래쪽에서 위쪽으로 지정한다.
+
+            플렉스 박스 레이아웃은 기본으로 flex-direction 속성값이 row로 적용된다.
+            주축을 변경하고 싶으면 flex-direction 속성값을 다른 값으로 지정하면 된다.
+        -->
+
+        <!-- 07.01.flex-direction.html [예제 코드] -->
+        <!--
+            .flex-container{
+                display:flex;
+                flex-direction: row; /* row-reverse, column, column-reverse*/
+            }
+        -->
+        <p><a href="examples/07-01-2-2-flex-direction.html">▶ 예제 열기 : 7.1.2 #2 flex-direction</a></p>
+        <p><a href="examples/07-01-2-t1-flex-direction-values.html">▶ 예제 열기 : 표 7-1 값 활용 예제 : flex-direction 값 4가지 한 화면에서 비교</a></p>
+
+        <!--
+            [책 내용 정리]
+            flex-direction 속성값에 따라 주축 방향과 플렉스 아이템 배치가 다음 그림처럼 달라진다.
+
+            TIP : 플렉스 아이템은 항상 주축의 시작 방향에서부터 배치된다.
+            flex-direction 속성값을 바꿔보면서 아이템이 어떻게 배치되는지 눈으로 직접 확인해 보자.
+
+            [보충] flex-direction 을 column 으로 바꾸면 주축이 세로, 교차축이 가로가 된다. (그림 7-1의 두 화살표가 자리를 바꾼다)
+            reverse 값은 주축의 "시작 쪽"을 반대편으로 바꾼다. HTML 순서는 그대로이고 화면의 순서만 바뀐다.
+        -->
+
+        <!-- [화면에 보이는 그림] 그림 7-5 (보충 그림) : 파란 화살표가 주축 방향 -->
+        <figure class="fig">
+            <img src="images/07-01-fig7-5-flex-direction.png" alt="row, row-reverse, column, column-reverse 네 가지 값에서 주축 화살표 방향과 item-1부터 item-4가 놓이는 순서를 보여 주는 그림">
+            <figcaption class="fig-caption">그림 7-5 flex-direction 속성값에 따른 주축 방향과 플렉스 아이템 배치 (보충 그림)</figcaption>
+        </figure>
+
+        <!--
+            [책 내용 정리]
+            (3) flex-wrap 속성
+            flex-wrap 속성은 플렉스 아이템이 플렉스 컨테이너 영역을 벗어날 때 어떻게 처리할지를 결정한다.
+            플렉스 박스 레이아웃은 flex-wrap 속성값이 nowrap으로 기본 적용된다.
+
+            형식 : flex-wrap:<속성값>;
+
+            사용할 수 있는 속성값은 다음과 같다.
+
+            표 7-2 flex-wrap 속성값(속성값 | 설명)
+            1. nowrap | 플렉스 아이템이 플렉스 컨테이너를 벗어나도 무시한다.
+            2. wrap | 플렉스 아이템이 플렉스 컨테이너를 벗어나면 줄 바꿈한다.
+            3. wrap-reverse | 플렉스 아이템이 플렉스 컨테이너를 벗어나면 wrap의 역방향으로 줄 바꿈한다.
+
+            플렉스 박스 레이아웃은 다음 코드처럼 플렉스 아이템의 개수를 늘려 플렉스 컨테이너를 초과하게 해도 플렉스 아이템이 절대로 줄 바꿈되지 않는다.
+        -->
+
+        <!-- 07.01.flex-wrap.html #1 [예제 코드] -->
+        <!--
+            .flex-container{
+                display:flex;
+                /* flex-wrap:wrap; */
+                /* flex-wrap:wrap-reverse; */
+            }
+
+            <div class="flex-container">
+                <div class="flex-item">item-1</div>
+                <div class="flex-item">item-2</div>
+                <div class="flex-item">item-3</div>
+                <div class="flex-item">item-4</div>
+                <div class="flex-item">item-5</div>
+                <div class="flex-item">item-6</div>
+                <div class="flex-item">item-7</div>
+                <div class="flex-item">item-8</div>
+                <div class="flex-item">item-9</div>
+                <div class="flex-item">item-10</div>
+                <div class="flex-item">item-11</div>
+            </div>
+        -->
+        <p><a href="examples/07-01-2-3-flex-wrap-nowrap.html">▶ 예제 열기 : 7.1.2 #3 flex-wrap 기본값 nowrap (아이템 11개)</a></p>
+
+        <!--
+            [책 내용 정리]
+
+            [보충] 바로 넘치는 것은 아니다. 아이템이 먼저 글자 폭까지 줄어들고, 더 줄일 수 없을 때 컨테이너 밖으로 넘친다.
+
+            그런데 플렉스 아이템이 줄 바꿈되게 하고 싶다면 flex-wrap 속성값을 wrap 또는 wrap-reverse로 지정한다.
+        -->
+
+        <!-- [화면에 보이는 그림] 그림 7-6 (보충 그림) -->
+        <figure class="fig">
+            <img src="images/07-01-fig7-6-flex-wrap-nowrap.png" alt="아이템 11개가 줄 바꿈 없이 한 줄로 놓여 300px 컨테이너 오른쪽 밖으로 넘친 그림">
+            <figcaption class="fig-caption">그림 7-6 07.01.flex-wrap.html #1 실행결과 (보충 그림)</figcaption>
+        </figure>
+
+        <!-- 07.01.flex-wrap.html #2 [예제 코드] (HTML 은 #1 과 같은 아이템 11개) -->
+        <!--
+            .flex-container{
+                display:flex;
+                flex-wrap: wrap; /*wrap-reverse*/
+            }
+        -->
+        <p><a href="examples/07-01-2-4-flex-wrap.html">▶ 예제 열기 : 7.1.2 #4 flex-wrap:wrap</a></p>
+        <p><a href="examples/07-01-2-t2-flex-wrap-values.html">▶ 예제 열기 : 표 7-2 값 활용 예제 : flex-wrap 값 3가지 한 화면에서 비교</a></p>
+
+        <!--
+            [책 내용 정리]
+
+            [보충] 줄이 3개가 되면 컨테이너 높이(200px)를 줄들이 나눠 가져서 아이템 높이가 늘어난다.
+            wrap-reverse 는 첫 줄이 맨 아래에 놓이고 위쪽으로 줄 바꿈된다.
+        -->
+
+        <!-- [화면에 보이는 그림] 그림 7-7 (보충 그림) : 왼쪽 wrap(책의 실행결과), 오른쪽 wrap-reverse(비교용) -->
+        <figure class="fig">
+            <img src="images/07-01-fig7-7-flex-wrap.png" alt="flex-wrap wrap은 아이템이 위에서 아래로 세 줄로 줄 바꿈되고, wrap-reverse는 아래에서 위로 줄 바꿈되는 그림">
+            <figcaption class="fig-caption">그림 7-7 07.01.flex-wrap.html #2 실행결과 (보충 그림)</figcaption>
+        </figure>
+
+        <!--
+            [책 내용 정리]
+            (4) flex-flow 속성
+            flex-flow 속성은 flex-direction 속성과 flex-wrap 속성을 한 번에 사용할 수 있는 단축 속성이다.
+
+            형식 : flex-flow:<flex-direction> <flex-wrap>;
+
+            다음처럼 작성된 flex 속성이 있다고 해보자.
+        -->
+
+        <!-- [예제 코드] flex-flow 를 쓰기 전 (책 본문의 코드) -->
+        <!--
+            .flex-container{
+                display:flex;
+                flex-direction: column;
+                flex-wrap: nowrap;
+            }
+        -->
+
+        <!--
+            [책 내용 정리]
+
+            이럴 때 다음과 같이 flex-flow 속성으로 한 번에 적용할 수 있다.
+        -->
+
+        <!-- 07.01.flex-flow.html [예제 코드] -->
+        <!--
+            .flex-container{
+                display:flex;
+                flex-flow: column nowrap;
+            }
+        -->
+        <p><a href="examples/07-01-2-5-flex-flow.html">▶ 예제 열기 : 7.1.2 #5 flex-flow:column nowrap</a></p>
+
+        <!--
+            [책 내용 정리]
+            [보충] flex-flow 의 값 사이는 쉼표가 아니라 띄어쓰기로 구분한다. (6.6 transition 단축 속성과 같음)
+            빠진 값은 기본값(row, nowrap)이 된다. 책 형식처럼 flex-direction → flex-wrap 순서로 쓰는 습관을 들이자.
+        -->
+
+
+        <!-- ========== 📌 7.1.2 핵심 정리 ========== -->
+        <!--
+            📌 7.1.2 핵심 정리 (복습할 때 이 칸만 읽어도 되도록)
+            ※ 7.1.2 의 속성 4개는 모두 "플렉스 컨테이너(부모)"에 준다.
+
+            1. display:flex | inline-flex
+                - 플렉스 박스의 시작. 준 요소 = 플렉스 컨테이너, 자식 = 플렉스 아이템
+                - 아이템이 세로 → 가로(주축)로 놓이고, 원래 박스 성격(블록/인라인)은 무시된다
+                - flex 와 inline-flex 는 컨테이너 "바깥"만 다르다 (다음 요소가 줄 바꿈 / 옆에 놓임)
+            2. flex-direction : 주축 방향 (기본값 row)
+                - row → / row-reverse ← / column ↓ / column-reverse ↑
+                - 아이템은 항상 주축의 시작 쪽부터 놓인다. column 이면 주축이 세로, 교차축이 가로
+            3. flex-wrap : 아이템이 넘칠 때 (기본값 nowrap)
+                - nowrap : 줄 바꿈 안 함 (먼저 줄어들고, 더 못 줄이면 넘침)
+                - wrap : 다음 줄로 / wrap-reverse : 반대 방향(위쪽)으로 줄 바꿈
+            4. flex-flow:<flex-direction> <flex-wrap>; → 두 속성의 단축 속성, 띄어쓰기로 구분
+
+            ⚠️ 틀렸던 것
+            - 예제 CSS 5개를 한 style 에 모아 .flex-container 규칙이 겹침 → 마지막(flex-flow:column nowrap)만 적용됨
+            - flex-flow 예제를 flex-wrap.html #3 · #4 로 적음 → 책 파일은 flex-flow.html
+            - 오타 : 속성ㅂ갓, 속성ㄱ밧을
+        -->
     </section>
 
     <!-- ========== 7.1.3 플렉스 박스 레이아웃의 정렬 속성 ========== -->

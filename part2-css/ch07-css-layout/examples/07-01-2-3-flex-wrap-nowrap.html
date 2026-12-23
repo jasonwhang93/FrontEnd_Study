@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7.1.2 #3 flex-wrap 기본값 nowrap — 아이템이 넘칠 때</title>
+    <!--
+        7.1.2 #3 flex-wrap 기본값 nowrap — 아이템이 넘칠 때
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (7장 효과적인 레이아웃을 위한 CSS 속성 다루기)
+        07-01-flexbox.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 07-01-flexbox.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제 → 가로선 → ✔ 설명 → 책 내용(실행 결과 설명)
+        ※ 기본 스타일(크기 · 색)은 link 로 연결한 css/07-01-flex-basic.css 에 있다.
+    -->
+    <!-- ▼▼▼ [예제 CSS · 외부 스타일 시트] 시작 — 책의 07.01.flex-basic.css ▼▼▼ -->
+    <link rel="stylesheet" href="../css/07-01-flex-basic.css">
+    <!-- ▲▲▲ [예제 CSS · 외부 스타일 시트] 끝 ▲▲▲ -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        /* 07.01.flex-wrap.html #1 */
+        .flex-container{
+            display:flex;
+            /* flex-wrap:wrap; */
+            /* flex-wrap:wrap-reverse; */
+        }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분, class 이름은 모두 note 로 시작 ▼▼▼ */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        .note-case{
+            margin:10px 0 4px 0;
+            font-weight:bold;
+            font-family:monospace;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <header>
+        📘 7.1 플렉스 박스 레이아웃으로 1차원 레이아웃 설계하기 &gt; 7.1.2 플렉스 박스 레이아웃의 기본 속성 &gt; #3<br>
+        (07-01-flexbox.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 07-01-flexbox.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>(3) flex-wrap 속성<br>flex-wrap 속성은 플렉스 아이템이 플렉스 컨테이너 영역을 벗어날 때 어떻게 처리할지를 결정한다.<br>플렉스 박스 레이아웃은 flex-wrap 속성값이 nowrap으로 기본 적용된다.</p>
+        <p class="note-format">형식 : flex-wrap:&lt;속성값&gt;;</p>
+        <table class="note-table">
+            <caption>표 7-2 flex-wrap 속성값</caption>
+            <thead><tr><th>속성값</th><th>설명</th></tr></thead>
+            <tbody>
+                <tr><td>nowrap</td><td>플렉스 아이템이 플렉스 컨테이너를 벗어나도 무시한다.</td></tr>
+                <tr><td>wrap</td><td>플렉스 아이템이 플렉스 컨테이너를 벗어나면 줄 바꿈한다.</td></tr>
+                <tr><td>wrap-reverse</td><td>플렉스 아이템이 플렉스 컨테이너를 벗어나면 wrap의 역방향으로 줄 바꿈한다.</td></tr>
+            </tbody>
+        </table>
+        <p>플렉스 박스 레이아웃은 다음 코드처럼 플렉스 아이템의 개수를 늘려 플렉스 컨테이너를 초과하게 해도 플렉스 아이템이 절대로 줄 바꿈되지 않는다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <div class="flex-container">
+        <div class="flex-item">item-1</div>
+        <div class="flex-item">item-2</div>
+        <div class="flex-item">item-3</div>
+        <div class="flex-item">item-4</div>
+        <div class="flex-item">item-5</div>
+        <div class="flex-item">item-6</div>
+        <div class="flex-item">item-7</div>
+        <div class="flex-item">item-8</div>
+        <div class="flex-item">item-9</div>
+        <div class="flex-item">item-10</div>
+        <div class="flex-item">item-11</div>
+    </div>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <p>✔ 아이템 11개가 줄 바꿈 없이 한 줄에 놓이고, 컨테이너(300px) 오른쪽 밖으로 넘쳤다 (flex-wrap:nowrap 이 기본값이라서)</p>
+        <p>✔ 바로 넘치는 것은 아니다. 아이템이 먼저 글자 폭까지 줄어들고, 더 줄일 수 없을 때 넘친다 (item-10 처럼 글자가 두 줄로 꺾인다)</p>
+        <p>✔ 주석 처리된 flex-wrap 줄의 /* */ 를 지우면 #4 와 같은 결과가 된다</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 실행 결과</h3>
+        <p class="note-figure">🖼 그림 7-6 07.01.flex-wrap.html #1 실행결과 → 위의 화면</p>
+        <p>그런데 플렉스 아이템이 줄 바꿈되게 하고 싶다면 flex-wrap 속성값을 wrap 또는 wrap-reverse로 지정한다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
+</body>
+</html>
