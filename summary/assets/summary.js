@@ -98,6 +98,7 @@
            <script type="text/plain" class="head"> → 결과 화면의 <head> (link 태그 등)
            <script type="text/plain" class="html"> → 결과 화면의 <body>
            <script type="text/plain" class="show" data-lang="css" data-label="파일명"> → 보여 주기만 하는 코드
+       data-widths="400,420" → 결과 화면 너비를 바꾸는 버튼 (미디어 쿼리 예제용)
        결과 화면은 iframe이라서 예제끼리 CSS가 섞이지 않는다. */
     const IMG = body.dataset.img || '';
     const fixPath = t => IMG ? t.split('images/coffee.jpg').join(IMG) : t;
@@ -143,6 +144,24 @@ ${pick('head')}<style>${pick('css')}</style></head><body>${pick('html')}</body><
         f.addEventListener('load', () => { fit(); setTimeout(fit, 250); });
         frames.push(fit);
         view.append(f);
+        // data-widths="400,420" 가 있는 예제(미디어 쿼리)는 결과 화면의 너비를 바꾸는 버튼을 붙인다
+        if (d.dataset.widths) {
+            const list = d.dataset.widths.split(',').map(Number);
+            const box = el('div', 'demo-widths', '<span>결과 화면 너비</span>');
+            const setW = w => {
+                f.style.width = w + 'px';
+                $$('button', box).forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.w) === w)));
+                setTimeout(fit, 60);
+            };
+            list.forEach(w => {
+                const b = el('button', '', w + 'px'); b.type = 'button'; b.dataset.w = w;
+                b.addEventListener('click', () => setW(w));
+                box.append(b);
+            });
+            view.classList.add('has-widths');
+            view.insertBefore(box, f);
+            setW(list[0]);
+        }
         const bodyBox = el('div', 'demo-body'); bodyBox.append(codeBox, view);
         d.append(head, bodyBox);
         if (note) d.append(note);
