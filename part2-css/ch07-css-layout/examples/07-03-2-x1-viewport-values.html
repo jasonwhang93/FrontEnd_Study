@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7.3.2 보충 표 7-7 meta viewport 의 content 값</title>
+    <!--
+        7.3.2 보충 표 7-7 meta viewport 의 content 값
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (7장 효과적인 레이아웃을 위한 CSS 속성 다루기)
+        07-03-media-query.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 07-03-media-query.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제 → 가로선 → ✔ 설명 → 책 내용(실행 결과 설명)
+        ※ 7.3 예제는 외부 스타일 시트 없이 이 파일의 style 만 쓴다.
+    -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        /* 비교용 : 980px 보다 넓은 상자와 글자 */
+        p.wide{
+            width:300px;
+            padding:12px;
+            color:white;
+            background-color:#7c3aed;
+        }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분, class 이름은 모두 note 로 시작 ▼▼▼ */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        .note-case{
+            margin:10px 0 4px 0;
+            font-weight:bold;
+            font-family:monospace;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <header>
+        📘 7.3 반응형 웹을 위한 미디어 쿼리 사용하기 &gt; 7.3.2 뷰포트 알아보기 &gt; 보충<br>
+        (07-03-media-query.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 07-03-media-query.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <p>meta 태그의 name 속성값을 viewport로 지정하고 content 속성에 width=device-width 값을 추가하면 된다.</p>
+        <p class="note-format">형식 : &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+        <table class="note-table">
+            <caption>표 7-7 content 속성값</caption>
+            <thead><tr><th>속성값</th><th>설명</th></tr></thead>
+            <tbody>
+                <tr><td>width</td><td>뷰포트의 너비를 설정한다. 보통 device-width로 설정한다.</td></tr>
+                <tr><td>height</td><td>뷰포트의 높이를 설정한다. 잘 사용하지 않는다.</td></tr>
+                <tr><td>initial-scale</td><td>뷰포트의 초기 배율을 설정한다. 1이 기본값이며 1보다 작으면 축소 값, 1보다 크면 확대 값으로 설정된다.</td></tr>
+                <tr><td>minimum-scale</td><td>뷰포트의 최소 축소 비율을 설정한다. 기본으로 0.25가 적용되어 있다.</td></tr>
+                <tr><td>maximum-scale</td><td>뷰포트의 최대 확대 비율을 설정한다. 기본으로 5.0이 적용되어 있다.</td></tr>
+                <tr><td>user-scalable</td><td>뷰포트의 확대 또는 축소 여부를 설정한다. yes 또는 no로 지정하는데, no로 지정하면 화면을 확대 또는 축소할 수 없다.</td></tr>
+            </tbody>
+        </table>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <p class="wide">300px 상자 — 휴대폰 화면(360px)에서 얼마나 크게 보일까?</p>
+    <p>이 페이지의 head 에는 &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt; 이 있다.</p>
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <p>✔ meta viewport 는 PC 브라우저에서는 효과가 없다 → F12 → 기기 전환(Toggle Device toolbar)으로 휴대폰 화면을 골라야 차이가 보인다</p>
+        <p>✔ 이 파일의 head 에 있는 meta 의 content 를 바꿔 저장하고 기기 전환 화면에서 새로 고침 해 보자</p>
+        <p>✔ ① meta 를 지우면 → 980px 기준이라 상자와 글자가 아주 작게 보인다 (그림 7-22)</p>
+        <p>✔ ② width=device-width, initial-scale=1.0 → 300px 상자가 화면 대부분을 차지한다 (그림 7-23)</p>
+        <p>✔ ③ initial-scale=2.0 → 처음부터 2배로 확대되어 보인다</p>
+        <p>✔ ④ width=500 → 뷰포트를 500px 로 잡아서 360px 화면에서는 조금 축소되어 보인다</p>
+        <p>✔ 실행결과는 07-03-media-query.html 의 보충 그림 "표 7-7 값 비교"에 모아 두었다</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 실행 결과</h3>
+        <p>[보충] user-scalable=no 와 maximum-scale=1 은 확대를 막아서 글자를 키워 봐야 하는 사람(저시력 사용자)이 페이지를 읽지 못하게 한다. 웹 접근성 지침(WCAG)은 확대를 막지 말라고 권하고, 아이폰 사파리는 이 값을 무시하고 확대를 허용한다. 실무에서는 width=device-width, initial-scale=1 만 쓴다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
+</body>
+</html>

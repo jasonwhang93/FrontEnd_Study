@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7.3.3 보충 표 7-9 orientation — portrait · landscape</title>
+    <!--
+        7.3.3 보충 표 7-9 orientation — portrait · landscape
+        교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (7장 효과적인 레이아웃을 위한 CSS 속성 다루기)
+        07-03-media-query.html 에서 링크로 연결된 예제 페이지 (책처럼 예제마다 파일을 나눠 다른 예제와 섞이지 않게 함)
+
+        [이 파일의 구성] 코드를 볼 때 영역이 구분되도록 시작(▼▼▼) · 끝(▲▲▲) 주석으로 감쌌다.
+          1) [예제 CSS] / [예제 코드]      : 예제 그대로 (직접 공부하는 부분)
+          2) [예제 안내] / [예제 설명]     : 어느 절의 예제인지, ✔ 로 왜 그렇게 보이는지
+          3) [책 내용] / [책 내용을 보여 주기 위한 CSS] : 07-03-media-query.html 에 내가 정리한 책 내용을 화면에 보여 주는 부분
+        화면 순서 : 안내 → 책 내용(예제 앞 설명) → 가로선 → 예제 → 가로선 → ✔ 설명 → 책 내용(실행 결과 설명)
+        ※ 7.3 예제는 외부 스타일 시트 없이 이 파일의 style 만 쓴다.
+    -->
+    <style>
+        /* ▼▼▼ [예제 CSS] 시작 ▼▼▼ */
+        .box{
+            width:260px;
+            padding:12px;
+            color:white;
+            background-color:gray;
+        }
+        /* 세로 모드 : 높이 > 너비 */
+        @media (orientation:portrait){
+            .box{ background-color:purple; }
+            .box::after{ content:" → 지금은 portrait (세로 모드)"; }
+        }
+        /* 가로 모드 : 너비 > 높이 */
+        @media (orientation:landscape){
+            .box{ background-color:teal; }
+            .box::after{ content:" → 지금은 landscape (가로 모드)"; }
+        }
+        .note-case{
+            margin:14px 0 4px 0;
+        }
+        /* ▲▲▲ [예제 CSS] 끝 ▲▲▲ */
+
+        /* ▼▼▼ [책 내용을 보여 주기 위한 CSS] 시작 — 예제와 상관없는 부분, class 이름은 모두 note 로 시작 ▼▼▼ */
+        .note{
+            margin:20px 0;
+            padding:10px 20px;
+            border:1px solid #999;
+            color:black;
+            line-height:1.7;
+        }
+        .note-title{
+            margin-top:0;
+            border-bottom:2px solid #333;
+        }
+        .note-format{
+            padding:5px 10px;
+            background-color:#eee;
+            font-weight:bold;
+        }
+        .note-figure{
+            color:#555;
+        }
+        .note-callout{
+            padding:5px 10px;
+            border-left:5px solid orange;
+            background-color:#fff8e6;
+        }
+        .note-table{
+            margin:10px 0;
+            border-collapse:collapse;
+        }
+        .note-table caption{
+            font-weight:bold;
+            text-align:left;
+        }
+        .note-table th, .note-table td{
+            padding:5px 10px;
+            border:1px solid #999;
+            text-align:left;
+        }
+        .note-table th{
+            background-color:#eee;
+        }
+        .note-case{
+            margin:10px 0 4px 0;
+            font-weight:bold;
+            font-family:monospace;
+        }
+        /* ▲▲▲ [책 내용을 보여 주기 위한 CSS] 끝 ▲▲▲ */
+    </style>
+</head>
+<body>
+    <!-- ▼▼▼ [예제 안내] 시작 ▼▼▼ -->
+    <header>
+        📘 7.3 반응형 웹을 위한 미디어 쿼리 사용하기 &gt; 7.3.3 미디어 쿼리의 기본 문법 &gt; 보충<br>
+        (07-03-media-query.html 의 "▶ 예제 열기" 링크로 연결된 예제 페이지 · 돌아가려면 브라우저의 뒤로 가기)
+    </header>
+    <!-- ▲▲▲ [예제 안내] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 예제 앞 설명] 시작 — 07-03-media-query.html 에 정리한 내용 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 이 예제 앞의 설명</h3>
+        <table class="note-table">
+            <caption>표 7-9 미디어 조건 종류 중 orientation</caption>
+            <thead><tr><th>속성값</th><th>설명</th></tr></thead>
+            <tbody>
+                <tr><td>orientation</td><td>portrait : 세로 모드, 뷰포트의 세로 높이가 가로 너비보다 큰 경우</td></tr>
+                <tr><td>orientation</td><td>landscape : 가로 모드, 뷰포트의 가로 너비가 세로 높이보다 큰 경우</td></tr>
+            </tbody>
+        </table>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 예제 앞 설명] 끝 ▲▲▲ -->
+
+    <hr>
+    <!-- ▼▼▼ [예제 코드] 시작 ▼▼▼ -->
+    <p class="box">orientation 확인</p>
+    <!-- ▼▼▼ [비교용] 지금 뷰포트 너비 표시 — 예제와 상관없음 ▼▼▼ -->
+    <p class="note-case">📏 지금 뷰포트 너비 : <b id="vw"></b>px (브라우저 창 너비를 바꿔 보세요)</p>
+    <script>
+        function showWidth(){ document.getElementById('vw').textContent = window.innerWidth; }
+        showWidth();
+        window.addEventListener('resize', showWidth);
+    </script>
+    <!-- ▲▲▲ [비교용] 끝 ▲▲▲ -->
+    <!-- ▲▲▲ [예제 코드] 끝 ▲▲▲ -->
+    <hr>
+
+    <!-- ▼▼▼ [예제 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">✔ 왜 이렇게 보일까 (위의 두 가로선 사이가 예제 결과)</h3>
+        <p>✔ PC 화면은 대개 너비가 더 커서 landscape(청록)이다</p>
+        <p>✔ 브라우저 창을 좁고 길게 만들거나, F12 → 기기 전환에서 휴대폰을 고르면 portrait(보라)로 바뀐다</p>
+        <p>✔ 기기 전환 화면의 회전 버튼을 누르면 휴대폰을 가로로 눕힌 것처럼 landscape 가 된다</p>
+        <p>✔ ::after 의 content 로 글자를 붙였다 (5.3 가상 요소)</p>
+    </section>
+    <!-- ▲▲▲ [예제 설명] 끝 ▲▲▲ -->
+
+    <!-- ▼▼▼ [책 내용 · 실행 결과 설명] 시작 ▼▼▼ -->
+    <section class="note">
+        <h3 class="note-title">📖 책 내용 정리 — 실행 결과</h3>
+        <p>[보충] orientation 은 기기 종류가 아니라 뷰포트의 가로 · 세로 비율로만 정해진다.</p>
+    </section>
+    <!-- ▲▲▲ [책 내용 · 실행 결과 설명] 끝 ▲▲▲ -->
+</body>
+</html>

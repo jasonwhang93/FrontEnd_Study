@@ -7,28 +7,71 @@
     <!--
         7.3 반응형 웹을 위한 미디어 쿼리 사용하기
         교재: 코딩 자율학습 HTML + CSS + 자바스크립트 (7장 효과적인 레이아웃을 위한 CSS 속성 다루기)
-        공부한 날: 2026-12-22
+        공부한 날: 2026-12-25
     -->
     <style>
-        /* 이 파일에서 연습할 CSS를 여기에 작성 */
+        /*
+            [예제를 나눈 방법]
+            7.3 예제는 examples 폴더의 예제 파일로 나눴다. 공부 파일에는 [예제 코드] 칸에 주석으로만 적는다.
+            이 style 에는 그림을 화면에 보이게 하는 CSS 만 둔다.
+        */
+        .fig{
+            margin:16px 0;
+        }
+        .fig img{
+            max-width:100%;
+            border:1px solid #ccc;
+        }
+        .fig-caption{
+            font-size:14px;
+            color:#555;
+        }
     </style>
 </head>
 <body>
     <h1>7.3 반응형 웹을 위한 미디어 쿼리 사용하기</h1>
+
+    <!--
+        [책 내용 정리]
+        반응형 웹(responsive web)은 현대적인 웹 페이지에서 빠질 수 없는 중요한 트렌드이다.
+        반응형 웹을 만드는 주요 기술 중 하나가 미디어 쿼리(media query)이다.
+        미디어 쿼리가 무엇이고 왜 필요한지, 어떻게 사용하는지 알아보자.
+
+        [보충] 반응형 웹 = 같은 HTML 한 벌로 PC · 태블릿 · 휴대폰 화면 크기에 맞춰 레이아웃을 바꾸는 웹 페이지
+    -->
 
     <!-- ========== 7.3.1 미디어 쿼리란 ========== -->
     <section>
         <h2>7.3.1 미디어 쿼리란</h2>
         <!--
             [책 내용 정리]
+            미디어 쿼리는 사이트에 접속하는 미디어 타입과 특징, 해상도에 따라 다른 스타일 속성을 적용하게 하는 기술이다.
+            다음은 모질라(Mozilla)의 홈페이지 (https://www.mozilla.org/ko/) 이다.
+            미디어 쿼리로 반응형 웹을 처리해서 화면의 해상도에 따라 서로 다른 스타일 속성이 적용되는 것을 볼 수 있다.
+
+            그림 7-20 모질라 사이트의 반응형 웹 (아래 보충 그림 — 모질라 사이트 대신 연습 페이지로 그렸다)
+
+            모바일에서 웹 페이지가 어떻게 보이는지 확인하는 방법이 있다.
+            크롬 브라우저에서 개발자 도구를 연다.
+            상단에 Toggle Device toolbar 아이콘이 있는데, 이 아이콘을 누르면 웹 브라우저가 모바일 기기로 보는 것처럼 화면이 전환된다.
+
+            그림 7-21 크롬 개발자 도구의 기기 전환 기능 (아래 보충 그림)
+
+            [보충] 기기 전환 단축키 : 개발자 도구를 연 상태에서 Ctrl + Shift + M
+            [보충] 미디어 쿼리 = 브라우저에게 "지금 어떤 기기(미디어 타입)이고, 화면 너비가 몇인가(조건)"를 묻고,
+                답이 조건과 맞을 때만 그 안의 CSS 를 적용하는 것
         -->
 
-        <!-- [예제 코드] -->
-
-        <!--
-            [책 내용 정리]
-
-        -->
+        <!-- [화면에 보이는 그림] 그림 7-20 반응형 웹 — 같은 HTML이 화면 너비에 따라 다른 레이아웃 (보충 그림) -->
+        <figure class="fig">
+            <img src="images/07-03-fig7-20-responsive.png" alt="같은 페이지가 PC 1000px에서는 3열, 태블릿 700px에서는 2열, 휴대폰 360px에서는 1열로 보이는 그림">
+            <figcaption class="fig-caption">그림 7-20 반응형 웹 — 같은 HTML이 화면 너비에 따라 다른 레이아웃 (보충 그림)</figcaption>
+        </figure>
+        <!-- [화면에 보이는 그림] 그림 7-21 크롬 개발자 도구의 기기 전환 기능 (보충 그림) -->
+        <figure class="fig">
+            <img src="images/07-03-fig7-21-device-toolbar.png" alt="크롬 개발자 도구 왼쪽 위의 기기 전환 아이콘과 휴대폰 화면 미리 보기를 단순하게 그린 그림">
+            <figcaption class="fig-caption">그림 7-21 크롬 개발자 도구의 기기 전환 기능 (보충 그림)</figcaption>
+        </figure>
 
     </section>
 
@@ -37,14 +80,53 @@
         <h2>7.3.2 뷰포트 알아보기</h2>
         <!--
             [책 내용 정리]
+            뷰포트(viewport)는 웹 페이지가 접속한 기기에서 보이는 실제 영역의 크기를 의미한다.
+            예를 들어, 해상도가 980px인 화면에서 보는 1px의 크기와 해상도가 360px인 화면에서 보는 1px의 크기는 다르다.
+            그러나 HTML 문서는 어떤 기기에서 접속하더라도 기본으로 980px 크기를 기준으로 보여 주게 설정되어 있다.
+            그래서 스마트폰처럼 해상도가 작은 기기로 웹 페이지에 접속하면 다음 그림처럼 보인다.
+
+            그림 7-22 해상도가 작은 기기에서 보이는 화면 (아래 보충 그림, "적은"은 책 대조 필요)
+
+            스마트폰의 해상도는 360px인데 HTML 문서에서는 해상도를 980px로 잡고 있어서 글씨가 좁쌀처럼 보이게 된다.
+            이러한 현상을 해결하려면 기기의 해상도를 인식할 수 있게 HTML 코드로 뷰포트를 설정해 줘야 한다.
+            이를 처리하는 것이 바로 meta 태그의 viewport 값이다.
+            meta 태그의 name 속성값을 viewport로 지정하고 content 속성에 width=device-width 값을 추가하면 된다.
+
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            ※ 이 공부 파일 5번째 줄에도 같은 태그가 있다 (VS Code 의 ! 자동 완성이 넣어 준다)
+
+            width=device-width는 HTML 문서의 너비(width)를 기기의 너비(device-width)로 설정하라는 의미이다.
+            그러면 이 값 때문에 어떤 기기로 접속하더라도 뷰포트는 접속한 기기의 해상도를 올바르게 인식하게 된다.
+
+            그림 7-23 뷰포트 적용 후 화면 (아래 보충 그림)
+
+            meta 태그의 content 속성에 사용할 수 있는 속성값은 다음 표와 같다.
+
+            표 7-7 content 속성값(속성값 | 설명)
+            1. width | 뷰포트의 너비를 설정한다. 보통 device-width로 설정한다.
+            2. height | 뷰포트의 높이를 설정한다. 잘 사용하지 않는다.
+            3. initial-scale | 뷰포트의 초기 배율을 설정한다. 1이 기본값이며 1보다 적으면 축소 값, 1보다 크면 확대 값으로 설정된다.
+            4. minimum-scale | 뷰포트의 최소 축소 비율을 설정한다. 기본으로 0.25가 적용되어 있다.
+            5. maximum-scale | 뷰포트의 최대 확대 비율을 설정한다. 기본으로 5.0이 적용되어 있다.
+            6. user-scalable | 뷰포트의 확대 또는 축소 여부를 설정한다. yes 또는 no로 지정하는데, no로 지정하면 화면을 확대 또는 축소할 수 없다.
+
+            [보충] meta viewport 는 PC 브라우저에서는 효과가 없다 → 개발자 도구의 기기 전환으로 휴대폰 화면을 골라야 차이가 보인다
+            [보충] user-scalable=no · maximum-scale=1 은 확대를 막아 저시력 사용자가 글자를 키워 볼 수 없게 한다.
+                웹 접근성 지침(WCAG)은 확대를 막지 말라고 권하고, 아이폰 사파리는 이 값을 무시한다.
+                실무에서는 width=device-width, initial-scale=1 만 쓴다.
         -->
 
-        <!-- [예제 코드] -->
-
-        <!--
-            [책 내용 정리]
-
-        -->
+        <!-- [화면에 보이는 그림] 그림 7-22 · 7-23 휴대폰(360px)에서 본 같은 페이지 — 뷰포트 설정 전 · 후 (보충 그림) -->
+        <figure class="fig">
+            <img src="images/07-03-fig7-22-23-viewport.png" alt="휴대폰 360px 화면에서 meta viewport가 없으면 글씨가 아주 작고, width=device-width를 넣으면 300px 상자가 화면 대부분을 차지하는 비교 그림">
+            <figcaption class="fig-caption">그림 7-22 · 7-23 휴대폰(360px)에서 본 같은 페이지 — 뷰포트 설정 전 · 후 (보충 그림)</figcaption>
+        </figure>
+        <p><a href="examples/07-03-2-x1-viewport-values.html">▶ 예제 열기 : (보충) 표 7-7 meta viewport 의 content 값 비교</a></p>
+        <!-- [화면에 보이는 그림] (보충 그림) 표 7-7 content 값에 따라 휴대폰(360px)에서 보이는 모습 -->
+        <figure class="fig">
+            <img src="images/07-03-2-x1-viewport-result.png" alt="meta 없음, width=device-width, initial-scale=2.0, width=500 네 가지 값에 따라 휴대폰 화면에서 보이는 크기를 비교한 그림">
+            <figcaption class="fig-caption">(보충 그림) 표 7-7 content 값에 따라 휴대폰(360px)에서 보이는 모습</figcaption>
+        </figure>
 
     </section>
 
@@ -53,15 +135,154 @@
         <h2>7.3.3 미디어 쿼리의 기본 문법</h2>
         <!--
             [책 내용 정리]
+            미디어 쿼리는 다음 형식으로 작성한다.
+
+            형식 : @media <not|only> <mediatype> and (<media feature>) <and|or|not> (<media feature>){
+                       /* CSS 코드 */
+                   }
+            ※ < > 는 "여기에 값을 넣으라"는 자리 표시, | 는 "또는" (구분 기호는 책 대조 필요 — 처음에 ; 로 적음)
+
+            미디어 쿼리는 @media 문법으로 시작한다.
+            그리고 여러 조건과 상태를 정의해 미디어 쿼리가 적용되는 기준을 만들면 된다.
+            뒤에 오는 조건들을 하나씩 살펴본다.
+
+            (1) not/only
+            - not : 뒤에 오는 모든 조건을 부정한다.
+            - only : 미디어 쿼리를 지원하는 기기만 미디어 쿼리를 해석하라는 의미이다.
+
+            (2) mediatype
+            미디어 쿼리가 적용될 미디어 타입을 명시한다.
+            생략 가능하며, 생략할 경우 all로 인식한다.
+            생략하지 않으면 반드시 다음에 and 연산자가 와야 한다.
+            사용할 수 있는 미디어 타입은 다음과 같다.
+
+            표 7-8 미디어 타입 종류(타입 | 설명)
+            1. all | 모든 기기
+            2. print | 인쇄 장치(예 프린터기)
+            3. screen | 컴퓨터 화면 장치 또는 스마트 기기
+            4. speech | 스크린 리더기 같은 보조 프로그램으로 웹 페이지를 소리 내어 읽어 주는 장치
+
+            (3) media feature
+            미디어 쿼리가 적용될 미디어 조건을 적는다.
+            사용할 수 있는 조건은 18가지인데, 실무에서 자주 사용하는 몇 가지만 추려 소개한다.
+
+            표 7-9 미디어 조건 종류(조건 | 값 | 설명)
+            1. min-width | <화면 너비> | 미디어 쿼리가 적용될 최소 너비
+            2. max-width | <화면 너비> | 미디어 쿼리가 적용될 최대 너비
+            3. orientation | portrait | 세로 모드, 뷰포트의 세로 높이가 가로 너비보다 큰 경우
+            4. orientation | landscape | 가로 모드, 뷰포트의 가로 너비가 세로 높이보다 큰 경우
+
+            TIP : 모든 조건 형식을 알고 싶다면 https://www.w3.org/TR/mediaqueries-4/#mq-features 페이지를 참고하자.
+
+            다음과 같이 미디어 쿼리를 사용하면 어떤 조건에서 실행될까?
+            @media only screen and (min-width:360px) and (max-width:720px){
+                /* CSS 코드 */
+            }
+            ※ 처음에 300px 로 적었는데 아래 설명은 360px 이다 → 360px 로 맞췄다 (책 대조 필요)
+            ※ 실제 코드에는 < > 를 쓰지 않는다 (< > 는 형식 줄의 자리 표시)
+
+            미디어 쿼리를 적용할 수 있는 기기(only)이면서 컴퓨터 화면 장치 또는 스마트 기기(screen)일 때
+            그리고(and) 뷰포트의 너비가 최소 360px(min-width)이고 최대 720px(max-width)이면 CSS 코드가 실행된다.
+            그리고 only와 미디어 타입은 생략할 수 있으므로 다음처럼 간단하게 적어도 된다.
+
+            @media (min-width:360px) and (max-width:720px){
+                /* CSS 코드 */
+            }
+
+            한 가지 예를 더 보자.
+
+            @media only all and (min-width:360px){
+                /* CSS 코드 */
+            }
+
+            미디어 쿼리를 적용할 수 있는 기기(only)이면서 모든 기기(all)를 대상으로 하며 최소 너비가 360px이면 CSS 코드가 실행된다.
+            여기서도 only와 미디어 타입은 생략할 수 있다.
+
+            미디어 쿼리를 화면에 적용해 보자.
+            div 태그의 너비와 높이를 100px로, 배경색을 빨간색으로 지정한다.
+            그리고 컴퓨터 화면 장치 또는 스마트 기기이면서 뷰포트의 최소 너비가 420px이면 배경색을 파란색으로 바꾸도록 미디어 쿼리를 설정한다.
         -->
 
-        <!-- [예제 코드] -->
+        <!-- 07.03.mediaquery.html [예제 코드] -->
+        <!--
+            div{
+                width:100px;
+                height:100px;
+                background-color:red;
+            }
+            @media only screen and (min-width:420px){
+                div{
+                    background-color:blue;
+                }
+            }
+
+            <div></div>
+
+            ※ 예제 코드는 주석 안에 적는다. 주석 밖에 두면 공부 파일 화면에 글자 그대로 나타난다.
+        -->
+        <p><a href="examples/07-03-3-1-mediaquery.html">▶ 예제 열기 : 7.3.3 #1 420px 이상이면 파란색 (책 mediaquery.html)</a></p>
+        <p><a href="examples/07-03-3-x1-min-max-width.html">▶ 예제 열기 : (보충) 표 7-9 min-width · max-width · 둘 다 비교</a></p>
+        <p><a href="examples/07-03-3-x2-orientation.html">▶ 예제 열기 : (보충) 표 7-9 orientation — portrait · landscape</a></p>
+        <p><a href="examples/07-03-3-x3-media-types.html">▶ 예제 열기 : (보충) 표 7-8 미디어 타입 — all · screen · print</a></p>
+        <p><a href="examples/07-03-3-x4-responsive-grid.html">▶ 예제 열기 : (보충) 7.2.4 그리드 + 미디어 쿼리 = 반응형 레이아웃</a></p>
 
         <!--
             [책 내용 정리]
 
+            코드를 실행하면 뷰포트의 너비가 420px 이상일 때는 파란색, 미만일 때는 빨간색으로 표시된다.
+
+            (1) 너비가 420px 보다 작은 경우 실행결과  (2) 너비가 420px보다 큰 경우 실행결과
+
+            그림 7-24 07.03.mediaquery.html 실행결과 (아래 보충 그림)
+
+            이처럼 미디어 쿼리를 이용하면 해상도에 따라 원하는 스타일 속성을 입혀 반응형 웹으로 만들 수 있다.
+
+            [보충] min-width:420px 는 "420px 이상", max-width:420px 는 "420px 이하" — 경계값을 포함한다 (정확히 420px 이면 파란색)
+            [보충] 미디어 쿼리 밖의 규칙은 언제나 적용되고, 조건이 맞으면 안의 규칙이 덮어쓴다 → 미디어 쿼리는 기본 CSS 뒤에 적는다
+            [보충] 개별성이 높은 선택자(p.box)는 미디어 쿼리 안의 낮은 선택자(.box)에 지지 않는다 — 덮어쓰려면 개별성이 같거나 높아야 한다 (6.1.2)
         -->
 
+        <!-- [화면에 보이는 그림] 그림 7-24 07.03.mediaquery.html 실행결과 (보충 그림) -->
+        <figure class="fig">
+            <img src="images/07-03-fig7-24-mediaquery-result.png" alt="뷰포트 너비 400px에서는 빨간 상자, 500px에서는 파란 상자가 보이는 실행결과">
+            <figcaption class="fig-caption">그림 7-24 07.03.mediaquery.html 실행결과 (보충 그림)</figcaption>
+        </figure>
+
+    </section>
+
+    <!-- ========== 7.3 핵심 정리 ========== -->
+    <section>
+        <h2>📌 7.3 핵심 정리</h2>
+        <!--
+            [핵심 키워드]
+            - 반응형 웹 : 같은 HTML 로 화면 크기에 맞춰 레이아웃을 바꾸는 웹 페이지
+            - 미디어 쿼리 : 미디어 타입 · 특징 · 해상도에 따라 다른 스타일을 적용하는 기술
+            - 뷰포트 : 웹 페이지가 접속한 기기에서 보이는 실제 영역의 크기
+
+            [이것만 기억하기]
+            1. 뷰포트 설정이 먼저다 (HTML 의 head)
+                - <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                - 없으면 휴대폰에서도 980px 기준으로 보여 글씨가 좁쌀처럼 작다
+            2. 미디어 쿼리 형식 (CSS)
+                - @media only screen and (min-width:420px){ 선택자{ 속성:값; } }
+                - only 와 미디어 타입은 생략할 수 있다 → @media (min-width:420px){ }
+                - 미디어 타입을 생략하면 all, 적으면 바로 뒤에 and 가 와야 한다
+            3. 미디어 타입 : all · print · screen · speech
+            4. 자주 쓰는 조건
+                - min-width : 그 너비 "이상" / max-width : 그 너비 "이하" (경계값 포함)
+                - orientation:portrait (세로 모드) / orientation:landscape (가로 모드)
+                - and 로 묶으면 조건이 모두 맞을 때만 적용된다
+            5. 미디어 쿼리는 기본 CSS 뒤에 적는다
+                - 조건이 맞으면 뒤의 규칙이 앞의 규칙을 덮어쓴다 (개별성이 같을 때)
+            6. 확인 방법 : F12 → 기기 전환 아이콘 (Ctrl + Shift + M)
+
+            ⚠️ 틀렸던 것
+            - 예제 CSS 를 주석 밖 본문에 둠 → 화면에 글자 그대로 나타남 (style 에 모으는 실수는 처음으로 피함)
+            - meta 태그 끝 : 1.0>" → 1.0">
+            - 실제 코드에 < > 를 씀 → < > 는 형식 줄의 자리 표시
+            - 코드는 300px, 설명은 360px 로 다르게 적음 (책 대조 필요)
+            - 오타 : divece-width, inital-scale, mediaqury
+        -->
     </section>
 </body>
 </html>
