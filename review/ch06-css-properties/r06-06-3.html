@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>r06-06-3</title>
+  <style>
+    /*
+      [실습] 아래 transition은 "1초 기다린 뒤, 1초 동안, 점점 빨라지게" 넓어지려고 썼지만 그렇게 되지 않습니다. 고치기
+      [조건] HTML은 고치지 않음
+    */
+
+    /* ▼ 기본 CSS (고치지 않음) */
+    .box { width: 100px; height: 50px; background-color: orange; }
+    .box:hover { width: 300px; }
+
+    /* ✏️ 여기에 CSS 작성 */
+    .box { transition: width, 1s, ease-in, 1s; }
+
+  </style>
+</head>
+<body>
+  <!-- ▼ 실습 HTML -->
+  <div class="box"></div>
+</body>
+</html>

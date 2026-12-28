@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>r06-07-3</title>
+  <style>
+    /*
+      [실습] 움직이는 상자에 마우스를 올리면 멈추고, 떼면 이어서 움직이게 하기
+      [조건] HTML은 고치지 않음
+    */
+
+    /* ▼ 기본 CSS (고치지 않음) */
+    .box { width: 50px; height: 50px; background-color: teal; animation: move 2s linear infinite alternate; }
+    @keyframes move {
+      from { margin-left: 0; }
+      to { margin-left: 300px; }
+    }
+
+    /* ✏️ 여기에 CSS 작성 */
+
+
+  </style>
+</head>
+<body>
+  <!-- ▼ 실습 HTML -->
+  <div class="box"></div>
+</body>
+</html>

@@ -49,6 +49,12 @@ FrontEnd_Study/
 │       ├── 07-02-grid.html                     # 7.2 그리드 레이아웃으로 2차원 레이아웃 설계하기
 │       ├── 07-03-media-query.html              # 7.3 반응형 웹을 위한 미디어 쿼리 사용하기
 │       └── 07-04-review.html                   # 7장 1분 퀴즈·마무리·셀프 체크
+├── review/                       # 복습 실습 (틀려도 되는 연습장, 자세한 방법은 review/README.md)
+│   ├── README.md                 # 복습 방법 · 이름 규칙 · 진행 기록
+│   ├── ch04-css-basics/          # 4장 복습 실습 (r04-01-1.html …)
+│   ├── ch05-css-selectors/       # 5장 복습 실습
+│   ├── ch06-css-properties/      # 6장 복습 실습
+│   └── ch07-css-layout/          # 7장 복습 실습
 ├── css/
 │   └── style.css                 # 메인 페이지 스타일시트
 ├── index.html                    # 메인 페이지
@@ -61,6 +67,7 @@ FrontEnd_Study/
 - 파일: `장-절-주제.html` — 번호는 두 자리 (예: `04-01-css-syntax.html`)
 - 영어 소문자와 하이픈(`-`)만 사용, 한글 제목은 파일 안의 `<title>`과 `<h1>`에 작성
 - 하위 절(4.1.1, 4.1.2 …)은 파일 안의 `<section>`으로 나눠 정리
+- 복습 실습: `review/ch장번호-주제/r장-절-번호.html` (예: `review/ch05-css-selectors/r05-04-1.html`), 커밋은 `[복습]`으로 시작
 
 ## 📚 학습 기록
 

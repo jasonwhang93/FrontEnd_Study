@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>r06-06-2</title>
+  <style>
+    /*
+      [실습] 마우스를 올릴 때는 부드럽게 바뀌는데, 뗄 때는 한 번에 돌아옵니다. 뗄 때도 부드럽게 고치기
+      [조건] HTML은 고치지 않음
+    */
+
+    /* ▼ 기본 CSS (고치지 않음) */
+    .btn { background-color: gray; color: white; padding: 10px 20px; border: none; }
+
+    /* ✏️ 여기에 CSS 작성 */
+    .btn:hover {
+      background-color: blue;
+      transition: background-color 1s;
+    }
+
+  </style>
+</head>
+<body>
+  <!-- ▼ 실습 HTML -->
+  <button class="btn">마우스를 올렸다 떼어 보세요</button>
+</body>
+</html>

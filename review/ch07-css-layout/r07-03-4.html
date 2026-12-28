@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>r07-03-4</title>
+  <style>
+    /*
+      [실습] 3열 그리드를 화면 너비 600px 이하일 때 1열로 바꾸기
+      [조건] HTML은 고치지 않음
+    */
+
+    /* ▼ 기본 CSS (고치지 않음) */
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .item { background-color: #fc9; padding: 20px; }
+
+    /* ✏️ 여기에 CSS 작성 */
+
+
+  </style>
+</head>
+<body>
+  <!-- ▼ 실습 HTML -->
+  <div class="grid">
+    <div class="item">카드 1</div><div class="item">카드 2</div><div class="item">카드 3</div>
+  </div>
+</body>
+</html>

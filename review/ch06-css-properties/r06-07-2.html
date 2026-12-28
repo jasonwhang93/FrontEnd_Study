@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>r06-07-2</title>
+  <style>
+    /*
+      [실습] 아래 애니메이션이 움직이지 않습니다. 1초 동안 실행되고, 끝없이 왔다 갔다 하게 고치기
+      [조건] HTML은 고치지 않음
+    */
+
+    /* ▼ 기본 CSS (고치지 않음) */
+    .box { width: 100px; height: 100px; background-color: orange; }
+    @keyframes grow {
+      from { width: 100px; }
+      to { width: 300px; }
+    }
+
+    /* ✏️ 여기에 CSS 작성 */
+    .box { animation-name: grow; }
+
+  </style>
+</head>
+<body>
+  <!-- ▼ 실습 HTML -->
+  <div class="box"></div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>r07-01-7</title>
+  <style>
+    /*
+      [실습] 아래 CSS로는 아이템이 가로로 놓이지 않습니다. 고치기
+      [조건] HTML은 고치지 않음
+    */
+
+    /* ▼ 기본 CSS (고치지 않음) */
+    .item { background-color: #c9f; padding: 10px; margin: 2px; }
+
+    /* ✏️ 여기에 CSS 작성 */
+    .item { display: flex; }
+
+  </style>
+</head>
+<body>
+  <!-- ▼ 실습 HTML -->
+  <div class="wrap">
+    <div class="item">1</div>
+    <div class="item">2</div>
+    <div class="item">3</div>
+  </div>
+</body>
+</html>
