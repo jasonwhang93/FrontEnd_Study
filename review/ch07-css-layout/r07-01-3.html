@@ -18,7 +18,72 @@
     .item { background-color: #f96; padding: 10px; }
 
     /* ✏️ 여기에 CSS 작성 */
+    .box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
 
+    /*
+      ============================================================
+      [풀이] 2026-12-30 (막혀서 Claude가 정답과 함께 작성)
+      ============================================================
+
+      ■ 그림의 색과 글자가 뜻하는 것
+        회색 큰 상자    => div 태그 (class="box")   부모 = 플렉스 컨테이너
+        주황 작은 상자  => div 태그 (class="item")  자식 = 플렉스 아이템, 옮길 대상
+        "가운데" 글씨   => item 안의 내용일 뿐, 명령이 아님 (다른 글자로 바꿔도 같음)
+        => r07-01-1의 ul(부모) / li(자식)와 같은 구조. 이번에는 자식이 하나
+
+      ■ 목표 화면
+        - 주황 상자가 글자 크기만큼 줄어든다
+        - 회색 상자의 가로 가운데에 있다
+        - 회색 상자의 세로 가운데에 있다
+        => 세 가지를 세 줄이 하나씩 맡는다
+
+      ■ 세 줄의 역할 (모두 부모인 .box 에 준다)
+        1) display: flex;
+          => .box 를 플렉스 컨테이너로 만든다 (r07-01-1)
+          => 주축은 가로, 교차축은 세로가 된다
+        2) justify-content: center;
+          => 주축(가로) 정렬, 표 7-3 => 가로 가운데
+        3) align-items: center;
+          => 교차축(세로) 정렬, 표 7-4 => 세로 가운데
+
+      ■ 한 줄씩 더할 때 화면이 바뀌는 순서
+        아무것도 없음       : 주황 상자가 왼쪽 위, 가로로 꽉 참 (블록 요소)
+        + display:flex      : 주황 상자가 글자만큼 좁아짐, 높이는 200px 로 꽉 참
+                              (align-items 기본값 stretch 때문)
+        + justify-content   : 가로 가운데로 이동, 높이는 아직 꽉 참
+        + align-items       : 세로 가운데로 이동, 높이도 글자만큼 줄어듦 => 완성
+
+      ■ 주축과 교차축 (flex-direction: row 일 때)
+        축       방향   정렬 속성          표      기본값
+        주축     가로   justify-content    7-3     flex-start
+        교차축   세로   align-items        7-4     stretch
+
+      ■ 표 7-4 align-items 속성값
+        stretch     교차축으로 꽉 채움 (기본값)
+        flex-start  교차축의 시작(위)에
+        flex-end    교차축의 끝(아래)에
+        center      교차축의 가운데에
+        baseline    아이템 안 글자 밑줄을 한 줄로
+
+      ■ 헷갈리기 쉬운 것
+        - 같은 center 라도 어느 속성에 쓰느냐에 따라 가로 / 세로가 다르다
+        - display:flex 만 줬는데 아이템이 세로로 길어짐 => align-items 기본값 stretch
+        - flex-direction: column 이면 축이 바뀐다
+          => justify-content 가 세로, align-items 가 가로 정렬이 된다
+        - 세 줄 모두 자식(.item)이 아니라 부모(.box)에 준다
+
+      ■ 기억할 것
+        가로 세로 가운데 = 부모에 display:flex + justify-content:center + align-items:center
+
+      ■ 실무에서 보는 곳
+        - 버튼 안 글자를 정가운데에
+        - 로딩 화면의 빙글빙글 아이콘을 화면 정가운데에
+        - 프로필 사진 안 이니셜 글자를 동그라미 가운데에
+    */
 
   </style>
 </head>

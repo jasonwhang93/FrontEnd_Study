@@ -18,6 +18,72 @@
     .item { width: 60px; height: 50px; background-color: #9cf; margin: 2px; }
 
     /* ✏️ 여기에 CSS 작성 */
+    .item:nth-child(2){
+      display: flex;
+      align-self: flex-end;
+    }
+
+    /*
+      ============================================================
+      [풀이] 2026-12-30 결과: △ => ○ (띄어쓰기 고친 뒤 맞힘)
+      ============================================================
+
+      ■ 처음 쓴 답과 고친 답
+        처음: .item :nth-child(2)   => 화면 변화 없음
+        고침: .item:nth-child(2)    => 2번 아이템만 아래로
+        => 다른 곳은 띄어쓰기 한 칸뿐
+
+      ■ 왜 처음 답은 안 됐나
+        .item :nth-child(2)
+        => .item 안에 있는 요소 중 두 번째 자식 (자손 선택자)
+        => .item 안에는 글자만 있고 태그가 없음 => 고르는 요소 없음
+        .item:nth-child(2)
+        => .item 이면서 두 번째 자식인 요소 (한 요소)
+
+        쓴 모양        뜻
+        div.box        div 이면서 box (한 요소)
+        div .box       div 안에 있는 box (자손)
+
+      ■ 푸는 순서
+        1) 누구에게 주나?   => 아이템 하나 (7.1에서 처음으로 자식에게)
+        2) 그 하나를 고르기 => 구조적 가상 클래스 :nth-child(2) (5.4)
+        3) 무엇을 바꾸나?   => 그 아이템만 교차축 정렬 = align-self
+        4) 어떤 값인가?     => 교차축의 끝(아래) = flex-end
+
+      ■ 가족 관계 그림
+        div.wrap  (부모, display:flex => 플렉스 컨테이너)
+          |-- div.item 1  (child 1번)
+          |-- div.item 2  (child 2번)  => 여기만 align-self
+          |-- div.item 3  (child 3번)
+
+      ■ 화면 그림 (align-items: flex-start 이므로 나머지는 위)
+        |[1]   [3]|
+        |         |
+        |   [2]   |
+
+      ■ align-items 와 align-self
+        속성          누구에게        영향을 받는 아이템
+        align-items   컨테이너(부모)  모든 아이템
+        align-self    아이템(자식)    그 아이템만
+        => 둘이 다르면 align-self 가 이긴다
+        => align-self 값 = align-items 값 + auto(기본값, 부모를 따름)
+
+      ■ display: flex 줄은 지워도 된다
+        - align-self 는 부모(.wrap)가 플렉스 컨테이너이면 동작한다
+        - 아이템에 display:flex 를 주면 아이템 자신이 컨테이너가 되어
+          안쪽 글자 2 를 정렬하는 것으로 바뀐다 (이번 결과에는 영향 없음)
+        - display:flex 가 필요한 곳은 항상 부모 => r07-01-1, 3 과 같은 자리
+
+      ■ 헷갈리기 쉬운 것
+        - 선택자와 : 사이를 띄우면 자손 선택자가 된다 => 붙여 쓰기
+        - -child 는 모든 형제를, -of-type 은 같은 태그만 센다
+          (이번에는 형제가 모두 div.item 이라 결과가 같음)
+        - 번호는 1부터 센다
+
+      ■ 실무에서 보는 곳
+        - 카드 목록에서 강조할 카드 하나만 다른 위치에
+        - 헤더에서 로고는 위, 버튼 하나만 아래에 맞출 때
+    */
 
 
   </style>
